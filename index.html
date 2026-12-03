@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<title>আমানত হিসাব</title>
+<title>হিসাব খাতা</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f7a55"><link rel="icon" href="icon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
@@ -38,19 +38,85 @@ button.g{background:transparent;color:var(--mu);border:1px solid var(--bd)}
 .mn{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.mn button{padding:8px 16px}
 .chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.chips button{padding:6px 12px;font-size:13px}
 .chip{background:var(--card);border:1px solid var(--out);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--out);cursor:pointer;display:inline-block;margin:3px 3px 0 0}
+
+:root{--pr2:#0a5c6e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pr2:#1b9aa6}}
+:root[data-theme="dark"]{--pr2:#1b9aa6}
+body{padding-top:10px;-webkit-font-smoothing:antialiased}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:23px;letter-spacing:-.3px}.hdr button{padding:8px 13px}
+.hero{background:linear-gradient(135deg,var(--pr),var(--pr2));border-radius:22px;padding:18px;box-shadow:0 10px 26px -14px var(--pr)}
+.hero b{font-size:32px;letter-spacing:-.5px}
+.row>div{background:rgba(255,255,255,.17);border-radius:14px}
+.card{border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:transform .12s}.card:active{transform:scale(.985)}
+.seg{overflow-x:auto;gap:4px;scrollbar-width:none;position:sticky;top:0;z-index:3;border-radius:16px}.seg::-webkit-scrollbar{display:none}
+.seg button{white-space:nowrap;flex:1 0 auto;padding:10px 14px;border-radius:12px;transition:background .15s}
+button{transition:transform .1s,opacity .15s}button:active{transform:scale(.97);opacity:.9}
+.fab{background:linear-gradient(135deg,var(--pr),var(--pr2));box-shadow:0 8px 20px -6px rgba(0,0,0,.4)}
+.sheet{background:rgba(0,0,0,.5);backdrop-filter:blur(3px)}
+@keyframes up{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
+.pn{animation:up .22s ease;border-radius:24px 24px 0 0}.pn::before{content:"";display:block;width:42px;height:4px;border-radius:2px;background:var(--bd);margin:-6px auto 12px}
+input:focus,select:focus{outline:2px solid var(--pr);outline-offset:1px}
+h3{font-size:15px;margin:18px 0 4px}
+.l{font-size:13px;color:var(--mu)}
+.ph{display:flex;justify-content:space-between;align-items:center}
+.empty{text-align:center;color:var(--mu);padding:46px 10px;line-height:1.9;font-size:15px}
+.mod{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin-top:10px;cursor:pointer}.mod input{width:auto;margin:0}.mod small{display:block;color:var(--mu);font-size:12px;line-height:1.4}.mi{font-size:28px}
+.bar{margin-top:10px}.bar .bt{display:flex;justify-content:space-between;font-size:14px}.bf{height:8px;border-radius:5px;background:var(--bd);margin-top:4px;overflow:hidden}.bf i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--pr),var(--pr2))}
+.two{display:flex;gap:8px}.two input{min-width:0}
+
+/* ===== ৩D আধুনিক থিম ===== */
+:root{--bg:#eaf1ee;--card:#ffffff;--card2:#f4f9f6;--sh:0 1px 0 rgba(255,255,255,.95) inset,0 12px 24px -14px rgba(10,60,45,.35),0 2px 5px rgba(10,60,45,.07);--hg1:#14a878;--hg2:#0f7a55;--hg3:#0a5c6e;--edge:color-mix(in srgb,var(--pr) 55%,#000);--hi:color-mix(in srgb,var(--pr) 80%,#fff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09100e;--card:#16211d;--card2:#1b2823;--sh:0 1px 0 rgba(255,255,255,.07) inset,0 16px 28px -14px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.45);--hg1:#10936a;--hg2:#0b6e68;--hg3:#0a4c66}}
+:root[data-theme="dark"]{--bg:#09100e;--card:#16211d;--card2:#1b2823;--sh:0 1px 0 rgba(255,255,255,.07) inset,0 16px 28px -14px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.45);--hg1:#10936a;--hg2:#0b6e68;--hg3:#0a4c66}
+body{background:radial-gradient(800px 420px at 100% -8%,rgba(27,154,166,.26),transparent 62%),radial-gradient(640px 460px at -12% 8%,rgba(52,197,143,.22),transparent 60%),var(--bg);background-attachment:fixed}
+.hdr h1{color:var(--pr2);font-weight:700;text-shadow:0 2px 8px color-mix(in srgb,var(--pr) 30%,transparent)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--hg1),var(--hg2) 45%,var(--hg3));color:#fff;border-radius:28px;padding:20px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -14px 24px -12px rgba(0,0,0,.35) inset,0 26px 40px -20px var(--hg2),0 10px 16px -10px rgba(0,0,0,.4);animation:flt 6s ease-in-out infinite}
+.hero::before{content:"";position:absolute;width:230px;height:230px;right:-70px;top:-100px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.42),rgba(255,255,255,0) 66%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:170px;height:170px;left:-70px;bottom:-90px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero b{text-shadow:0 2px 10px rgba(0,0,0,.25)}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.row>div{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 10px -8px rgba(0,0,0,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--bd);border-radius:20px;padding:15px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.card:active{transform:translateY(3px) scale(.99);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 3px 6px -4px rgba(0,0,0,.35)}
+.amt{letter-spacing:-.3px}
+button{background:linear-gradient(180deg,var(--hi),var(--pr));color:var(--prt);border:0;border-radius:15px;padding:12px 16px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 4px 0 var(--edge),0 12px 16px -10px var(--pr);transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(3px);opacity:1;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 1px 0 var(--edge),0 4px 8px -6px var(--pr)}
+button.g{background:linear-gradient(180deg,var(--card),var(--card2));color:var(--mu);border:1px solid var(--bd);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 3px 0 var(--bd),0 10px 14px -12px rgba(0,0,0,.45)}
+button.g:active{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 0 0 var(--bd)}
+.tabs{gap:10px;margin-top:12px}.chips button{padding:7px 13px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 0 var(--bd)}
+.seg{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:5px;gap:6px;box-shadow:inset 0 3px 6px rgba(0,0,0,.1),0 8px 16px -12px rgba(0,0,0,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.seg button{background:transparent;color:var(--mu);box-shadow:none;border-radius:15px;padding:11px 15px}
+.seg button:active{transform:scale(.97);box-shadow:none}
+.seg button.on{background:linear-gradient(180deg,var(--hi),var(--pr));color:var(--prt);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 3px 0 var(--edge),0 10px 14px -8px var(--pr)}
+input,select,textarea{border-radius:15px;padding:13px;background:var(--card);box-shadow:inset 0 2px 5px rgba(0,0,0,.07)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pr);box-shadow:inset 0 2px 5px rgba(0,0,0,.07),0 0 0 4px color-mix(in srgb,var(--pr) 22%,transparent)}
+.fab{border-radius:34px;padding:16px 24px;font-size:16px;background:linear-gradient(180deg,var(--hi),var(--pr) 55%,var(--pr2));box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 5px 0 var(--edge),0 20px 28px -10px rgba(0,0,0,.55);animation:none}
+.fab:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 1px 0 var(--edge),0 6px 12px -6px rgba(0,0,0,.5)}
+.sheet{background:rgba(5,15,12,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.pn{background:linear-gradient(180deg,var(--card2),var(--bg));border-top:1px solid rgba(255,255,255,.35);border-radius:30px 30px 0 0;box-shadow:0 -24px 50px -12px rgba(0,0,0,.55);padding-top:18px}
+.pn::before{width:48px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--pr),var(--pr2));opacity:.6;margin:-8px auto 14px}
+.demo{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--bd);border-radius:18px;padding:12px 14px;box-shadow:var(--sh)}
+.mod{background:linear-gradient(180deg,var(--card),var(--card2));border-radius:20px;box-shadow:var(--sh)}
+.mi{filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.bf{height:10px;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}.bf i{box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+.tx{padding:11px 2px}
+.empty{font-size:40px}.empty small{font-size:14px}
+@media (prefers-reduced-motion:reduce){.hero{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
-<h1>💰 আমানত ও ওয়াইফাই হিসাব</h1>
-<div class="seg"><button id="td" class="on" onclick="tab('d')">💰 আমানত</button><button id="tw" onclick="tab('w')">📶 ওয়াইফাই বিল</button></div>
+<div class="hdr"><h1>📒 হিসাব খাতা</h1><button class="g" onclick="openMods()">⚙ খাতা</button></div>
+<div class="seg" id="seg"></div>
 <div id="dep"><div class="hero"><small>মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
 <div class="row"><div>ব্যক্তি<b id="cnt">০</b></div><div>আজ জমা<b id="tin">৳০</b></div><div>আজ উত্তোলন<b id="tout">৳০</b></div></div><div class="row"><div>ফেরত বাকি (ঋণ ও আমার নেওয়া)<b id="tloan">৳০</b></div></div></div>
-<div id="demo" class="demo" style="display:none"><span>এটি নমুনা তথ্য। নিজের হিসাব শুরু করতে আগে এটি মুছুন।</span><button class="g" onclick="clearAll()">মুছে নিজের শুরু করুন</button></div>
 <input id="q" placeholder="🔍 নাম দিয়ে খুঁজুন" oninput="render()">
 <div id="list"></div></div>
 <div id="wf" style="display:none"><div class="mn"><button class="g" onclick="mv(-1)">‹</button><b id="mlb"></b><button class="g" onclick="mv(1)">›</button></div>
 <div class="hero"><small>এই মাসে আদায়</small><b id="wc">৳০</b><div class="row"><div>বাকি<b id="wd">৳০</b></div><div>মোট বিল<b id="we">৳০</b></div><div>গ্রাহক<b id="wn2">০</b></div></div></div>
 <div class="chips" id="wch"></div><div id="wl"></div></div>
+<div id="bk" style="display:none"><div class="hero" id="bkh"></div><div id="bkl"></div></div>
+<div id="sp" style="display:none"><div class="hero" id="sph"></div><input id="spq" placeholder="🔍 কাস্টমার খুঁজুন" oninput="spR()"><div id="spl"></div></div>
 <button class="fab" id="fab" onclick="fabGo()">＋ নতুন ব্যক্তি</button>
 
 <div style="text-align:center;margin-top:24px"><button class="g" onclick="openT()">🤖 টেলিগ্রাম</button> <button class="g" onclick="openB()">💾 ব্যাকআপ</button><div id="lb" style="font-size:12px;color:var(--mu);margin-top:6px"></div><div id="cs" style="font-size:12px;color:var(--mu);margin-top:4px"></div></div>
@@ -62,14 +128,10 @@ const tk=n=>'৳'+bn(n);
 const today=()=>new Date().toISOString().slice(0,10);
 const fd=d=>new Date(d).toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let S={people:[],demo:false},cur=null,mode='d';
+let S={people:[],wifi:[],bk:[],sp:[],mods:null},cur=null,mode='d';
 function save(){bkSoon();try{localStorage.setItem('amanot',JSON.stringify(S))}catch(e){$('lb').textContent='⚠ এই ব্রাউজারে সেভ হচ্ছে না, ব্যাকআপ নিন'}}
 function load(){try{const v=localStorage.getItem('amanot');if(v){S=JSON.parse(v);return}}catch(e){}
- const t=today();
- S={demo:true,people:[
- {id:1,name:'লিটন',phone:'',tx:[{id:1,t:'d',a:49075,g:50000,c:925,d:'2026-11-01',m:'বিকাশ',n:'প্রথম জমা'},{id:2,t:'l',a:10000,who:'লিটনের বউ',k:'f',d:'2026-11-02',m:'বিকাশ',n:''},{id:3,t:'l',a:15000,who:'রহিম',k:'l',d:'2026-11-10',m:'ক্যাশ',n:'ঋণ'},{id:4,t:'w',a:5000,d:'2026-11-15',m:'বিকাশ',n:'নিজে তুলেছেন'},{id:5,t:'r',a:5000,who:'রহিম',lid:3,d:'2026-11-20',m:'নগদ',n:'আংশিক ফেরত'},{id:6,t:'l',a:3000,who:'আমি (বাজার খরচ)',k:'m',d:'2026-11-22',m:'ক্যাশ',n:'পরে জমা দিব'}]},
- {id:2,name:'করিম সাহেব',phone:'01822000000',tx:[{id:4,t:'d',a:100000,d:'2026-09-15',n:'ব্যবসার টাকা'},{id:5,t:'w',a:30000,d:'2026-11-10',n:'মাল কেনা'}]},
- {id:3,name:'সালমা বেগম',phone:'',tx:[{id:6,t:'d',a:20000,d:'2026-11-01',n:''},{id:7,t:'w',a:20000,d:t,n:'সব তুলে নিলেন'}]}]};}
+ S={people:[],wifi:[],bk:[],sp:[],mods:null};}
 
 function render(){
  const q=document.getElementById('q').value.trim();
@@ -78,7 +140,7 @@ function render(){
  document.getElementById('tot').textContent=tk(S.people.reduce((s,p)=>s+bal(p),0));
  document.getElementById('cnt').textContent=bn(S.people.length);$('tloan').textContent=tk(S.people.reduce((a,p)=>a+oweP(p),0));
  document.getElementById('tin').textContent=tk(tin);document.getElementById('tout').textContent=tk(tout);
- document.getElementById('demo').style.display=S.demo?'flex':'none';
+ 
  document.getElementById('list').innerHTML=ps.map(p=>{const l=p.tx[p.tx.length-1];
  return `<div class="card" onclick="openP(${p.id})"><div><div class="n">${esc(p.name)}</div><div class="s">${l?'সর্বশেষ: '+fd(l.d):'লেনদেন নেই'}${oweP(p)?' · ঋণ বাইরে '+tk(oweP(p)):''}</div></div><div class="amt">${tk(bal(p))}</div></div>`}).join('')||'<p style="color:var(--mu);text-align:center;margin-top:30px">কাউকে পাওয়া যায়নি</p>';
 }
@@ -93,27 +155,29 @@ function drawP(){const p=cur;
  <div class="hero"><small>বর্তমান জমা</small><b>${tk(bal(p))}</b></div>${sumHtml(p)}
  ${p.tx.some(x=>x.t==='l'&&x.k!=='f'&&outs(p,x)>0)?`<div class="demo" style="flex-direction:column;align-items:stretch"><b style="font-size:14px">ফেরত বাকি (ঋণ ও আমার নেওয়া)</b>${p.tx.filter(x=>x.t==='l'&&x.k!=='f'&&outs(p,x)>0).map(x=>`<div class="tx"><div>${esc(x.who)}${x.k==='m'?' <small>(আমার নেওয়া)</small>':''}<span>${fd(x.d)} · মোট ${tk(x.a)}</span></div><div><b class="out">${tk(outs(p,x))}</b> <button style="padding:6px 10px;font-size:13px" onclick="openRep(${x.id})">${x.k==='m'?'জমা দিলাম':'ফেরত পেলাম'}</button></div></div>`).join('')}</div>`:''}
  <div class="tabs"><button class="${mode==='d'?'':'g'}" onclick="mode='d';drawP()">＋ জমা</button><button class="${mode==='w'?'':'g'}" onclick="mode='w';drawP()">− উত্তোলন</button><button class="${mode==='l'?'':'g'}" onclick="mode='l';drawP()">🤝 অন্যে নিল</button></div>
- ${mode==='l'?`<input id="twho" list="tkl" placeholder="কে নিল (নাম)"><datalist id="tkl">${TK()}</datalist><select id="tkind"><option value="l">অন্য কেউ ঋণ নিল (ফেরত দেবে)</option><option value="m">আমি/আমার পরিবার নিলাম (পরে ${esc(cur.name)}-এর হিসাবে জমা দেব)</option><option value="f">${esc(cur.name)}-এর পরিবার, যেমন বউ (ফেরত নয়)</option></select>`:''}<input id="ta" type="number" inputmode="decimal" placeholder="টাকার পরিমাণ" oninput="fee()"><small style="color:var(--mu)">তারিখ ও পেমেন্টের মাধ্যম</small><input id="tdt" type="date" value="${today()}"><select id="tmd" onchange="fee()">${MET}</select>${mode==='d'?`<label style="display:block;margin-top:8px;font-size:14px"><input id="tbk" type="checkbox" style="width:auto;margin:0 6px 0 0" checked onchange="fee()">বিকাশ হলে চার্জ কেটে জমা ধরুন <a onclick="chgSet()" style="cursor:pointer">⚙</a></label><div id="tfee" style="font-size:13px;color:var(--mu);margin-top:4px"></div>`:''}<input id="tn" placeholder="নোট (ঐচ্ছিক)"><small style="color:var(--mu)">📎 স্ক্রিনশট (প্রমাণ, ঐচ্ছিক)</small><input id="tsc" type="file" accept="image/*">
+ ${mode==='l'?`<input id="twho" list="tkl" placeholder="কে নিল (নাম)"><datalist id="tkl">${TK()}</datalist><select id="tkind"><option value="l">অন্য কেউ নিল — পাওনা থাকবে (ফেরত দেবে)</option><option value="m">আমি/আমার পরিবার নিলাম (পরে ${esc(cur.name)}-এর হিসাবে জমা দেব)</option><option value="f">২ নম্বর / ${esc(cur.name)}-এর পরিবার (ফেরত নয়, জমা কমবে)</option></select>`:''}<input id="ta" type="number" inputmode="decimal" placeholder="টাকার পরিমাণ" oninput="fee()"><small style="color:var(--mu)">তারিখ ও পেমেন্টের মাধ্যম</small><input id="tdt" type="date" value="${today()}"><select id="tmd" onchange="fee()">${mode==='l'?MET:MET.replace('<option>বিকাশ','<option selected>বিকাশ')}</select>${mode==='d'?`<label style="display:block;margin-top:8px;font-size:14px"><input id="tbk" type="checkbox" style="width:auto;margin:0 6px 0 0" checked onchange="fee()">বিকাশ হলে চার্জ কেটে জমা ধরুন <a onclick="chgSet()" style="cursor:pointer">⚙</a></label><div id="tfee" style="font-size:13px;color:var(--mu);margin-top:4px"></div>`:mode==='w'?`<label style="display:block;margin-top:8px;font-size:14px"><input id="twb" type="checkbox" style="width:auto;margin:0 6px 0 0" checked onchange="fee()">বিকাশ ক্যাশ-আউট চার্জ ধরুন <a onclick="chgSet()" style="cursor:pointer">⚙</a></label><select id="twm" onchange="fee()"><option value="in">চার্জ টোটাল থেকেই কাটবে (হাতে কম পাবেন)</option><option value="ex">পুরো টাকা হাতে চাই, চার্জ বাড়তি</option></select><div id="tfee" style="font-size:13px;color:var(--mu);margin-top:4px"></div>`:''}<input id="tn" placeholder="নোট (ঐচ্ছিক)"><small style="color:var(--mu)">📎 স্ক্রিনশট (প্রমাণ, ঐচ্ছিক)</small><input id="tsc" type="file" accept="image/*">
  <div class="warn" id="wn"></div>
  <button style="width:100%;margin-top:6px" onclick="addT()">${({d:'জমা করুন',w:'উত্তোলন করুন',l:'লিখে রাখুন'})[mode]}</button>
  <h3 style="margin:16px 0 0">লেনদেনের ইতিহাস</h3>
- ${p.tx.slice().reverse().map(x=>`<div class="tx"><div>${lab(x)}<span>${fd(x.d)}${x.m?' · '+x.m:''}${x.c?' · টোটাল '+tk(x.g)+' − চার্জ '+tk(x.c):''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImg('t${x.id}','drawP()')" style="cursor:pointer">📎</a> `:''}<b class="${isIn(x)?'in':'out'}">${isIn(x)?'+':'−'}${tk(x.a)}</b> <a onclick="delT(${x.id})" style="cursor:pointer">🗑</a></div></div>`).join('')||'<p style="color:var(--mu)">এখনো কোনো লেনদেন নেই</p>'}
+ ${p.tx.slice().reverse().map(x=>`<div class="tx"><div>${lab(x)}<span>${fd(x.d)}${x.m?' · '+x.m:''}${x.c?(x.t==='w'?' · চার্জ '+tk(x.c)+(x.ex?' (বাড়তি)':'')+' · হাতে '+tk(x.h):' · টোটাল '+tk(x.g)+' − চার্জ '+tk(x.c)):''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImg('t${x.id}','drawP()')" style="cursor:pointer">📎</a> `:''}<b class="${isIn(x)?'in':'out'}">${isIn(x)?'+':'−'}${tk(x.a)}</b> <a onclick="delT(${x.id})" style="cursor:pointer">🗑</a></div></div>`).join('')||'<p style="color:var(--mu)">এখনো কোনো লেনদেন নেই</p>'}
  <div class="tabs"><button class="g" onclick="copyS()">📋 হিসাব কপি</button><button class="g" onclick="delP()">ব্যক্তি মুছুন</button></div>`)}
 async function addT(){const g=+$('ta').value;if(!(g>0))return;const w=$('wn'),m=$('tmd').value;let a=g,c=0,who='',k='';
  if(mode==='d'&&m==='বিকাশ'&&$('tbk').checked){c=calcFee(g);a=Math.round((g-c)*100)/100}
+ let hh=g;if(mode==='w'&&m==='বিকাশ'&&$('twb').checked){c=calcFee(g);if($('twm').value==='ex'){a=Math.round((g+c)*100)/100;hh=g}else{a=g;hh=Math.round((g-c)*100)/100}}
  if(mode==='l'){who=$('twho').value.trim();if(!who){w.textContent='⚠ কে নিল, নামটা লিখুন';return}k=$('tkind').value}
  if(mode!=='d'&&a>bal(cur)&&!w.dataset.ok){w.textContent='⚠ জমার চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok=1;return}
  const id=Date.now(),d=$('tdt').value||today(),f=$('tsc').files[0];let s=0,bl=null;
  if(f){try{bl=await shrink(f);await imgPut('t'+id,bl);s=1}catch(e){}}
- const x={id,t:mode,a,d,m,s,n:$('tn').value.trim()};if(c){x.g=g;x.c=c}if(who){x.who=who;x.k=k}
+ const x={id,t:mode,a,d,m,s,n:$('tn').value.trim()};if(c){x.g=g;x.c=c}if(mode==='w'){x.h=hh;if(c&&$('twm').value==='ex')x.ex=1}if(who){x.who=who;x.k=k}
  cur.tx.push(x);note(txMsg(cur,x),bl);save();render();drawP()}
 function delT(id){if(!confirm('এই লেনদেন মুছবেন?'))return;note('🗑 লেনদেন মুছেছেন: '+cur.name);imgDel('t'+id);cur.tx=cur.tx.filter(x=>x.id!==id&&x.lid!==id);save();render();drawP()}
 function delP(){if(!confirm(cur.name+' কে পুরো মুছবেন?'))return;note('🗑 ব্যক্তি মুছেছেন: '+cur.name);S.people=S.people.filter(p=>p!==cur);save();closeS();render()}
-function clearAll(){if(!confirm('নমুনা তথ্য মুছে নতুন করে শুরু করবেন?'))return;S={people:[],wifi:[],demo:false};save();render();wr()}
+const isDm=x=>x.id<1000;
+function clearAll(){if(!confirm('শুধু নমুনা তথ্য মুছবে। আপনার নিজের লেখা সব থাকবে। মুছবেন?'))return;S.people=S.people.filter(p=>!isDm(p));S.wifi=S.wifi.filter(c=>!isDm(c));S.demo=false;save();render();wr()}
 function copyS(){const p=cur;const t=`${p.name} এর হিসাব\n`+p.tx.map(x=>`${fd(x.d)}: ${lab(x)} ${isIn(x)?'+':'−'}${tk(x.a)}`).join('\n')+`\nমোট জমা: ${tk(bal(p))}`;
  try{navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে'))}catch(e){prompt('কপি করুন',t)}}
 const $=id=>document.getElementById(id);
-let tb='d',wm=today().slice(0,7),wfl='all',cw=null,uid=500;
+let tb='dep',wm=today().slice(0,7),wfl='all',cw=null,uid=500;
 const ml=ym=>{const[y,m]=ym.split('-');return new Date(+y,m-1,1).toLocaleDateString('bn-BD',{month:'long',year:'numeric'})};
 const pay=(c,ym)=>c.pays.find(x=>x.ym===ym);
 const ymk=(y,m)=>y+'-'+String(m).padStart(2,'0');
@@ -122,8 +186,6 @@ function demoW(){const P=(ym,a,d)=>({id:++uid,ym,a,d});return[
 {id:102,name:'নাসিমা আপা',phone:'',fee:800,since:'2026-09',pays:[P('2026-09',800,'2026-09-12'),P('2026-10',800,'2026-10-15')]},
 {id:103,name:'দোকান - শাহীন',phone:'',fee:1200,since:'2026-10',pays:[P('2026-10',1000,'2026-10-20'),P('2026-11',1200,'2026-11-18')]},
 {id:104,name:'আব্দুল্লাহ',phone:'',fee:600,since:'2026-10',pays:[]}]}
-function tab(t){tb=t;$('dep').style.display=t==='d'?'':'none';$('wf').style.display=t==='w'?'':'none';$('td').className=t==='d'?'on':'';$('tw').className=t==='w'?'on':'';$('fab').textContent=t==='d'?'＋ নতুন ব্যক্তি':'＋ নতুন গ্রাহক'}
-function fabGo(){tb==='d'?openAdd():openW()}
 function mv(n){let[y,m]=wm.split('-').map(Number);m+=n;if(m>12){m=1;y++}if(m<1){m=12;y--}wm=ymk(y,m);wr()}
 function wr(){
  const L=S.wifi.filter(c=>c.since<=wm);let ex=0,col=0,du=0;
@@ -155,8 +217,10 @@ function editFee(){const v=Math.round(+prompt('নতুন মাসিক ব�
 function delW(){if(!confirm(cw.name+' কে মুছবেন?'))return;note('🗑 গ্রাহক মুছেছেন: '+cw.name);S.wifi=S.wifi.filter(c=>c!==cw);save();closeS();wr()}
 const bjson=()=>JSON.stringify(S);
 
-function sumHtml(p){const D=p.tx.filter(x=>x.t==='d'),g=D.reduce((a,x)=>a+(x.g||x.a),0),c=D.reduce((a,x)=>a+(x.c||0),0),rw='display:flex;justify-content:space-between';let h='';
- if(D.length)h+=`<div class="demo" style="flex-direction:column;align-items:stretch;gap:4px"><div style="${rw}"><span>টোটাল পাঠিয়েছেন</span><b>${tk(g)}</b></div>${c?`<div style="${rw}"><span>বিকাশ চার্জ খরচ</span><b class="out">−${tk(c)}</b></div>`:''}<div style="${rw}"><span>জমা হয়েছে (অবশিষ্ট)</span><b class="in">${tk(g-c)}</b></div></div>`;
+function sumHtml(p){const rw='display:flex;justify-content:space-between',S_=(a,f)=>a.reduce((s,x)=>s+f(x),0),Ln=(l,v,c)=>`<div style="${rw}"><span>${l}</span><b${c?` class="${c}"`:''}>${v}</b></div>`;
+ const D=p.tx.filter(x=>x.t==='d'),W=p.tx.filter(x=>x.t==='w'),Lo=p.tx.filter(x=>x.t==='l'),Rp=p.tx.filter(x=>x.t==='r');
+ const g=S_(D,x=>x.g||x.a),c=S_(D,x=>x.c||0),wc=S_(W,x=>x.c||0),wh=S_(W,x=>x.a-(x.c||0)),lo=S_(Lo,x=>x.a),rp=S_(Rp,x=>x.a);let h='';
+ if(p.tx.length)h+=`<div class="demo" style="flex-direction:column;align-items:stretch;gap:4px">${D.length?Ln('টোটাল পাঠিয়েছেন',tk(g))+(c?Ln('বিকাশ চার্জ (জমার সময়)','−'+tk(c),'out'):'')+Ln('মোট জমা (চার্জ বাদে)',tk(g-c),'in'):''}${W.length?Ln('তোলা হয়েছে (হাতে)','−'+tk(wh),'out')+(wc?Ln('বিকাশ চার্জ (তোলার সময়)','−'+tk(wc),'out'):''):''}${Lo.length?Ln('অন্যে/পরিবার নিয়েছে','−'+tk(lo),'out'):''}${Rp.length?Ln('ফেরত এসেছে','+'+tk(rp),'in'):''}<div style="${rw};border-top:0.5px solid var(--border);padding-top:6px;margin-top:4px"><span style="font-weight:600">বর্তমান জমা (বাকি)</span><b style="font-size:17px">${tk(bal(p))}</b></div></div>`;
  const T={};p.tx.filter(x=>x.t==='l'||x.t==='w').forEach(x=>{const n=x.t==='w'?'নিজে উত্তোলন':x.who,o=T[n]||(T[n]={n,k:x.t==='w'?'w':x.k,a:0,r:0});o.a+=x.a;o.r+=rpd(p,x.id)});
  const R=Object.values(T);
  if(R.length)h+='<h3 style="margin:14px 0 0">কে কত নিয়েছে</h3>'+R.map(o=>`<div class="tx"><div>${esc(o.n)} <small style="color:var(--mu)">${{l:'ঋণ',m:'আমার নেওয়া',f:'পরিবার',w:''}[o.k]}</small>${o.k==='f'||o.k==='w'?'':`<span>ফেরত ${tk(o.r)} · বাকি ${tk(o.a-o.r)}</span>`}</div><div><b class="out">−${tk(o.a)}</b></div></div>`).join('');
@@ -172,12 +236,14 @@ const CH=()=>S.set||{m:'k',r:18.5};
 const calcFee=g=>{const c=CH();return Math.round((c.m==='k'?g/1000*c.r:c.r)*100)/100};
 function chgSet(){const c=CH();const r=prompt('বিকাশ চার্জ কত টাকা? এখন: '+c.r+(c.m==='k'?' (প্রতি ১,০০০ টাকায়)':' (প্রতিবার)'),c.r);if(r===null)return;
  const m=confirm('OK চাপলে: প্রতি ১,০০০ টাকায় এই চার্জ। Cancel চাপলে: প্রতিবার একবারে (ফ্ল্যাট)।');S.set={m:m?'k':'f',r:+r||c.r};save();fee()}
-function fee(){const e=$('tfee');if(!e)return;const g=+$('ta').value,on=$('tbk').checked&&$('tmd').value==='বিকাশ';
- if(!on){e.textContent='';return}if(!(g>0)){e.textContent='টাকা লিখলে চার্জ দেখাবে';return}const c=calcFee(g);e.textContent='টোটাল '+tk(g)+' − চার্জ '+tk(c)+' = জমা হবে '+tk(g-c)}
+function fee(){const e=$('tfee');if(!e)return;const g=+$('ta').value,bk=$('tmd').value==='বিকাশ';
+ if(mode==='d'){if(!($('tbk').checked&&bk)){e.textContent='';return}if(!(g>0)){e.textContent='টাকা লিখলে চার্জ দেখাবে';return}const c=calcFee(g);e.textContent='টোটাল '+tk(g)+' − চার্জ '+tk(c)+' = জমা হবে '+tk(g-c);return}
+ if(mode==='w'){if(!($('twb').checked&&bk)){e.textContent='';return}if(!(g>0)){e.textContent='টাকা লিখলে হিসাব দেখাবে';return}const c=calcFee(g);
+ e.textContent=$('twm').value==='ex'?'হাতে '+tk(g)+' + চার্জ '+tk(c)+' = জমা কমবে '+tk(g+c):'টোটাল '+tk(g)+' − চার্জ '+tk(c)+' = হাতে পাবেন '+tk(g-c)+' (জমা কমবে '+tk(g)+')'}}
 function txMsg(p,x){const H={d:'➕ জমা: ',w:'➖ উত্তোলন: ',l:x.k==='f'?'👪 নিলেন: ':x.k==='m'?'🙋 আমি নিলাম (ফেরত দেব): ':'🤝 ঋণ দিলাম: ',r:x.k==='m'?'↩ আমার নেওয়া টাকা জমা দিলাম: ':'↩ ঋণ ফেরত পেলাম: '}[x.t];
  let t=H+(x.who||p.name)+' '+tk(x.a);
  if(x.who&&x.t!=='r')t+='\n(জমাদাতা: '+p.name+')';if(x.t==='r')t+='\n(জমা হলো: '+p.name+' এর হিসাবে)';
- if(x.c)t+='\n💸 টোটাল '+tk(x.g)+'\n➖ বিকাশ চার্জ '+tk(x.c)+'\n✅ জমা হলো '+tk(x.a);
+ if(x.c)t+=x.t==='w'?(x.ex?'\n💸 হাতে '+tk(x.h)+' + বিকাশ চার্জ '+tk(x.c)+'\n➖ জমা কমল '+tk(x.a):'\n💸 টোটাল '+tk(x.g)+' − বিকাশ চার্জ '+tk(x.c)+'\n✅ হাতে পেল '+tk(x.h)):'\n💸 টোটাল '+tk(x.g)+'\n➖ বিকাশ চার্জ '+tk(x.c)+'\n✅ জমা হলো '+tk(x.a);
  t+='\n📅 '+fd(x.d)+(x.m?' · 💳 '+x.m:'')+'\n'+p.name+' এর বাকি জমা: '+tk(bal(p));
  if((x.who&&x.k!=='f')||x.t==='r'){const o=p.tx.filter(y=>y.t==='l'&&y.k!=='f'&&y.who===x.who).reduce((s,y)=>s+outs(p,y),0);t+='\n'+x.who+' এর ঋণ বাকি: '+tk(o)}
  return t}
@@ -207,13 +273,14 @@ let bt=null;
 async function tgApi(m,body,form){const c=TG();if(!c.token||!c.chat)throw new Error('টেলিগ্রাম সেটিং দিন');
  const r=await fetch('https://api.telegram.org/bot'+c.token+'/'+m,form?{method:'POST',body}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  const j=await r.json();if(!j.ok)throw new Error(j.description||'ত্রুটি');return j.result}
-function note(t,bl){if(S.demo)return;const c=TG();if(!c.token||c.off)return;
+function note(t,bl){const c=TG();if(!c.token||c.off)return;
  (bl?(()=>{const f=new FormData();f.append('chat_id',c.chat);f.append('caption',t);f.append('photo',bl,'proof.jpg');return tgApi('sendPhoto',f,true)})():tgApi('sendMessage',{chat_id:c.chat,text:t})).then(()=>cs('🤖 টেলিগ্রামে পাঠানো হয়েছে ✓')).catch(()=>cs('⚠ টেলিগ্রামে পাঠানো যায়নি'))}
-function bkSoon(){if(S.demo||!TG().token)return;clearTimeout(bt);bt=setTimeout(tgBackup,15000)}
-async function tgBackup(){bt=null;const c=TG();if(!c.token||S.demo)return;
+function bkSoon(){if(!TG().token)return;clearTimeout(bt);bt=setTimeout(tgBackup,3000)}
+async function tgBackup(){bt=null;const c=TG();if(!c.token)return;
+ if(!S.people.length&&!S.wifi.length){cs('⚠ হিসাব ফাঁকা, তাই ব্যাকআপ পাঠানো হয়নি');return}
  try{const f=new FormData();f.append('chat_id',c.chat);f.append('disable_notification','true');
  f.append('caption','📦 অটো ব্যাকআপ · '+new Date().toLocaleString('bn-BD'));
- f.append('document',new Blob([bjson()],{type:'application/json'}),'amanot-backup.json');
+ f.append('document',new Blob([bjson()],{type:'application/json'}),'amanot-backup-'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'.json');
  const m=await tgApi('sendDocument',f,true);
  await tgApi('pinChatMessage',{chat_id:c.chat,message_id:m.message_id,disable_notification:true});
  const p=localStorage.getItem('amanot_pin');if(p)tgApi('unpinChatMessage',{chat_id:c.chat,message_id:+p}).catch(()=>{});
@@ -255,8 +322,123 @@ function openB(){show(`<div style="display:flex;justify-content:space-between"><
 function bkSave(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bjson()],{type:'application/json'}));a.download='amanot-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();mark();$('bm').textContent='✅ ব্যাকআপ ফাইল নামানো হয়েছে'}catch(e){bkCopy()}}
 function bkCopy(){const m=$('bm');try{navigator.clipboard.writeText(bjson()).then(()=>{mark();m.textContent='✅ কপি হয়েছে। নোট বা হোয়াটসঅ্যাপে সেভ করে রাখুন'}).catch(()=>{m.textContent='⚠ কপি করা যায়নি'})}catch(e){m.textContent='⚠ কপি করা যায়নি'}}
 function rsFile(i){const f=i.files[0];if(f)f.text().then(rsText)}
-function rsText(t){try{const d=JSON.parse(t);if(!d||!Array.isArray(d.people))throw 0;if(!confirm('বর্তমান তথ্য মুছে ব্যাকআপের তথ্য বসবে। ঠিক আছে?'))return;d.wifi=d.wifi||[];S=d;save();closeS();render();wr()}catch(e){($('bm')||$('tm')||{}).textContent='⚠ ব্যাকআপটি ঠিক নেই'}}
-load();if(!S.wifi)S.wifi=S.demo?demoW():[];render();wr();persist();lbShow();reg();
+function rsText(t){try{const d=JSON.parse(t);if(!d||!Array.isArray(d.people))throw 0;if(!confirm('বর্তমান তথ্য মুছে ব্যাকআপের তথ্য বসবে। ঠিক আছে?'))return;d.wifi=d.wifi||[];S=d;normS();save();closeS();buildTabs();renderAll()}catch(e){($('bm')||$('tm')||{}).textContent='⚠ ব্যাকআপটি ঠিক নেই'}}
+
+/* ===== খাতা বাছাই ও ট্যাব ===== */
+const MODS={dep:{i:'💰',n:'আমানত',d:'অন্যের টাকা জমা রাখা, ঋণ, বিকাশ চার্জ',f:'＋ নতুন ব্যক্তি'},
+ bk:{i:'📒',n:'জমা-খরচ',d:'নিজের বা সংসারের হিসাব। কিসের জন্য খরচ, ছবিসহ',f:'＋ নতুন খাতা'},
+ sp:{i:'🖨',n:'দোকান',d:'প্রেস বা দোকানের বিল: মাপ × রেট, বাকি-পাওনা',f:'＋ নতুন কাস্টমার'},
+ wf:{i:'📶',n:'মাসিক বিল',d:'ওয়াইফাই বা ভাড়ার মাসিক আদায়',f:'＋ নতুন গ্রাহক'}};
+const ym0=()=>today().slice(0,7);
+function normS(){S.people=S.people||[];S.wifi=S.wifi||[];S.bk=S.bk||[];S.sp=S.sp||[];S.rates=S.rates||{};if(!S.mods&&(S.people.length||S.wifi.length))S.mods=['dep','wf']}
+function buildTabs(){const m=S.mods||['bk'];if(!m.includes(tb))tb=m[0];
+ $('seg').innerHTML=m.map(k=>`<button class="${k===tb?'on':''}" onclick="tab('${k}')">${MODS[k].i} ${MODS[k].n}</button>`).join('');
+ ['dep','wf','bk','sp'].forEach(k=>$(k).style.display=(k===tb&&m.includes(k))?'':'none');$('fab').textContent=MODS[tb].f}
+function tab(k){tb=k;buildTabs()}
+function fabGo(){({dep:openAdd,wf:openW,bk:bkNew,sp:spNew})[tb]()}
+function renderAll(){render();wr();bkR();spR()}
+function openMods(first){const m=S.mods||[];show(`<h1>${first?'স্বাগতম! 👋':'⚙ খাতা বাছুন'}</h1><p class="l">কী ধরনের হিসাব রাখবেন? এক বা একাধিক বাছুন। পরে যখন খুশি বদলানো যাবে।</p>${Object.keys(MODS).map(k=>`<label class="mod"><input type="checkbox" value="${k}" ${m.includes(k)?'checked':''}><span class="mi">${MODS[k].i}</span><span><b>${MODS[k].n}</b><small>${MODS[k].d}</small></span></label>`).join('')}<button style="width:100%;margin-top:16px" onclick="saveMods()">${first?'শুরু করুন':'সেভ করুন'}</button>`)}
+function saveMods(){const v=[...document.querySelectorAll('.mod input:checked')].map(i=>i.value);if(!v.length)return;S.mods=['dep','bk','sp','wf'].filter(k=>v.includes(k));save();closeS();buildTabs();renderAll()}
+function boot(){load();normS();buildTabs();renderAll();if(!S.mods)openMods(true)}
+
+/* ===== ছবি (একাধিক) ===== */
+async function savePhotos(p,files){const bl=[];for(let i=0;i<files.length&&i<6;i++){try{const b=await shrink(files[i]);await imgPut(p+'_'+i,b);bl.push(b)}catch(e){}}return bl}
+async function showImgs(p,n,back){let h=`<button class="g" onclick="${back}">← ফিরে যান</button>`;
+ for(let i=0;i<n;i++){try{const b=await imgGet(p+'_'+i);if(b)h+=`<img src="${URL.createObjectURL(b)}" style="width:100%;border-radius:14px;margin-top:10px">`}catch(e){}}
+ if(h.indexOf('<img')<0)h+='<p class="l" style="margin-top:12px">ছবি এই ফোনে নেই। টেলিগ্রামে পাঠানো আছে।</p>';show(h)}
+function delImgs(p,n){for(let i=0;i<n;i++)imgDel(p+'_'+i)}
+function noteN(t,bl){if(!bl||!bl.length)return note(t);const c=TG();if(!c.token||c.off)return;
+ const send=(b,cap)=>{const f=new FormData();f.append('chat_id',c.chat);if(cap)f.append('caption',cap);f.append('photo',b,'p.jpg');return tgApi('sendPhoto',f,true)};
+ send(bl[0],t).then(()=>bl.slice(1).reduce((p,b)=>p.then(()=>send(b)),Promise.resolve())).then(()=>cs('🤖 টেলিগ্রামে পাঠানো হয়েছে ✓')).catch(()=>cs('⚠ টেলিগ্রামে পাঠানো যায়নি'))}
+const PIC='<small class="l">📷 ছবি / স্ক্রিনশট (একাধিক দেওয়া যায়)</small>';
+
+/* ===== জমা-খরচ খাতা ===== */
+const isUp=x=>x.t==='i'||x.t==='b';
+const bkB=b=>b.tx.reduce((s,x)=>s+(isUp(x)?x.a:-x.a),0);
+const bkOwe=b=>{const m={};b.tx.forEach(x=>{if(x.t!=='b'&&x.t!=='p')return;const o=m[x.why]||(m[x.why]={n:x.why,b:0,p:0});if(x.t==='b')o.b+=x.a;else o.p+=x.a});return Object.values(m)};
+const bkOwed=b=>bkOwe(b).reduce((s,o)=>s+Math.max(o.b-o.p,0),0);
+const LND=()=>[...new Set(S.bk.flatMap(b=>b.tx.filter(x=>x.t==='b').map(x=>x.why)))];
+const bkLbl=x=>x.t==='b'?'🤝 '+x.why+' থেকে ঋণ নিলাম':x.t==='p'?'↩ '+x.why+' কে ঋণ শোধ':(x.why||(x.t==='i'?'জমা':'খরচ'));
+const bkAcc=b=>{const m={};b.tx.forEach(x=>{const k=x.acc||'নির্ধারিত নয়',o=m[k]||(m[k]={n:k,b:0,ld:''});o.b+=isUp(x)?x.a:-x.a;if(isUp(x)&&x.d>o.ld)o.ld=x.d;if(x.t==='b')o.ln=1});return Object.values(m).sort((a,c)=>c.b-a.b)};
+const ACCS=()=>[...new Set(S.bk.flatMap(b=>b.tx.map(x=>x.acc)).filter(Boolean))];
+let cb=null,bmo='o';
+function bkR(){const L=S.bk;let mo=0;L.forEach(b=>b.tx.forEach(x=>{if(x.t==='o'&&x.d.slice(0,7)===ym0())mo+=x.a}));
+ $('bkh').innerHTML=`<small>সব খাতায় বর্তমান জমা</small><b>${tk(L.reduce((s,b)=>s+bkB(b),0))}</b><div class="row"><div>খাতা<b>${bn(L.length)}</b></div><div>এই মাসে খরচ<b>${tk(mo)}</b></div><div>ঋণ বাকি<b>${tk(L.reduce((s,b)=>s+bkOwed(b),0))}</b></div></div>`;
+ $('bkl').innerHTML=L.map(b=>`<div class="card" onclick="bkO(${b.id})"><div><div class="n">${esc(b.name)}</div><div class="s">${b.tx.length?'সর্বশেষ: '+fd(b.tx[b.tx.length-1].d):'কোনো লেনদেন নেই'}${bkOwed(b)?' · ঋণ বাকি '+tk(bkOwed(b)):''}</div></div><div class="amt">${tk(bkB(b))}</div></div>`).join('')||'<div class="empty">📒<br>"＋ নতুন খাতা" চেপে শুরু করুন<br><small>যেমন: সংসার খরচ, বিদেশের টাকা, ব্যবসা</small></div>'}
+function bkNew(){show(`<h1>নতুন খাতা</h1><input id="bn1" placeholder="খাতার নাম (যেমন: সংসার খরচ)"><div class="chips">${['সংসার খরচ','বিদেশের টাকা','ব্যবসা','ব্যক্তিগত'].map(n=>`<button class="g" onclick="$('bn1').value='${n}'">${n}</button>`).join('')}</div><div class="tabs"><button class="g" onclick="closeS()">বাতিল</button><button onclick="bkAdd()">তৈরি করুন</button></div>`)}
+function bkAdd(){const n=$('bn1').value.trim();if(!n)return;S.bk.push({id:Date.now(),name:n,tx:[]});save();closeS();bkR()}
+function bkO(id){cb=S.bk.find(b=>b.id===id);bmo='o';bkD()}
+const WHY=()=>[...new Set(S.bk.flatMap(b=>b.tx.map(x=>x.why)).filter(Boolean))];
+function bkD(){const b=cb,mon=b.tx.filter(x=>x.t==='o'&&x.d.slice(0,7)===ym0()),C={};mon.forEach(x=>{const k=x.why||'অন্যান্য';C[k]=(C[k]||0)+x.a});
+ const cs_=Object.entries(C).sort((a,c)=>c[1]-a[1]),mx=cs_.length?cs_[0][1]:1,mt=mon.reduce((s,x)=>s+x.a,0),W=WHY();
+ show(`<div class="ph"><h1>${esc(b.name)}</h1><button class="g" onclick="closeS()">✕</button></div>
+ <div class="hero"><small>বর্তমান জমা</small><b>${tk(bkB(b))}</b><div class="row"><div>মোট জমা<b>${tk(b.tx.filter(x=>x.t==='i').reduce((s,x)=>s+x.a,0))}</b></div><div>এই মাসে খরচ<b>${tk(mt)}</b></div><div>ঋণ বাকি<b>${tk(bkOwed(b))}</b></div></div></div>
+ ${b.tx.length?`<h3>টাকা কোথায় আছে</h3>`+bkAcc(b).map(o=>`<div class="tx"><div>${o.ln?'🤝 ঋণ — ':'🏦 '}${esc(o.n)}<span>${o.ld?(o.ln?'ঋণ নেওয়া: ':'সর্বশেষ জমা: ')+fd(o.ld):''}</span></div><div><b class="${o.b<0?'out':'in'}">${tk(o.b)}</b></div></div>`).join(''):''}
+ ${bkOwe(b).length?`<h3>ঋণ — আমি যাদের কাছে ঋণী</h3>`+bkOwe(b).map(o=>`<div class="tx"><div>🤝 ${esc(o.n)}<span>নিয়েছি ${tk(o.b)} · শোধ ${tk(o.p)}</span></div><div><b class="${o.b-o.p>0?'out':'in'}">${o.b-o.p>0?'বাকি '+tk(o.b-o.p):'শোধ ✓'}</b></div></div>`).join(''):''}
+ ${cs_.length?`<h3>এই মাসের খরচ, কিসে কত</h3>`+cs_.map(([k,v])=>`<div class="bar"><div class="bt"><span>${esc(k)}</span><b>${tk(v)}</b></div><div class="bf"><i style="width:${Math.max(4,v/mx*100)}%"></i></div></div>`).join(''):''}
+ <div class="tabs"><button class="${bmo==='i'?'':'g'}" onclick="bmo='i';bkD()">＋ জমা / আয়</button><button class="${bmo==='o'?'':'g'}" onclick="bmo='o';bkD()">− খরচ</button></div>
+ <div class="tabs"><button class="${bmo==='b'?'':'g'}" onclick="bmo='b';bkD()">🤝 ঋণ নিলাম</button><button class="${bmo==='p'?'':'g'}" onclick="bmo='p';bkD()">↩ ঋণ শোধ</button></div>
+ <input id="ba" type="number" inputmode="decimal" placeholder="টাকা">${bmo==='b'||bmo==='p'?`<input id="bw" list="bwl" placeholder="${bmo==='b'?'কার কাছ থেকে ঋণ নিলেন (নাম)':'কাকে ঋণ শোধ করলেন (নাম)'}"><datalist id="bwl">${LND().map(l=>`<option value="${esc(l)}">`).join('')}</datalist><div class="chips">${LND().map(l=>`<button class="g" onclick="$('bw').value=this.textContent">${esc(l)}</button>`).join('')}</div>`:`<input id="bw" list="bwl" placeholder="${bmo==='o'?'কিসের জন্য (যেমন: বাজার, ওষুধ)':'কোথা থেকে (যেমন: বিদেশের টাকা, বেতন)'}"><datalist id="bwl">${W.map(w=>`<option value="${esc(w)}">`).join('')}</datalist><div class="chips">${W.slice(0,8).map(w=>`<button class="g" onclick="$('bw').value=this.textContent">${esc(w)}</button>`).join('')}</div>`}
+ ${bmo==='b'?'':`<input id="bac" list="bacl" value="${(bmo==='o'||bmo==='p')&&bkAcc(b)[0]&&bkAcc(b)[0].b>0?esc(bkAcc(b)[0].n):''}" placeholder="${bmo==='i'?'কোথায় জমা (যেমন: ডাচ-বাংলা ব্যাংক, বিকাশ, হাতে নগদ)':bmo==='p'?'কোন জায়গা থেকে শোধ দিলেন':'কোথা থেকে নিলেন (যেমন: ডাচ-বাংলা ব্যাংক, বা ঋণদাতার নাম)'}"><datalist id="bacl">${ACCS().map(a=>`<option value="${esc(a)}">`).join('')}</datalist><div class="chips">${ACCS().map(a=>`<button class="g" onclick="$('bac').value=this.textContent">${esc(a)}</button>`).join('')}</div>`}<small class="l">${bmo==='i'?'কোন তারিখে জমা দিয়েছেন':bmo==='b'?'কোন তারিখে ঋণ নিয়েছেন':bmo==='p'?'শোধের তারিখ':'খরচের তারিখ'}</small><input id="bd" type="date" value="${today()}"><select id="bmd">${MET}</select><input id="bn2" placeholder="নোট (ঐচ্ছিক)">${PIC}<input id="bs" type="file" accept="image/*" multiple>
+ <div class="warn" id="bwn"></div><button style="width:100%" onclick="bkTx()">${{o:'খরচ লিখুন',i:'জমা করুন',b:'ঋণ নিলাম লিখুন',p:'ঋণ শোধ লিখুন'}[bmo]}</button>
+ <h3>ইতিহাস</h3>${b.tx.slice().reverse().map(x=>`<div class="tx"><div>${esc(bkLbl(x))}<span>${fd(x.d)}${x.acc&&x.t!=='b'?' · 🏦 '+esc(x.acc):''}${x.m?' · '+x.m:''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('k${x.id}',${x.s},'bkD()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="${isUp(x)?'in':'out'}">${isUp(x)?'+':'−'}${tk(x.a)}</b> <a onclick="bkDel(${x.id})" style="cursor:pointer">🗑</a></div></div>`).join('')||'<p class="l">এখনো কিছু লেখা হয়নি</p>'}
+ <div class="tabs"><button class="g" onclick="bkStmt()">📋 হিসাব কপি</button><button class="g" onclick="bkRm()">খাতা মুছুন</button></div>`)}
+async function bkTx(){const a=+$('ba').value,w=$('bwn');if(!(a>0)){w.textContent='⚠ টাকা লিখুন';return}
+ const why0=$('bw').value.trim();if((bmo==='b'||bmo==='p')&&!why0){w.textContent='⚠ নাম লিখুন';return}
+ const acc=bmo==='b'?why0:$('bac').value.trim();
+ if(bmo==='o'||bmo==='p'){const A=bkAcc(cb).find(o=>o.n===(acc||'নির্ধারিত নয়')),have=A?A.b:0;if(a>have&&!w.dataset.ok){w.textContent='⚠ '+(acc||'এখানে')+' জমা আছে '+tk(have)+', এর চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok=1;return}}
+ if(bmo==='p'){const O=bkOwe(cb).find(o=>o.n===why0),ow=O?O.b-O.p:0;if(a>ow&&!w.dataset.ok2){w.textContent='⚠ '+why0+'-এর ঋণ বাকি '+tk(ow)+', এর চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok2=1;return}}
+ const id=Date.now(),why=$('bw').value.trim(),d=$('bd').value||today(),m=$('bmd').value,n=$('bn2').value.trim(),bl=await savePhotos('k'+id,$('bs').files);
+ cb.tx.push({id,t:bmo,a,d,why,acc,m,s:bl.length,n});
+ noteN(({o:'🧾 খরচ: ',i:'💵 জমা: ',b:'🤝 ঋণ নিলাম: ',p:'↩ ঋণ শোধ: '}[bmo])+cb.name+' · '+tk(a)+(why?'\n'+(bmo==='b'||bmo==='p'?'👤 ':'📝 ')+why:'')+(acc&&bmo!=='b'?'\n🏦 '+acc:'')+'\n📅 '+fd(d)+' · 💳 '+m+(n?'\n'+n:'')+'\nএখন মোট জমা: '+tk(bkB(cb))+(bkOwed(cb)?'\n🤝 ঋণ বাকি: '+tk(bkOwed(cb)):''),bl);save();bkR();bkD()}
+function bkDel(id){if(!confirm('এই লেনদেন মুছবেন?'))return;const x=cb.tx.find(t=>t.id===id);delImgs('k'+id,x.s||0);note('🗑 মুছেছেন: '+cb.name+' · '+(x.why||'')+' '+tk(x.a));cb.tx=cb.tx.filter(t=>t.id!==id);save();bkR();bkD()}
+function bkRm(){if(!confirm(cb.name+' খাতা পুরো মুছবেন?'))return;note('🗑 খাতা মুছেছেন: '+cb.name);S.bk=S.bk.filter(b=>b!==cb);save();closeS();bkR()}
+function bkStmt(){const b=cb,t=b.name+' এর হিসাব\n'+b.tx.map(x=>fd(x.d)+': '+({i:'জমা +',o:'খরচ −',b:'ঋণ নিলাম +',p:'ঋণ শোধ −'}[x.t])+tk(x.a)+(x.why?' ('+x.why+')':'')).join('\n')+'\nবর্তমান জমা: '+tk(bkB(b));
+ try{navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে'))}catch(e){prompt('কপি করুন',t)}}
+
+/* ===== দোকান / প্রেস ===== */
+const ITEMS=['ব্যানার','পোস্টার','ফেস্টুন','স্টিকার','লিফলেট','ভিজিটিং কার্ড'];
+const spB=c=>c.jobs.reduce((s,j)=>s+j.a,0),spP=c=>c.pays.reduce((s,p)=>s+p.a,0),spD=c=>Math.round((spB(c)-spP(c))*100)/100;
+let cc=null,smo='j',spm='a';
+const jobTxt=j=>j.item+(j.pm==='a'?' '+bn(j.w)+'×'+bn(j.h)+' ফুট':'')+' × '+bn(j.q)+' পিস @ '+tk(j.r)+(j.pm==='a'?'/বর্গফুট':'/পিস')+(j.ex?' + '+tk(j.ex):'')+(j.dc?' − '+tk(j.dc):'');
+function spR(){const L=S.sp,mo=ym0();let due=0,bill=0,col=0;
+ L.forEach(c=>{due+=spD(c);c.jobs.forEach(j=>{if(j.d.slice(0,7)===mo)bill+=j.a});c.pays.forEach(p=>{if(p.d.slice(0,7)===mo)col+=p.a})});
+ $('sph').innerHTML=`<small>মোট বাকি (পাওনা)</small><b>${tk(due)}</b><div class="row"><div>এই মাসে বিল<b>${tk(bill)}</b></div><div>এই মাসে আদায়<b>${tk(col)}</b></div><div>কাস্টমার<b>${bn(L.length)}</b></div></div>`;
+ const q=($('spq').value||'').trim();
+ $('spl').innerHTML=L.filter(c=>c.name.includes(q)).map(c=>`<div class="card" onclick="spO(${c.id})"><div><div class="n">${esc(c.name)}</div><div class="s">${bn(c.jobs.length)} টি কাজ${c.phone?' · '+esc(c.phone):''}</div></div><div class="amt ${spD(c)>0?'out':'in'}">${spD(c)>0?'বাকি '+tk(spD(c)):'পরিশোধ ✓'}</div></div>`).join('')||'<div class="empty">🖨<br>"＋ নতুন কাস্টমার" চেপে শুরু করুন<br><small>প্রতিটি কাজে মাপ × রেট নিজে হিসাব হবে</small></div>'}
+function spNew(){show(`<h1>নতুন কাস্টমার</h1><input id="sn" placeholder="নাম / দোকানের নাম"><input id="sp1" placeholder="ফোন (ঐচ্ছিক)" inputmode="tel"><div class="tabs"><button class="g" onclick="closeS()">বাতিল</button><button onclick="spAdd()">যোগ করুন</button></div>`)}
+function spAdd(){const n=$('sn').value.trim();if(!n)return;S.sp.push({id:Date.now(),name:n,phone:$('sp1').value.trim(),jobs:[],pays:[]});save();closeS();spR()}
+function spO(id){cc=S.sp.find(c=>c.id===id);smo='j';spDraw()}
+function spVal(){const g=i=>+($(i)&&$(i).value)||0,q=g('jq')||1,r=g('jr'),ex=g('jx'),dc=g('jd'),w=g('jw'),h=g('jh'),area=spm==='a'?w*h:0,u=spm==='a'?area*q:q;return{q,r,ex,dc,w,h,area,u,a:Math.round((u*r+ex-dc)*100)/100}}
+function spCalc(){const v=spVal(),e=$('jv');if(!e)return;const f=n=>bn(Math.round(n*100)/100);
+ e.innerHTML=(spm==='a'?`${f(v.w)} × ${f(v.h)} = ${f(v.area)} বর্গফুট × ${f(v.q)} পিস = ${f(v.u)} বর্গফুট<br>× ${tk(v.r)}`:`${f(v.q)} পিস × ${tk(v.r)}`)+(v.ex?` + ${tk(v.ex)}`:'')+(v.dc?` − ${tk(v.dc)}`:'')+`<br><b style="font-size:17px">মোট বিল ${tk(v.a)}</b>`}
+function spPick(n){$('ji').value=n;const r=S.rates[n+spm];if(r)$('jr').value=r;spCalc()}
+function spDraw(){const c=cc,ev=[...c.jobs.map(j=>({k:'j',x:j})),...c.pays.map(p=>({k:'p',x:p}))].sort((a,b)=>b.x.d.localeCompare(a.x.d)||b.x.id-a.x.id),IT=[...new Set([...ITEMS,...c.jobs.map(j=>j.item)])];
+ const form=smo==='j'?`<input id="ji" list="jil" placeholder="কী বানাচ্ছেন (ব্যানার, পোস্টার...)"><datalist id="jil">${IT.map(i=>`<option value="${esc(i)}">`).join('')}</datalist><div class="chips">${IT.slice(0,7).map(i=>`<button class="g" onclick="spPick(this.textContent)">${esc(i)}</button>`).join('')}</div>
+ <div class="tabs"><button class="${spm==='a'?'':'g'}" onclick="spm='a';spDraw()">মাপ × রেট (বর্গফুট)</button><button class="${spm==='p'?'':'g'}" onclick="spm='p';spDraw()">পিস প্রতি দাম</button></div>
+ ${spm==='a'?`<div class="two"><input id="jw" type="number" inputmode="decimal" placeholder="চওড়া (ফুট)" oninput="spCalc()"><input id="jh" type="number" inputmode="decimal" placeholder="লম্বা (ফুট)" oninput="spCalc()"></div>`:''}
+ <div class="two"><input id="jq" type="number" inputmode="numeric" placeholder="কত পিস" value="1" oninput="spCalc()"><input id="jr" type="number" inputmode="decimal" placeholder="${spm==='a'?'রেট / বর্গফুট':'দাম / পিস'}" oninput="spCalc()"></div>
+ <div class="two"><input id="jx" type="number" inputmode="decimal" placeholder="বাড়তি চার্জ (ডিজাইন/ফ্রেম)" oninput="spCalc()"><input id="jd" type="number" inputmode="decimal" placeholder="ছাড়" oninput="spCalc()"></div>
+ <div class="demo" id="jv" style="display:block;line-height:1.7"></div>
+ <input id="jdt" type="date" value="${today()}"><input id="jn" placeholder="নোট (ঐচ্ছিক)">${PIC}<input id="jf" type="file" accept="image/*" multiple><div class="warn" id="jwn"></div><button style="width:100%" onclick="spJob()">বিলে যোগ করুন</button>`
+ :`<input id="spa" type="number" inputmode="decimal" placeholder="কত টাকা পেলেন" value="${spD(c)>0?spD(c):''}"><input id="jdt" type="date" value="${today()}"><select id="jm">${MET}</select><input id="jn" placeholder="নোট (ঐচ্ছিক)">${PIC}<input id="jf" type="file" accept="image/*" multiple><div class="warn" id="jwn"></div><button style="width:100%" onclick="spPay()">টাকা পেলাম</button>`;
+ show(`<div class="ph"><h1>${esc(c.name)}</h1><button class="g" onclick="closeS()">✕</button></div>
+ <div class="hero"><small>${spD(c)>0?'মোট বাকি':'পরিশোধ ✓'}</small><b>${tk(Math.max(spD(c),0))}</b><div class="row"><div>মোট বিল<b>${tk(spB(c))}</b></div><div>পেয়েছি<b>${tk(spP(c))}</b></div></div></div>
+ <div class="tabs"><button class="${smo==='j'?'':'g'}" onclick="smo='j';spDraw()">＋ নতুন কাজ</button><button class="${smo==='p'?'':'g'}" onclick="smo='p';spDraw()">💵 টাকা পেলাম</button></div>${form}
+ <h3>ইতিহাস</h3>${ev.map(({k,x})=>`<div class="tx"><div>${k==='j'?esc(x.item):'💵 টাকা পেলাম'}<span>${fd(x.d)}${k==='j'?' · '+jobTxt(x):(x.m?' · '+x.m:'')}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('s${x.id}',${x.s},'spDraw()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="${k==='j'?'out':'in'}">${k==='j'?'':'−'}${tk(x.a)}</b> <a onclick="spDel('${k}',${x.id})" style="cursor:pointer">🗑</a></div></div>`).join('')||'<p class="l">এখনো কিছু নেই</p>'}
+ <div class="tabs"><button class="g" onclick="spBill()">📄 বিল কপি</button><button class="g" onclick="spRm()">কাস্টমার মুছুন</button></div>`);if(smo==='j')spCalc()}
+async function spJob(){const v=spVal(),it=$('ji').value.trim(),w=$('jwn');if(!it||!(v.a>0)){w.textContent='⚠ কী বানাচ্ছেন আর রেট লিখুন';return}
+ if(spm==='a'&&!(v.area>0)){w.textContent='⚠ চওড়া ও লম্বা (ফুট) লিখুন';return}
+ const id=Date.now(),bl=await savePhotos('s'+id,$('jf').files);S.rates[it+spm]=v.r;
+ const j={id,d:$('jdt').value||today(),item:it,pm:spm,w:v.w,h:v.h,q:v.q,r:v.r,ex:v.ex,dc:v.dc,a:v.a,s:bl.length,n:$('jn').value.trim()};cc.jobs.push(j);
+ noteN('🖨 নতুন কাজ: '+cc.name+'\n'+jobTxt(j)+'\n💰 বিল '+tk(j.a)+'\n📅 '+fd(j.d)+'\nমোট বাকি: '+tk(spD(cc)),bl);save();spR();spDraw()}
+async function spPay(){const a=+$('spa').value;if(!(a>0))return;const id=Date.now(),bl=await savePhotos('s'+id,$('jf').files),d=$('jdt').value||today(),m=$('jm').value;
+ cc.pays.push({id,d,a,m,s:bl.length,n:$('jn').value.trim()});noteN('💵 টাকা পেলাম: '+cc.name+' · '+tk(a)+'\n📅 '+fd(d)+' · 💳 '+m+'\nবাকি: '+tk(spD(cc)),bl);save();spR();spDraw()}
+function spDel(k,id){if(!confirm('এটা মুছবেন?'))return;const L=k==='j'?cc.jobs:cc.pays,x=L.find(t=>t.id===id);delImgs('s'+id,x.s||0);note('🗑 মুছেছেন: '+cc.name+' · '+tk(x.a));if(k==='j')cc.jobs=cc.jobs.filter(t=>t.id!==id);else cc.pays=cc.pays.filter(t=>t.id!==id);save();spR();spDraw()}
+function spRm(){if(!confirm(cc.name+' কে পুরো মুছবেন?'))return;note('🗑 কাস্টমার মুছেছেন: '+cc.name);S.sp=S.sp.filter(c=>c!==cc);save();closeS();spR()}
+function spBill(){const c=cc,t='📄 বিল — '+c.name+'\n'+c.jobs.map(j=>'• '+fd(j.d)+': '+jobTxt(j)+' = '+tk(j.a)).join('\n')+'\n\nমোট বিল: '+tk(spB(c))+'\nপেয়েছি: '+tk(spP(c))+'\nবাকি: '+tk(Math.max(spD(c),0));
+ try{navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে। হোয়াটসঅ্যাপে পেস্ট করুন'))}catch(e){prompt('কপি করুন',t)}}
+boot();persist();lbShow();reg();
 </script>
 </body>
 </html>
