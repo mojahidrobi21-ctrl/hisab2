@@ -102,6 +102,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pr);box-
 .bf{height:10px;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}.bf i{box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
 .tx{padding:11px 2px}
 .empty{font-size:40px}.empty small{font-size:14px}
+.row{flex-wrap:wrap}.row>div{flex:1 1 28%;min-width:0}.hero .row b{font-size:18px;text-shadow:none;letter-spacing:-.2px;overflow-wrap:anywhere}.bar .bt span{min-width:0;overflow-wrap:anywhere;padding-right:10px}
 @media (prefers-reduced-motion:reduce){.hero{animation:none}*{transition:none!important}}
 </style>
 </head>
@@ -170,8 +171,8 @@ async function addT(){const g=+$('ta').value;if(!(g>0))return;const w=$('wn'),m=
  if(f){try{bl=await shrink(f);await imgPut('t'+id,bl);s=1}catch(e){}}
  const x={id,t:mode,a,d,m,s,n:$('tn').value.trim()};if(c){x.g=g;x.c=c}if(mode==='w'){x.h=hh;if(c&&$('twm').value==='ex')x.ex=1}if(who){x.who=who;x.k=k}
  cur.tx.push(x);note(txMsg(cur,x),bl);save();render();drawP()}
-function delT(id){if(!confirm('এই লেনদেন মুছবেন?'))return;note('🗑 লেনদেন মুছেছেন: '+cur.name);imgDel('t'+id);cur.tx=cur.tx.filter(x=>x.id!==id&&x.lid!==id);save();render();drawP()}
-function delP(){if(!confirm(cur.name+' কে পুরো মুছবেন?'))return;note('🗑 ব্যক্তি মুছেছেন: '+cur.name);S.people=S.people.filter(p=>p!==cur);save();closeS();render()}
+function delT(id){if(!confirm('এই লেনদেন মুছবেন?'))return;note('🗑 লেনদেন মুছেছেন: '+cur.name);imgDel('t'+id);tomb(id,...cur.tx.filter(x=>x.lid===id).map(x=>x.id));cur.tx=cur.tx.filter(x=>x.id!==id&&x.lid!==id);save();render();drawP()}
+function delP(){if(!confirm(cur.name+' কে পুরো মুছবেন?'))return;note('🗑 ব্যক্তি মুছেছেন: '+cur.name);tomb(cur.id);S.people=S.people.filter(p=>p!==cur);save();closeS();render()}
 const isDm=x=>x.id<1000;
 function clearAll(){if(!confirm('শুধু নমুনা তথ্য মুছবে। আপনার নিজের লেখা সব থাকবে। মুছবেন?'))return;S.people=S.people.filter(p=>!isDm(p));S.wifi=S.wifi.filter(c=>!isDm(c));S.demo=false;save();render();wr()}
 function copyS(){const p=cur;const t=`${p.name} এর হিসাব\n`+p.tx.map(x=>`${fd(x.d)}: ${lab(x)} ${isIn(x)?'+':'−'}${tk(x.a)}`).join('\n')+`\nমোট জমা: ${tk(bal(p))}`;
@@ -212,10 +213,10 @@ async function payW(){const a=Math.round(+$('pa').value),d=$('pd').value||today(
  const id=Date.now(),m=$('pm').value,f=$('ps').files[0];let s=0,bl=null;
  if(f){try{bl=await shrink(f);await imgPut('w'+id,bl);s=1}catch(e){}}
  cw.pays.push({id,ym:wm,a,d,m,s});note('📶 বিল পেলাম: '+cw.name+' · '+ml(wm)+' · '+tk(a)+'\n📅 '+fd(d)+' · 💳 '+m,bl);save();wr();wd()}
-function delPay(id){if(!confirm('এই বিল মুছবেন?'))return;note('🗑 বিল মুছেছেন: '+cw.name);imgDel('w'+id);cw.pays=cw.pays.filter(x=>x.id!==id);save();wr();wd()}
+function delPay(id){if(!confirm('এই বিল মুছবেন?'))return;note('🗑 বিল মুছেছেন: '+cw.name);imgDel('w'+id);tomb(id);cw.pays=cw.pays.filter(x=>x.id!==id);save();wr();wd()}
 function editFee(){const v=Math.round(+prompt('নতুন মাসিক বিল (টাকা)',cw.fee));if(v>0){cw.fee=v;save();wr();wd()}}
-function delW(){if(!confirm(cw.name+' কে মুছবেন?'))return;note('🗑 গ্রাহক মুছেছেন: '+cw.name);S.wifi=S.wifi.filter(c=>c!==cw);save();closeS();wr()}
-const bjson=()=>JSON.stringify(S);
+function delW(){if(!confirm(cw.name+' কে মুছবেন?'))return;note('🗑 গ্রাহক মুছেছেন: '+cw.name);tomb(cw.id);S.wifi=S.wifi.filter(c=>c!==cw);save();closeS();wr()}
+const bjson=()=>{const c=TG(),o=Object.assign({},S);if(c.token&&c.chat&&c.keep!==false)o._tg={token:c.token,chat:c.chat,off:!!c.off};return JSON.stringify(o)};
 
 function sumHtml(p){const rw='display:flex;justify-content:space-between',S_=(a,f)=>a.reduce((s,x)=>s+f(x),0),Ln=(l,v,c)=>`<div style="${rw}"><span>${l}</span><b${c?` class="${c}"`:''}>${v}</b></div>`;
  const D=p.tx.filter(x=>x.t==='d'),W=p.tx.filter(x=>x.t==='w'),Lo=p.tx.filter(x=>x.t==='l'),Rp=p.tx.filter(x=>x.t==='r');
@@ -277,14 +278,28 @@ function note(t,bl){const c=TG();if(!c.token||c.off)return;
  (bl?(()=>{const f=new FormData();f.append('chat_id',c.chat);f.append('caption',t);f.append('photo',bl,'proof.jpg');return tgApi('sendPhoto',f,true)})():tgApi('sendMessage',{chat_id:c.chat,text:t})).then(()=>cs('🤖 টেলিগ্রামে পাঠানো হয়েছে ✓')).catch(()=>cs('⚠ টেলিগ্রামে পাঠানো যায়নি'))}
 function bkSoon(){if(!TG().token)return;clearTimeout(bt);bt=setTimeout(tgBackup,3000)}
 async function tgBackup(){bt=null;const c=TG();if(!c.token)return;
- if(!S.people.length&&!S.wifi.length){cs('⚠ হিসাব ফাঁকা, তাই ব্যাকআপ পাঠানো হয়নি');return}
+ if(!S.people.length&&!S.wifi.length&&!S.bk.length&&!S.sp.length){cs('⚠ হিসাব ফাঁকা, তাই ব্যাকআপ পাঠানো হয়নি');return}
+ await tgPull();
  try{const f=new FormData();f.append('chat_id',c.chat);f.append('disable_notification','true');
  f.append('caption','📦 অটো ব্যাকআপ · '+new Date().toLocaleString('bn-BD'));
  f.append('document',new Blob([bjson()],{type:'application/json'}),'amanot-backup-'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'.json');
  const m=await tgApi('sendDocument',f,true);
  await tgApi('pinChatMessage',{chat_id:c.chat,message_id:m.message_id,disable_notification:true});
  const p=localStorage.getItem('amanot_pin');if(p)tgApi('unpinChatMessage',{chat_id:c.chat,message_id:+p}).catch(()=>{});
- localStorage.setItem('amanot_pin',m.message_id);mark();cs('📦 টেলিগ্রামে ব্যাকআপ গেছে ✓')}catch(e){cs('⚠ টেলিগ্রাম ব্যাকআপ হয়নি')}}
+ localStorage.setItem('amanot_pin',m.message_id);if(m.document)localStorage.setItem('amanot_last',m.document.file_unique_id);mark();cs('📦 টেলিগ্রামে ব্যাকআপ গেছে ✓')}catch(e){cs('⚠ টেলিগ্রাম ব্যাকআপ হয়নি')}}
+let pulling=false;
+const idc=o=>(JSON.stringify(o).match(/"id":/g)||[]).length;
+async function tgPull(manual){const c=TG();if(!c.token||!c.chat||pulling)return;pulling=true;
+ try{const ch=await tgApi('getChat',{chat_id:c.chat}),f=ch.pinned_message&&ch.pinned_message.document;
+  if(!f){if(manual)cs('ℹ টেলিগ্রামে ব্যাকআপ নেই');return}
+  if(!manual&&localStorage.getItem('amanot_last')===f.file_unique_id)return;
+  const fl=await tgApi('getFile',{file_id:f.file_id}),r=await fetch('https://api.telegram.org/file/bot'+c.token+'/'+fl.file_path),d=JSON.parse(await r.text());
+  if(!d||!Array.isArray(d.people))return;delete d._tg;
+  normS();const n0=JSON.stringify(S).length;mergeInto(d);normS();const ch2=JSON.stringify(S).length!==n0;
+  localStorage.setItem('amanot_last',f.file_unique_id);try{localStorage.setItem('amanot',JSON.stringify(S))}catch(e){}
+  buildTabs();renderAll();if(obOpen&&S.mods){obOpen=false;closeS()}cs(ch2?'🔄 অন্য ফোনের নতুন হিসাব যুক্ত হয়েছে ✓':'🔄 সিঙ্ক ঠিক আছে ✓');
+  if(idc(S)>idc(d))bkSoon()
+ }catch(e){if(manual)cs('⚠ সিঙ্ক হয়নি')}finally{pulling=false}}
 async function tgRestore(){const m=$('tm');try{const ch=await tgApi('getChat',{chat_id:TG().chat});const f=ch.pinned_message&&ch.pinned_message.document;
  if(!f){m.textContent='⚠ টেলিগ্রামে পিন করা ব্যাকআপ পাওয়া যায়নি';return}
  const fl=await tgApi('getFile',{file_id:f.file_id});const r=await fetch('https://api.telegram.org/file/bot'+TG().token+'/'+fl.file_path);rsText(await r.text())}catch(e){m.textContent='⚠ ফেরত আনা যায়নি: '+e.message}}
@@ -292,11 +307,15 @@ function openT(){const c=TG();show(`<div style="display:flex;justify-content:spa
 <p style="font-size:13px;color:var(--mu)">@BotFather থেকে বট বানিয়ে টোকেন নিন। @userinfobot থেকে আপনার Chat ID নিন। তারপর নিজের বটকে একবার /start লিখুন।</p>
 <input id="tk" type="password" placeholder="বট টোকেন" value="${esc(c.token||'')}"><input id="tc" inputmode="numeric" placeholder="আপনার Chat ID" value="${esc(c.chat||'')}">
 <label style="display:block;margin-top:10px;font-size:14px"><input id="to" type="checkbox" style="width:auto;margin:0 6px 0 0" ${c.off?'':'checked'}>প্রতিটি লেনদেনের মেসেজ আসুক</label>
+<label style="display:block;margin-top:8px;font-size:14px"><input id="tkeep" type="checkbox" style="width:auto;margin:0 6px 0 0" ${c.keep===false?'':'checked'}>ব্যাকআপের সাথে টোকেন রাখুন (নতুন অ্যাপে নিজে যুক্ত হবে)</label>
+<p class="l" style="margin:4px 0 0">⚠ ব্যাকআপ ফাইলে বটের চাবি থাকে, তাই ফাইলটা কাউকে দেবেন না।</p>
 <button style="width:100%;margin-top:10px" onclick="tgSave()">সেভ ও টেস্ট</button>
 <div class="tabs"><button class="g" onclick="rDay()">📊 আজকের</button><button class="g" onclick="rDue()">📶 বকেয়া</button><button class="g" onclick="rLoan()">🤝 ঋণ</button></div>
+<p class="l" style="margin:10px 0 0">🔄 দুই ফোনে একই টোকেন ও Chat ID দিলে হিসাব নিজে মিলে যায়।</p><div class="tabs"><button class="g" onclick="tgPull(true).then(()=>{$('tm').textContent=$('cs').textContent})">🔄 এখনই সিঙ্ক করুন</button></div>
+<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input id="tmg" type="checkbox" style="width:auto;margin:0" checked>ফেরত আনার সময় মিলিয়ে নিন (কিছু মুছবে না)</label>
 <div class="tabs"><button class="g" onclick="tgBackup().then(()=>{$('tm').textContent=$('cs').textContent})">📦 এখনই ব্যাকআপ</button><button class="g" onclick="tgRestore()">⬇ ফেরত আনুন</button></div>
 <div class="warn" id="tm"></div>`)}
-async function tgSave(){localStorage.setItem('amanot_tg',JSON.stringify({token:$('tk').value.trim(),chat:$('tc').value.trim(),off:!$('to').checked}));
+async function tgSave(){localStorage.setItem('amanot_tg',JSON.stringify({token:$('tk').value.trim(),chat:$('tc').value.trim(),off:!$('to').checked,keep:$('tkeep').checked}));
  try{await tgApi('sendMessage',{chat_id:TG().chat,text:'✅ আমানত হিসাব টেলিগ্রামের সাথে যুক্ত হয়েছে'});$('tm').textContent='✅ সংযুক্ত! টেলিগ্রামে মেসেজ দেখুন'}catch(e){$('tm').textContent='⚠ '+e.message}}
 function sendR(t){tgApi('sendMessage',{chat_id:TG().chat,text:t}).then(()=>{$('tm').textContent='✅ পাঠানো হয়েছে'}).catch(e=>{$('tm').textContent='⚠ '+e.message})}
 function rDay(){const t=today();let L=[],i=0,o=0,w=0;
@@ -306,7 +325,7 @@ function rDay(){const t=today();let L=[],i=0,o=0,w=0;
 function rDue(){const L=S.wifi.filter(c=>c.since<=wm&&!pay(c,wm));
  sendR('📶 '+ml(wm)+' এর বকেয়া ('+bn(L.length)+' জন)\n'+(L.map(c=>'• '+c.name+' '+tk(c.fee)).join('\n')||'সবাই পরিশোধ করেছেন 🎉')+'\n\nমোট বাকি: '+tk(L.reduce((a,c)=>a+c.fee,0)))}
 function reg(){try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&bt){clearTimeout(bt);tgBackup()}})}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(bt){clearTimeout(bt);tgBackup()}}else tgPull()});setInterval(()=>{if(!document.hidden)tgPull()},60000)}
 
 function persist(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 function lbShow(){let t='';try{t=localStorage.getItem('amanot_lb')||''}catch(e){}$('lb').textContent=t?'সর্বশেষ ব্যাকআপ: '+fd(t):'এখনো ব্যাকআপ নেওয়া হয়নি'}
@@ -316,13 +335,19 @@ function openB(){show(`<div style="display:flex;justify-content:space-between"><
 <button style="width:100%" onclick="bkSave()">💾 ব্যাকআপ ফাইল সেভ করুন</button>
 <button class="g" style="width:100%;margin-top:8px" onclick="bkCopy()">📋 ব্যাকআপ কপি করুন (লেখা আকারে)</button>
 <h3 style="margin:18px 0 0">রিস্টোর</h3>
+<label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px"><input id="bmg" type="checkbox" style="width:auto;margin:0" checked>দুই ফোনের হিসাব মিলিয়ে নিন (কিছু মুছবে না)</label>
 <input type="file" accept=".json,application/json" onchange="rsFile(this)">
 <textarea id="rt" placeholder="অথবা কপি করা ব্যাকআপ এখানে পেস্ট করুন" rows="3" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit"></textarea>
 <button style="width:100%;margin-top:8px" onclick="rsText($('rt').value)">রিস্টোর করুন</button><div class="warn" id="bm"></div>`)}
 function bkSave(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bjson()],{type:'application/json'}));a.download='amanot-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();mark();$('bm').textContent='✅ ব্যাকআপ ফাইল নামানো হয়েছে'}catch(e){bkCopy()}}
 function bkCopy(){const m=$('bm');try{navigator.clipboard.writeText(bjson()).then(()=>{mark();m.textContent='✅ কপি হয়েছে। নোট বা হোয়াটসঅ্যাপে সেভ করে রাখুন'}).catch(()=>{m.textContent='⚠ কপি করা যায়নি'})}catch(e){m.textContent='⚠ কপি করা যায়নি'}}
 function rsFile(i){const f=i.files[0];if(f)f.text().then(rsText)}
-function rsText(t){try{const d=JSON.parse(t);if(!d||!Array.isArray(d.people))throw 0;if(!confirm('বর্তমান তথ্য মুছে ব্যাকআপের তথ্য বসবে। ঠিক আছে?'))return;d.wifi=d.wifi||[];S=d;normS();save();closeS();buildTabs();renderAll()}catch(e){($('bm')||$('tm')||{}).textContent='⚠ ব্যাকআপটি ঠিক নেই'}}
+function mergeInto(d){const D=new Set([...(S.dels||[]),...(d.dels||[])]);S.dels=[...D].slice(-4000);const U=(a,b,f)=>{a=a||[];(b||[]).forEach(x=>{const y=a.find(z=>z.id===x.id);if(!y)a.push(x);else if(f)f(y,x)});return a},T=(a,b)=>U(a,b).sort((p,q)=>(p.d||'').localeCompare(q.d||'')||p.id-q.id);
+ S.people=U(S.people,d.people,(y,x)=>{y.tx=T(y.tx,x.tx)});S.wifi=U(S.wifi,d.wifi,(y,x)=>{y.pays=U(y.pays,x.pays)});
+ S.bk=U(S.bk,d.bk,(y,x)=>{y.tx=T(y.tx,x.tx)});S.sp=U(S.sp,d.sp,(y,x)=>{y.jobs=T(y.jobs,x.jobs);y.pays=T(y.pays,x.pays)});
+ S.rates=Object.assign({},d.rates||{},S.rates||{});if(d.mods)S.mods=['dep','bk','sp','wf'].filter(k=>(S.mods||[]).includes(k)||d.mods.includes(k));
+ const F=a=>(a||[]).filter(x=>!D.has(x.id));S.people=F(S.people);S.people.forEach(p=>p.tx=F(p.tx));S.wifi=F(S.wifi);S.wifi.forEach(c=>c.pays=F(c.pays));S.bk=F(S.bk);S.bk.forEach(b=>b.tx=F(b.tx));S.sp=F(S.sp);S.sp.forEach(c=>{c.jobs=F(c.jobs);c.pays=F(c.pays)})}
+function rsText(t,mg){try{const d=JSON.parse(t);if(!d||!Array.isArray(d.people))throw 0;if(mg===undefined)mg=!!(($('bmg')&&$('bmg').checked)||($('tmg')&&$('tmg').checked));const tg=d._tg;delete d._tg;if(!confirm((mg?'দুই হিসাব মিলিয়ে নেওয়া হবে, কিছু মুছবে না।':'বর্তমান তথ্য মুছে ব্যাকআপের তথ্য বসবে।')+(tg&&tg.token?' টেলিগ্রামও নিজে যুক্ত হবে।':'')+' ঠিক আছে?'))return;if(tg&&tg.token&&tg.chat){localStorage.setItem('amanot_tg',JSON.stringify(Object.assign({},TG(),{token:tg.token,chat:tg.chat,off:tg.off})));cs('🤖 টেলিগ্রাম যুক্ত হয়েছে')}if(mg){normS();mergeInto(d)}else{d.wifi=d.wifi||[];S=d}normS();save();closeS();buildTabs();renderAll()}catch(e){($('bm')||$('tm')||{}).textContent='⚠ ব্যাকআপটি ঠিক নেই'}}
 
 /* ===== খাতা বাছাই ও ট্যাব ===== */
 const MODS={dep:{i:'💰',n:'আমানত',d:'অন্যের টাকা জমা রাখা, ঋণ, বিকাশ চার্জ',f:'＋ নতুন ব্যক্তি'},
@@ -330,16 +355,18 @@ const MODS={dep:{i:'💰',n:'আমানত',d:'অন্যের টাকা
  sp:{i:'🖨',n:'দোকান',d:'প্রেস বা দোকানের বিল: মাপ × রেট, বাকি-পাওনা',f:'＋ নতুন কাস্টমার'},
  wf:{i:'📶',n:'মাসিক বিল',d:'ওয়াইফাই বা ভাড়ার মাসিক আদায়',f:'＋ নতুন গ্রাহক'}};
 const ym0=()=>today().slice(0,7);
-function normS(){S.people=S.people||[];S.wifi=S.wifi||[];S.bk=S.bk||[];S.sp=S.sp||[];S.rates=S.rates||{};if(!S.mods&&(S.people.length||S.wifi.length))S.mods=['dep','wf']}
+function tomb(...ids){S.dels=S.dels||[];ids.forEach(i=>{if(!S.dels.includes(i))S.dels.push(i)})}
+function normS(){S.dels=S.dels||[];S.people=S.people||[];S.wifi=S.wifi||[];S.bk=S.bk||[];S.sp=S.sp||[];S.rates=S.rates||{};if(!S.mods&&(S.people.length||S.wifi.length))S.mods=['dep','wf']}
 function buildTabs(){const m=S.mods||['bk'];if(!m.includes(tb))tb=m[0];
  $('seg').innerHTML=m.map(k=>`<button class="${k===tb?'on':''}" onclick="tab('${k}')">${MODS[k].i} ${MODS[k].n}</button>`).join('');
  ['dep','wf','bk','sp'].forEach(k=>$(k).style.display=(k===tb&&m.includes(k))?'':'none');$('fab').textContent=MODS[tb].f}
 function tab(k){tb=k;buildTabs()}
 function fabGo(){({dep:openAdd,wf:openW,bk:bkNew,sp:spNew})[tb]()}
 function renderAll(){render();wr();bkR();spR()}
-function openMods(first){const m=S.mods||[];show(`<h1>${first?'স্বাগতম! 👋':'⚙ খাতা বাছুন'}</h1><p class="l">কী ধরনের হিসাব রাখবেন? এক বা একাধিক বাছুন। পরে যখন খুশি বদলানো যাবে।</p>${Object.keys(MODS).map(k=>`<label class="mod"><input type="checkbox" value="${k}" ${m.includes(k)?'checked':''}><span class="mi">${MODS[k].i}</span><span><b>${MODS[k].n}</b><small>${MODS[k].d}</small></span></label>`).join('')}<button style="width:100%;margin-top:16px" onclick="saveMods()">${first?'শুরু করুন':'সেভ করুন'}</button>`)}
-function saveMods(){const v=[...document.querySelectorAll('.mod input:checked')].map(i=>i.value);if(!v.length)return;S.mods=['dep','bk','sp','wf'].filter(k=>v.includes(k));save();closeS();buildTabs();renderAll()}
-function boot(){load();normS();buildTabs();renderAll();if(!S.mods)openMods(true)}
+let obOpen=false;
+function openMods(first){obOpen=!!first;const m=S.mods||[];show(`<h1>${first?'স্বাগতম! 👋':'⚙ খাতা বাছুন'}</h1><p class="l">কী ধরনের হিসাব রাখবেন? এক বা একাধিক বাছুন। পরে যখন খুশি বদলানো যাবে।</p>${Object.keys(MODS).map(k=>`<label class="mod"><input type="checkbox" value="${k}" ${m.includes(k)?'checked':''}><span class="mi">${MODS[k].i}</span><span><b>${MODS[k].n}</b><small>${MODS[k].d}</small></span></label>`).join('')}<button style="width:100%;margin-top:16px" onclick="saveMods()">${first?'শুরু করুন':'সেভ করুন'}</button>`)}
+function saveMods(){obOpen=false;const v=[...document.querySelectorAll('.mod input:checked')].map(i=>i.value);if(!v.length)return;S.mods=['dep','bk','sp','wf'].filter(k=>v.includes(k));save();closeS();buildTabs();renderAll()}
+function boot(){load();normS();buildTabs();renderAll();if(!S.mods)openMods(true);tgPull()}
 
 /* ===== ছবি (একাধিক) ===== */
 async function savePhotos(p,files){const bl=[];for(let i=0;i<files.length&&i<6;i++){try{const b=await shrink(files[i]);await imgPut(p+'_'+i,b);bl.push(b)}catch(e){}}return bl}
@@ -391,8 +418,8 @@ async function bkTx(){const a=+$('ba').value,w=$('bwn');if(!(a>0)){w.textContent
  const id=Date.now(),why=$('bw').value.trim(),d=$('bd').value||today(),m=$('bmd').value,n=$('bn2').value.trim(),bl=await savePhotos('k'+id,$('bs').files);
  cb.tx.push({id,t:bmo,a,d,why,acc,m,s:bl.length,n});
  noteN(({o:'🧾 খরচ: ',i:'💵 জমা: ',b:'🤝 ঋণ নিলাম: ',p:'↩ ঋণ শোধ: '}[bmo])+cb.name+' · '+tk(a)+(why?'\n'+(bmo==='b'||bmo==='p'?'👤 ':'📝 ')+why:'')+(acc&&bmo!=='b'?'\n🏦 '+acc:'')+'\n📅 '+fd(d)+' · 💳 '+m+(n?'\n'+n:'')+'\nএখন মোট জমা: '+tk(bkB(cb))+(bkOwed(cb)?'\n🤝 ঋণ বাকি: '+tk(bkOwed(cb)):''),bl);save();bkR();bkD()}
-function bkDel(id){if(!confirm('এই লেনদেন মুছবেন?'))return;const x=cb.tx.find(t=>t.id===id);delImgs('k'+id,x.s||0);note('🗑 মুছেছেন: '+cb.name+' · '+(x.why||'')+' '+tk(x.a));cb.tx=cb.tx.filter(t=>t.id!==id);save();bkR();bkD()}
-function bkRm(){if(!confirm(cb.name+' খাতা পুরো মুছবেন?'))return;note('🗑 খাতা মুছেছেন: '+cb.name);S.bk=S.bk.filter(b=>b!==cb);save();closeS();bkR()}
+function bkDel(id){if(!confirm('এই লেনদেন মুছবেন?'))return;const x=cb.tx.find(t=>t.id===id);delImgs('k'+id,x.s||0);note('🗑 মুছেছেন: '+cb.name+' · '+(x.why||'')+' '+tk(x.a));tomb(id);cb.tx=cb.tx.filter(t=>t.id!==id);save();bkR();bkD()}
+function bkRm(){if(!confirm(cb.name+' খাতা পুরো মুছবেন?'))return;note('🗑 খাতা মুছেছেন: '+cb.name);tomb(cb.id);S.bk=S.bk.filter(b=>b!==cb);save();closeS();bkR()}
 function bkStmt(){const b=cb,t=b.name+' এর হিসাব\n'+b.tx.map(x=>fd(x.d)+': '+({i:'জমা +',o:'খরচ −',b:'ঋণ নিলাম +',p:'ঋণ শোধ −'}[x.t])+tk(x.a)+(x.why?' ('+x.why+')':'')).join('\n')+'\nবর্তমান জমা: '+tk(bkB(b));
  try{navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে'))}catch(e){prompt('কপি করুন',t)}}
 
@@ -434,8 +461,8 @@ async function spJob(){const v=spVal(),it=$('ji').value.trim(),w=$('jwn');if(!it
  noteN('🖨 নতুন কাজ: '+cc.name+'\n'+jobTxt(j)+'\n💰 বিল '+tk(j.a)+'\n📅 '+fd(j.d)+'\nমোট বাকি: '+tk(spD(cc)),bl);save();spR();spDraw()}
 async function spPay(){const a=+$('spa').value;if(!(a>0))return;const id=Date.now(),bl=await savePhotos('s'+id,$('jf').files),d=$('jdt').value||today(),m=$('jm').value;
  cc.pays.push({id,d,a,m,s:bl.length,n:$('jn').value.trim()});noteN('💵 টাকা পেলাম: '+cc.name+' · '+tk(a)+'\n📅 '+fd(d)+' · 💳 '+m+'\nবাকি: '+tk(spD(cc)),bl);save();spR();spDraw()}
-function spDel(k,id){if(!confirm('এটা মুছবেন?'))return;const L=k==='j'?cc.jobs:cc.pays,x=L.find(t=>t.id===id);delImgs('s'+id,x.s||0);note('🗑 মুছেছেন: '+cc.name+' · '+tk(x.a));if(k==='j')cc.jobs=cc.jobs.filter(t=>t.id!==id);else cc.pays=cc.pays.filter(t=>t.id!==id);save();spR();spDraw()}
-function spRm(){if(!confirm(cc.name+' কে পুরো মুছবেন?'))return;note('🗑 কাস্টমার মুছেছেন: '+cc.name);S.sp=S.sp.filter(c=>c!==cc);save();closeS();spR()}
+function spDel(k,id){if(!confirm('এটা মুছবেন?'))return;const L=k==='j'?cc.jobs:cc.pays,x=L.find(t=>t.id===id);delImgs('s'+id,x.s||0);note('🗑 মুছেছেন: '+cc.name+' · '+tk(x.a));tomb(id);if(k==='j')cc.jobs=cc.jobs.filter(t=>t.id!==id);else cc.pays=cc.pays.filter(t=>t.id!==id);save();spR();spDraw()}
+function spRm(){if(!confirm(cc.name+' কে পুরো মুছবেন?'))return;note('🗑 কাস্টমার মুছেছেন: '+cc.name);tomb(cc.id);S.sp=S.sp.filter(c=>c!==cc);save();closeS();spR()}
 function spBill(){const c=cc,t='📄 বিল — '+c.name+'\n'+c.jobs.map(j=>'• '+fd(j.d)+': '+jobTxt(j)+' = '+tk(j.a)).join('\n')+'\n\nমোট বিল: '+tk(spB(c))+'\nপেয়েছি: '+tk(spP(c))+'\nবাকি: '+tk(Math.max(spD(c),0));
  try{navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে। হোয়াটসঅ্যাপে পেস্ট করুন'))}catch(e){prompt('কপি করুন',t)}}
 boot();persist();lbShow();reg();
