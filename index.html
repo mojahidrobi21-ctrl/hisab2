@@ -103,12 +103,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pr);box-
 .tx{padding:11px 2px}
 .empty{font-size:40px}.empty small{font-size:14px}
 .row{flex-wrap:wrap}.row>div{flex:1 1 28%;min-width:0}.hero .row b{font-size:18px;text-shadow:none;letter-spacing:-.2px;overflow-wrap:anywhere}.bar .bt span{min-width:0;overflow-wrap:anywhere;padding-right:10px}
+.syncbar{display:flex;align-items:center;gap:10px;margin:12px 2px 2px}.syncbar button{padding:8px 15px;font-size:14px}
+.toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translate(-50%,-24px);opacity:0;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:12px 18px;box-shadow:var(--sh);z-index:30;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center;font-size:14px}.toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.hero{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="hdr"><h1>📒 হিসাব খাতা</h1><button class="g" onclick="openMods()">⚙ খাতা</button></div>
 <div class="seg" id="seg"></div>
+<div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><span id="syncst" class="l"></span></div>
 <div id="dep"><div class="hero"><small>মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
 <div class="row"><div>ব্যক্তি<b id="cnt">০</b></div><div>আজ জমা<b id="tin">৳০</b></div><div>আজ উত্তোলন<b id="tout">৳০</b></div></div><div class="row"><div>ফেরত বাকি (ঋণ ও আমার নেওয়া)<b id="tloan">৳০</b></div></div></div>
 <input id="q" placeholder="🔍 নাম দিয়ে খুঁজুন" oninput="render()">
@@ -118,6 +121,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pr);box-
 <div class="chips" id="wch"></div><div id="wl"></div></div>
 <div id="bk" style="display:none"><div class="hero" id="bkh"></div><div id="bkl"></div></div>
 <div id="sp" style="display:none"><div class="hero" id="sph"></div><input id="spq" placeholder="🔍 কাস্টমার খুঁজুন" oninput="spR()"><div id="spl"></div></div>
+<div id="toast" class="toast"></div>
 <button class="fab" id="fab" onclick="fabGo()">＋ নতুন ব্যক্তি</button>
 
 <div style="text-align:center;margin-top:24px"><button class="g" onclick="openT()">🤖 টেলিগ্রাম</button> <button class="g" onclick="openB()">💾 ব্যাকআপ</button><div id="lb" style="font-size:12px;color:var(--mu);margin-top:6px"></div><div id="cs" style="font-size:12px;color:var(--mu);margin-top:4px"></div></div>
@@ -152,7 +156,7 @@ function addP(){const n=document.getElementById('nn').value.trim();if(!n)return;
  S.people.push({id:Date.now(),name:n,phone:document.getElementById('np').value.trim(),tx:[]});note('👤 নতুন ব্যক্তি: '+n);save();closeS();render()}
 function openP(id){cur=S.people.find(p=>p.id===id);mode='d';drawP()}
 function drawP(){const p=cur;
- show(`<div style="display:flex;justify-content:space-between"><h1>${esc(p.name)}</h1><button class="g" onclick="closeS()">✕</button></div>
+ show(`<div style="display:flex;justify-content:space-between"><h1>${esc(p.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('drawP')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
  <div class="hero"><small>বর্তমান জমা</small><b>${tk(bal(p))}</b></div>${sumHtml(p)}
  ${p.tx.some(x=>x.t==='l'&&x.k!=='f'&&outs(p,x)>0)?`<div class="demo" style="flex-direction:column;align-items:stretch"><b style="font-size:14px">ফেরত বাকি (ঋণ ও আমার নেওয়া)</b>${p.tx.filter(x=>x.t==='l'&&x.k!=='f'&&outs(p,x)>0).map(x=>`<div class="tx"><div>${esc(x.who)}${x.k==='m'?' <small>(আমার নেওয়া)</small>':''}<span>${fd(x.d)} · মোট ${tk(x.a)}</span></div><div><b class="out">${tk(outs(p,x))}</b> <button style="padding:6px 10px;font-size:13px" onclick="openRep(${x.id})">${x.k==='m'?'জমা দিলাম':'ফেরত পেলাম'}</button></div></div>`).join('')}</div>`:''}
  <div class="tabs"><button class="${mode==='d'?'':'g'}" onclick="mode='d';drawP()">＋ জমা</button><button class="${mode==='w'?'':'g'}" onclick="mode='w';drawP()">− উত্তোলন</button><button class="${mode==='l'?'':'g'}" onclick="mode='l';drawP()">🤝 অন্যে নিল</button></div>
@@ -201,7 +205,7 @@ function addW(){const n=$('wn1').value.trim(),f=Math.round(+$('wfee').value);if(
 function wo(id){cw=S.wifi.find(c=>c.id===id);wd()}
 function wd(){const c=cw,p=pay(c,wm),dm=[];
  {let[y,m]=c.since.split('-').map(Number);const now=today().slice(0,7);for(;;){const k=ymk(y,m);if(k>now)break;if(!pay(c,k))dm.push(k);m++;if(m>12){m=1;y++}}}
- show(`<div style="display:flex;justify-content:space-between"><h1>${esc(c.name)}</h1><button class="g" onclick="closeS();">✕</button></div>
+ show(`<div style="display:flex;justify-content:space-between"><h1>${esc(c.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('wd')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
  <div class="hero"><small>মাসিক বিল</small><b>${tk(c.fee)}</b></div>
  <h3 style="margin:14px 0 0">${ml(wm)}</h3>
  ${p?`<div class="demo"><span>✅ ${tk(p.a)} · ${fd(p.d)} তারিখে পরিশোধ${p.m?' · '+p.m:''}</span>${p.s?`<a onclick="showImg('w${p.id}','wd()')" style="cursor:pointer">📎</a>`:''}</div>`:`<input id="pa" type="number" inputmode="numeric" value="${c.fee}"><small style="color:var(--mu)">পেমেন্টের তারিখ ও মাধ্যম</small><input id="pd" type="date" value="${today()}"><select id="pm">${MET}</select><small style="color:var(--mu)">📎 স্ক্রিনশট (প্রমাণ, ঐচ্ছিক)</small><input id="ps" type="file" accept="image/*"><button style="width:100%;margin-top:8px" onclick="payW()">বিল পেলাম</button>`}
@@ -291,15 +295,22 @@ let pulling=false;
 const idc=o=>(JSON.stringify(o).match(/"id":/g)||[]).length;
 async function tgPull(manual){const c=TG();if(!c.token||!c.chat||pulling)return;pulling=true;
  try{const ch=await tgApi('getChat',{chat_id:c.chat}),f=ch.pinned_message&&ch.pinned_message.document;
-  if(!f){if(manual)cs('ℹ টেলিগ্রামে ব্যাকআপ নেই');return}
+  if(!f){if(manual)cs('ℹ টেলিগ্রামে ব্যাকআপ নেই');return null}
   if(!manual&&localStorage.getItem('amanot_last')===f.file_unique_id)return;
   const fl=await tgApi('getFile',{file_id:f.file_id}),r=await fetch('https://api.telegram.org/file/bot'+c.token+'/'+fl.file_path),d=JSON.parse(await r.text());
-  if(!d||!Array.isArray(d.people))return;delete d._tg;
+  if(!d||!Array.isArray(d.people))return false;delete d._tg;
   normS();const n0=JSON.stringify(S).length;mergeInto(d);normS();const ch2=JSON.stringify(S).length!==n0;
   localStorage.setItem('amanot_last',f.file_unique_id);try{localStorage.setItem('amanot',JSON.stringify(S))}catch(e){}
   buildTabs();renderAll();if(obOpen&&S.mods){obOpen=false;closeS()}cs(ch2?'🔄 অন্য ফোনের নতুন হিসাব যুক্ত হয়েছে ✓':'🔄 সিঙ্ক ঠিক আছে ✓');
-  if(idc(S)>idc(d))bkSoon()
- }catch(e){if(manual)cs('⚠ সিঙ্ক হয়নি')}finally{pulling=false}}
+  localStorage.setItem('amanot_syncAt',Date.now());syncLbl();if(idc(S)>idc(d))bkSoon();return true
+ }catch(e){if(manual)cs('⚠ সিঙ্ক হয়নি');return false}finally{pulling=false}}
+let tt=null;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)}
+function syncLbl(){const t=+localStorage.getItem('amanot_syncAt');$('syncst').textContent=t?'সর্বশেষ সিঙ্ক: '+new Date(t).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}):''}
+async function syncNow(re){const c=TG();if(!c.token||!c.chat){toast('আগে নিচে 🤖 টেলিগ্রামে টোকেন ও Chat ID দিন');return}
+ toast('🔄 সিঙ্ক হচ্ছে...');const n0=idc(S),r=await tgPull(true);const n1=idc(S);
+ toast(r===false?'⚠ সিঙ্ক হয়নি। নেট ও টেলিগ্রাম সেটিং দেখুন':r===null?'ℹ টেলিগ্রামে এখনো কোনো ব্যাকআপ নেই। অন্য ফোনে একটা লেনদেন লিখে ১ মিনিট অপেক্ষা করুন':n1>n0?'✅ '+bn(n1-n0)+'টি নতুন তথ্য যুক্ত হয়েছে':'✅ হিসাব আপ-টু-ডেট, নতুন কিছু নেই');
+ if(re){const ex={drawP:()=>S.people.includes(cur),wd:()=>S.wifi.includes(cw),bkD:()=>S.bk.includes(cb),spDraw:()=>S.sp.includes(cc)}[re],fn={drawP,wd,bkD,spDraw}[re];if(ex()){fn()}else closeS()}}
 async function tgRestore(){const m=$('tm');try{const ch=await tgApi('getChat',{chat_id:TG().chat});const f=ch.pinned_message&&ch.pinned_message.document;
  if(!f){m.textContent='⚠ টেলিগ্রামে পিন করা ব্যাকআপ পাওয়া যায়নি';return}
  const fl=await tgApi('getFile',{file_id:f.file_id});const r=await fetch('https://api.telegram.org/file/bot'+TG().token+'/'+fl.file_path);rsText(await r.text())}catch(e){m.textContent='⚠ ফেরত আনা যায়নি: '+e.message}}
@@ -366,7 +377,7 @@ function renderAll(){render();wr();bkR();spR()}
 let obOpen=false;
 function openMods(first){obOpen=!!first;const m=S.mods||[];show(`<h1>${first?'স্বাগতম! 👋':'⚙ খাতা বাছুন'}</h1><p class="l">কী ধরনের হিসাব রাখবেন? এক বা একাধিক বাছুন। পরে যখন খুশি বদলানো যাবে।</p>${Object.keys(MODS).map(k=>`<label class="mod"><input type="checkbox" value="${k}" ${m.includes(k)?'checked':''}><span class="mi">${MODS[k].i}</span><span><b>${MODS[k].n}</b><small>${MODS[k].d}</small></span></label>`).join('')}<button style="width:100%;margin-top:16px" onclick="saveMods()">${first?'শুরু করুন':'সেভ করুন'}</button>`)}
 function saveMods(){obOpen=false;const v=[...document.querySelectorAll('.mod input:checked')].map(i=>i.value);if(!v.length)return;S.mods=['dep','bk','sp','wf'].filter(k=>v.includes(k));save();closeS();buildTabs();renderAll()}
-function boot(){load();normS();buildTabs();renderAll();if(!S.mods)openMods(true);tgPull()}
+function boot(){load();normS();buildTabs();renderAll();syncLbl();if(!S.mods)openMods(true);tgPull()}
 
 /* ===== ছবি (একাধিক) ===== */
 async function savePhotos(p,files){const bl=[];for(let i=0;i<files.length&&i<6;i++){try{const b=await shrink(files[i]);await imgPut(p+'_'+i,b);bl.push(b)}catch(e){}}return bl}
@@ -398,7 +409,7 @@ function bkO(id){cb=S.bk.find(b=>b.id===id);bmo='o';bkD()}
 const WHY=()=>[...new Set(S.bk.flatMap(b=>b.tx.map(x=>x.why)).filter(Boolean))];
 function bkD(){const b=cb,mon=b.tx.filter(x=>x.t==='o'&&x.d.slice(0,7)===ym0()),C={};mon.forEach(x=>{const k=x.why||'অন্যান্য';C[k]=(C[k]||0)+x.a});
  const cs_=Object.entries(C).sort((a,c)=>c[1]-a[1]),mx=cs_.length?cs_[0][1]:1,mt=mon.reduce((s,x)=>s+x.a,0),W=WHY();
- show(`<div class="ph"><h1>${esc(b.name)}</h1><button class="g" onclick="closeS()">✕</button></div>
+ show(`<div class="ph"><h1>${esc(b.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('bkD')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
  <div class="hero"><small>বর্তমান জমা</small><b>${tk(bkB(b))}</b><div class="row"><div>মোট জমা<b>${tk(b.tx.filter(x=>x.t==='i').reduce((s,x)=>s+x.a,0))}</b></div><div>এই মাসে খরচ<b>${tk(mt)}</b></div><div>ঋণ বাকি<b>${tk(bkOwed(b))}</b></div></div></div>
  ${b.tx.length?`<h3>টাকা কোথায় আছে</h3>`+bkAcc(b).map(o=>`<div class="tx"><div>${o.ln?'🤝 ঋণ — ':'🏦 '}${esc(o.n)}<span>${o.ld?(o.ln?'ঋণ নেওয়া: ':'সর্বশেষ জমা: ')+fd(o.ld):''}</span></div><div><b class="${o.b<0?'out':'in'}">${tk(o.b)}</b></div></div>`).join(''):''}
  ${bkOwe(b).length?`<h3>ঋণ — আমি যাদের কাছে ঋণী</h3>`+bkOwe(b).map(o=>`<div class="tx"><div>🤝 ${esc(o.n)}<span>নিয়েছি ${tk(o.b)} · শোধ ${tk(o.p)}</span></div><div><b class="${o.b-o.p>0?'out':'in'}">${o.b-o.p>0?'বাকি '+tk(o.b-o.p):'শোধ ✓'}</b></div></div>`).join(''):''}
@@ -449,7 +460,7 @@ function spDraw(){const c=cc,ev=[...c.jobs.map(j=>({k:'j',x:j})),...c.pays.map(p
  <div class="demo" id="jv" style="display:block;line-height:1.7"></div>
  <input id="jdt" type="date" value="${today()}"><input id="jn" placeholder="নোট (ঐচ্ছিক)">${PIC}<input id="jf" type="file" accept="image/*" multiple><div class="warn" id="jwn"></div><button style="width:100%" onclick="spJob()">বিলে যোগ করুন</button>`
  :`<input id="spa" type="number" inputmode="decimal" placeholder="কত টাকা পেলেন" value="${spD(c)>0?spD(c):''}"><input id="jdt" type="date" value="${today()}"><select id="jm">${MET}</select><input id="jn" placeholder="নোট (ঐচ্ছিক)">${PIC}<input id="jf" type="file" accept="image/*" multiple><div class="warn" id="jwn"></div><button style="width:100%" onclick="spPay()">টাকা পেলাম</button>`;
- show(`<div class="ph"><h1>${esc(c.name)}</h1><button class="g" onclick="closeS()">✕</button></div>
+ show(`<div class="ph"><h1>${esc(c.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('spDraw')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
  <div class="hero"><small>${spD(c)>0?'মোট বাকি':'পরিশোধ ✓'}</small><b>${tk(Math.max(spD(c),0))}</b><div class="row"><div>মোট বিল<b>${tk(spB(c))}</b></div><div>পেয়েছি<b>${tk(spP(c))}</b></div></div></div>
  <div class="tabs"><button class="${smo==='j'?'':'g'}" onclick="smo='j';spDraw()">＋ নতুন কাজ</button><button class="${smo==='p'?'':'g'}" onclick="smo='p';spDraw()">💵 টাকা পেলাম</button></div>${form}
  <h3>ইতিহাস</h3>${ev.map(({k,x})=>`<div class="tx"><div>${k==='j'?esc(x.item):'💵 টাকা পেলাম'}<span>${fd(x.d)}${k==='j'?' · '+jobTxt(x):(x.m?' · '+x.m:'')}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('s${x.id}',${x.s},'spDraw()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="${k==='j'?'out':'in'}">${k==='j'?'':'−'}${tk(x.a)}</b> <a onclick="spDel('${k}',${x.id})" style="cursor:pointer">🗑</a></div></div>`).join('')||'<p class="l">এখনো কিছু নেই</p>'}
