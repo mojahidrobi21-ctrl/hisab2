@@ -293,23 +293,25 @@ async function tgBackup(){bt=null;const c=TG();if(!c.token)return;
  localStorage.setItem('amanot_pin',m.message_id);if(m.document)localStorage.setItem('amanot_last',m.document.file_unique_id);mark();cs('📦 টেলিগ্রামে ব্যাকআপ গেছে ✓')}catch(e){cs('⚠ টেলিগ্রাম ব্যাকআপ হয়নি')}}
 let pulling=false;
 const idc=o=>(JSON.stringify(o).match(/"id":/g)||[]).length;
-async function tgPull(manual){const c=TG();if(!c.token||!c.chat||pulling)return;pulling=true;
+async function tgPull(manual){const c=TG();if(!c.token||!c.chat||pulling)return;pulling=true;let step='১ চ্যাট দেখা';
  try{const ch=await tgApi('getChat',{chat_id:c.chat}),f=ch.pinned_message&&ch.pinned_message.document;
   if(!f){if(manual)cs('ℹ টেলিগ্রামে ব্যাকআপ নেই');return null}
   if(!manual&&localStorage.getItem('amanot_last')===f.file_unique_id)return;
-  const fl=await tgApi('getFile',{file_id:f.file_id}),r=await fetch('https://api.telegram.org/file/bot'+c.token+'/'+fl.file_path),d=JSON.parse(await r.text());
-  if(!d||!Array.isArray(d.people))return false;delete d._tg;
-  normS();const n0=JSON.stringify(S).length;mergeInto(d);normS();const ch2=JSON.stringify(S).length!==n0;
+  step='২ ফাইল খোঁজা';const fl=await tgApi('getFile',{file_id:f.file_id});
+  step='৩ ফাইল নামানো';const r=await fetch('https://api.telegram.org/file/bot'+c.token+'/'+fl.file_path);if(!r.ok)throw new Error('HTTP '+r.status);
+  step='৪ ফাইল পড়া';const d=JSON.parse(await r.text());
+  if(!d||!Array.isArray(d.people))throw new Error('ব্যাকআপ ঠিক নেই');delete d._tg;
+  step='৫ মেলানো';normS();const n0=JSON.stringify(S).length;mergeInto(d);normS();const ch2=JSON.stringify(S).length!==n0;
   localStorage.setItem('amanot_last',f.file_unique_id);try{localStorage.setItem('amanot',JSON.stringify(S))}catch(e){}
   buildTabs();renderAll();if(obOpen&&S.mods){obOpen=false;closeS()}cs(ch2?'🔄 অন্য ফোনের নতুন হিসাব যুক্ত হয়েছে ✓':'🔄 সিঙ্ক ঠিক আছে ✓');
   localStorage.setItem('amanot_syncAt',Date.now());syncLbl();if(idc(S)>idc(d))bkSoon();return true
- }catch(e){if(manual)cs('⚠ সিঙ্ক হয়নি');return false}finally{pulling=false}}
+ }catch(e){window.syncErr=step+' → '+String((e&&e.message)||e);if(manual)cs('⚠ সিঙ্ক হয়নি ['+window.syncErr+']');return false}finally{pulling=false}}
 let tt=null;
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)}
+function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),ms||3200)}
 function syncLbl(){const t=+localStorage.getItem('amanot_syncAt');$('syncst').textContent=t?'সর্বশেষ সিঙ্ক: '+new Date(t).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}):''}
 async function syncNow(re){const c=TG();if(!c.token||!c.chat){toast('আগে নিচে 🤖 টেলিগ্রামে টোকেন ও Chat ID দিন');return}
  toast('🔄 সিঙ্ক হচ্ছে...');const n0=idc(S),r=await tgPull(true);const n1=idc(S);
- toast(r===false?'⚠ সিঙ্ক হয়নি। নেট ও টেলিগ্রাম সেটিং দেখুন':r===null?'ℹ টেলিগ্রামে এখনো কোনো ব্যাকআপ নেই। অন্য ফোনে একটা লেনদেন লিখে ১ মিনিট অপেক্ষা করুন':n1>n0?'✅ '+bn(n1-n0)+'টি নতুন তথ্য যুক্ত হয়েছে':'✅ হিসাব আপ-টু-ডেট, নতুন কিছু নেই');
+ if(r===false){const e=window.syncErr||'';toast('⚠ সিঙ্ক হয়নি\nকারণ: '+e+(e.startsWith('৩')?'\nব্রাউজার টেলিগ্রামের ফাইল নামাতে দিচ্ছে না। 💾 ব্যাকআপ থেকে ফাইল বেছে মিলিয়ে নিন।':''),12000)}else toast(r===null?'ℹ টেলিগ্রামে এখনো কোনো ব্যাকআপ নেই। অন্য ফোনে একটা লেনদেন লিখে ১ মিনিট অপেক্ষা করুন':n1>n0?'✅ '+bn(n1-n0)+'টি নতুন তথ্য যুক্ত হয়েছে':'✅ হিসাব আপ-টু-ডেট, নতুন কিছু নেই');
  if(re){const ex={drawP:()=>S.people.includes(cur),wd:()=>S.wifi.includes(cw),bkD:()=>S.bk.includes(cb),spDraw:()=>S.sp.includes(cc)}[re],fn={drawP,wd,bkD,spDraw}[re];if(ex()){fn()}else closeS()}}
 async function tgRestore(){const m=$('tm');try{const ch=await tgApi('getChat',{chat_id:TG().chat});const f=ch.pinned_message&&ch.pinned_message.document;
  if(!f){m.textContent='⚠ টেলিগ্রামে পিন করা ব্যাকআপ পাওয়া যায়নি';return}
