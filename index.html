@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>হিসাব খাতা</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f7a55"><link rel="icon" href="icon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
@@ -111,7 +112,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pr);box-
 <body>
 <div class="hdr"><h1>📒 হিসাব খাতা</h1><button class="g" onclick="openMods()">⚙ খাতা</button></div>
 <div class="seg" id="seg"></div>
-<div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><span id="syncst" class="l"></span></div>
+<div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span></div>
 <div id="dep"><div class="hero"><small>মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
 <div class="row"><div>ব্যক্তি<b id="cnt">০</b></div><div>আজ জমা<b id="tin">৳০</b></div><div>আজ উত্তোলন<b id="tout">৳০</b></div></div><div class="row"><div>ফেরত বাকি (ঋণ ও আমার নেওয়া)<b id="tloan">৳০</b></div></div></div>
 <input id="q" placeholder="🔍 নাম দিয়ে খুঁজুন" oninput="render()">
@@ -134,7 +135,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 const fd=d=>new Date(d).toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S={people:[],wifi:[],bk:[],sp:[],mods:null},cur=null,mode='d';
-function save(){bkSoon();try{localStorage.setItem('amanot',JSON.stringify(S))}catch(e){$('lb').textContent='⚠ এই ব্রাউজারে সেভ হচ্ছে না, ব্যাকআপ নিন'}}
+function save(){bkSoon();csSoon();try{localStorage.setItem('amanot',JSON.stringify(S))}catch(e){$('lb').textContent='⚠ এই ব্রাউজারে সেভ হচ্ছে না, ব্যাকআপ নিন'}}
 function load(){try{const v=localStorage.getItem('amanot');if(v){S=JSON.parse(v);return}}catch(e){}
  S={people:[],wifi:[],bk:[],sp:[],mods:null};}
 
@@ -283,7 +284,6 @@ function note(t,bl){const c=TG();if(!c.token||c.off)return;
 function bkSoon(){if(!TG().token)return;clearTimeout(bt);bt=setTimeout(tgBackup,3000)}
 async function tgBackup(){bt=null;const c=TG();if(!c.token)return;
  if(!S.people.length&&!S.wifi.length&&!S.bk.length&&!S.sp.length){cs('⚠ হিসাব ফাঁকা, তাই ব্যাকআপ পাঠানো হয়নি');return}
- await tgPull();
  try{const f=new FormData();f.append('chat_id',c.chat);f.append('disable_notification','true');
  f.append('caption','📦 অটো ব্যাকআপ · '+new Date().toLocaleString('bn-BD'));
  f.append('document',new Blob([bjson()],{type:'application/json'}),'amanot-backup-'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'.json');
@@ -306,12 +306,52 @@ async function tgPull(manual){const c=TG();if(!c.token||!c.chat||pulling)return;
   buildTabs();renderAll();if(obOpen&&S.mods){obOpen=false;closeS()}cs(ch2?'🔄 অন্য ফোনের নতুন হিসাব যুক্ত হয়েছে ✓':'🔄 সিঙ্ক ঠিক আছে ✓');
   localStorage.setItem('amanot_syncAt',Date.now());syncLbl();if(idc(S)>idc(d))bkSoon();return true
  }catch(e){window.syncErr=step+' → '+String((e&&e.message)||e);if(manual)cs('⚠ সিঙ্ক হয়নি ['+window.syncErr+']');return false}finally{pulling=false}}
+/* ===== টেলিগ্রাম ক্লাউড (Mini App) ===== */
+const CST=()=>{const w=window.Telegram&&Telegram.WebApp;return w&&w.initData&&w.CloudStorage&&(!w.isVersionAtLeast||w.isVersionAtLeast('6.9'))?w.CloudStorage:null};
+const cpr=(f,a)=>new Promise((res,rej)=>{try{CST()[f](...a,(e,v)=>e?rej(new Error(String(e))):res(v))}catch(x){rej(x)}});
+const b64=u=>{let t='';for(let i=0;i<u.length;i+=0x8000)t+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(t)};
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function pack(str){const u=new TextEncoder().encode(str);if(window.CompressionStream){const r=new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('gzip')));return 'g'+b64(new Uint8Array(await r.arrayBuffer()))}return 'r'+b64(u)}
+async function unpack(t){const u=unb64(t.slice(1));if(t[0]==='g'){if(!window.DecompressionStream)throw new Error('এই ফোন সংকুচিত ডেটা খুলতে পারে না');return new TextDecoder().decode(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}return new TextDecoder().decode(u)}
+const KS=3900;let ct=null,csMeta=null,csBusy=false;
+const hasData=()=>S.people.length||S.wifi.length||S.bk.length||S.sp.length;
+async function csRead(){const m=await cpr('getItems',[['L_meta']]);if(!m||!m.L_meta)return null;const meta=JSON.parse(m.L_meta),keys=[...Array(meta.n)].map((_,i)=>'L_'+i),v=await cpr('getItems',[keys]);
+ return{meta,d:JSON.parse(await unpack(keys.map(k=>v[k]||'').join('')))}}
+async function csPull(manual){if(!CST())return null;
+ try{const x=await csRead();if(!x){csMeta=null;return 'empty'}csMeta=x.meta;const d=x.d;if(!d||!Array.isArray(d.people))throw new Error('ক্লাউডের ডেটা ঠিক নেই');
+  normS();const n0=JSON.stringify(S).length;mergeInto(d);normS();const chg=JSON.stringify(S).length!==n0;
+  try{localStorage.setItem('amanot',JSON.stringify(S))}catch(e){}
+  buildTabs();renderAll();if(obOpen&&S.mods){obOpen=false;closeS()}
+  localStorage.setItem('amanot_syncAt',Date.now());syncLbl();if(idc(S)>idc(d))csSoon();return chg?'new':true
+ }catch(e){window.syncErr=String((e&&e.message)||e);return false}}
+function csSoon(){if(!CST())return;clearTimeout(ct);ct=setTimeout(csPush,1500)}
+async function csPush(){ct=null;if(!CST()||csBusy)return;csBusy=true;
+ try{const r=await csPull();if(r===false)throw new Error('আগে ক্লাউড পড়া যায়নি: '+window.syncErr);
+  const str=await pack(JSON.stringify(S)),n=Math.ceil(str.length/KS),old=csMeta?csMeta.n:0;
+  for(let i=0;i<n;i++)await cpr('setItem',['L_'+i,str.slice(i*KS,(i+1)*KS)]);
+  await cpr('setItem',['L_meta',JSON.stringify({n,t:Date.now()})]);
+  if(old>n)await cpr('removeItems',[[...Array(old-n)].map((_,i)=>'L_'+(n+i))]);
+  csMeta={n};localStorage.setItem('amanot_syncAt',Date.now());syncLbl();cs('☁ টেলিগ্রাম ক্লাউডে সেভ হয়েছে ✓')
+ }catch(e){cs('⚠ ক্লাউডে সেভ হয়নি ['+String((e&&e.message)||e)+']')}finally{csBusy=false}}
+async function autoSync(){if(!CST()||csBusy)return;const r=await csPull();if(r==='empty'&&hasData())csSoon()}
+function openHow(){const u=location.href.split('#')[0];show(`<div class="ph"><h1>☁ ক্লাউড সিঙ্ক চালু করুন</h1><button class="g" onclick="closeS()">✕</button></div>
+<p class="l">অ্যাপটা টেলিগ্রামের ভেতর থেকে খুললে হিসাব টেলিগ্রামের নিজের ক্লাউডে থাকে। দুই ফোনে একই টেলিগ্রাম অ্যাকাউন্ট থাকলে হিসাব নিজে মিলে যায়।</p>
+<h3>একবার করতে হবে</h3>
+<div class="tx"><div>১. টেলিগ্রামে <b>@BotFather</b> খুলে <b>/mybots</b> লিখুন, আপনার বট বাছুন।</div></div>
+<div class="tx"><div>২. <b>Bot Settings → Menu Button → Configure menu button</b> চাপুন।</div></div>
+<div class="tx"><div>৩. নিচের লিংকটা পাঠান, তারপর বোতামের নাম হিসেবে <b>হিসাব</b> পাঠান।</div></div>
+<input readonly value="${esc(u)}" onclick="this.select()"><div class="tabs"><button class="g" onclick="try{navigator.clipboard.writeText('${esc(u)}')}catch(e){};toast('লিংক কপি হয়েছে')">📋 লিংক কপি</button></div>
+<div class="tx"><div>৪. আপনার বটের চ্যাটে নিচে বাঁ দিকে <b>হিসাব</b> বোতাম চেপে অ্যাপ খুলুন। এখন থেকে এভাবেই খুলবেন।</div></div>
+<h3>পুরোনো হিসাব আনতে (প্রথমবার)</h3>
+<div class="tx"><div>যে ফোনে হিসাব আছে সেখানে <b>💾 ব্যাকআপ → ব্যাকআপ কপি করুন</b>। তারপর টেলিগ্রামের ভেতরের অ্যাপে <b>💾 ব্যাকআপ</b> খুলে পেস্ট করে <b>রিস্টোর করুন</b>। এরপর সব নিজে ক্লাউডে উঠে যাবে।</div></div>`)}
 let tt=null;
 function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),ms||3200)}
-function syncLbl(){const t=+localStorage.getItem('amanot_syncAt');$('syncst').textContent=t?'সর্বশেষ সিঙ্ক: '+new Date(t).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}):''}
-async function syncNow(re){const c=TG();if(!c.token||!c.chat){toast('আগে নিচে 🤖 টেলিগ্রামে টোকেন ও Chat ID দিন');return}
- toast('🔄 সিঙ্ক হচ্ছে...');const n0=idc(S),r=await tgPull(true);const n1=idc(S);
- if(r===false){const e=window.syncErr||'';toast('⚠ সিঙ্ক হয়নি\nকারণ: '+e+(e.startsWith('৩')?'\nব্রাউজার টেলিগ্রামের ফাইল নামাতে দিচ্ছে না। 💾 ব্যাকআপ থেকে ফাইল বেছে মিলিয়ে নিন।':''),12000)}else toast(r===null?'ℹ টেলিগ্রামে এখনো কোনো ব্যাকআপ নেই। অন্য ফোনে একটা লেনদেন লিখে ১ মিনিট অপেক্ষা করুন':n1>n0?'✅ '+bn(n1-n0)+'টি নতুন তথ্য যুক্ত হয়েছে':'✅ হিসাব আপ-টু-ডেট, নতুন কিছু নেই');
+function syncLbl(){const t=+localStorage.getItem('amanot_syncAt'),on=!!CST();$('howb').style.display=on?'none':'';$('syncst').textContent=on?(t?'☁ সর্বশেষ সিঙ্ক: '+new Date(t).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}):'☁ ক্লাউড চালু'):'ক্লাউড সিঙ্ক বন্ধ'}
+async function syncNow(re){if(!CST()){toast('☁ সিঙ্ক চালু করতে অ্যাপটা টেলিগ্রামের ভেতর থেকে খুলতে হবে',6000);openHow();return}
+ toast('🔄 সিঙ্ক হচ্ছে...');const n0=idc(S),r=await csPull(true);
+ if(r===false){toast('⚠ সিঙ্ক হয়নি\nকারণ: '+(window.syncErr||''),10000)}
+ else if(r==='empty'){if(hasData()){await csPush();toast('☁ আপনার হিসাব প্রথমবার টেলিগ্রাম ক্লাউডে তোলা হলো ✓')}else toast('ℹ ক্লাউডে এখনো কোনো হিসাব নেই')}
+ else{const n1=idc(S);toast(n1>n0?'✅ '+bn(n1-n0)+'টি নতুন তথ্য যুক্ত হয়েছে':'✅ হিসাব আপ-টু-ডেট, নতুন কিছু নেই')}
  if(re){const ex={drawP:()=>S.people.includes(cur),wd:()=>S.wifi.includes(cw),bkD:()=>S.bk.includes(cb),spDraw:()=>S.sp.includes(cc)}[re],fn={drawP,wd,bkD,spDraw}[re];if(ex()){fn()}else closeS()}}
 async function tgRestore(){const m=$('tm');try{const ch=await tgApi('getChat',{chat_id:TG().chat});const f=ch.pinned_message&&ch.pinned_message.document;
  if(!f){m.textContent='⚠ টেলিগ্রামে পিন করা ব্যাকআপ পাওয়া যায়নি';return}
@@ -324,7 +364,7 @@ function openT(){const c=TG();show(`<div style="display:flex;justify-content:spa
 <p class="l" style="margin:4px 0 0">⚠ ব্যাকআপ ফাইলে বটের চাবি থাকে, তাই ফাইলটা কাউকে দেবেন না।</p>
 <button style="width:100%;margin-top:10px" onclick="tgSave()">সেভ ও টেস্ট</button>
 <div class="tabs"><button class="g" onclick="rDay()">📊 আজকের</button><button class="g" onclick="rDue()">📶 বকেয়া</button><button class="g" onclick="rLoan()">🤝 ঋণ</button></div>
-<p class="l" style="margin:10px 0 0">🔄 দুই ফোনে একই টোকেন ও Chat ID দিলে হিসাব নিজে মিলে যায়।</p><div class="tabs"><button class="g" onclick="tgPull(true).then(()=>{$('tm').textContent=$('cs').textContent})">🔄 এখনই সিঙ্ক করুন</button></div>
+<p class="l" style="margin:10px 0 0">🔄 দুই ফোনে একই টোকেন ও Chat ID দিলে হিসাব নিজে মিলে যায়।</p><div class="tabs"><button class="g" onclick="syncNow()">🔄 এখনই সিঙ্ক করুন</button></div>
 <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input id="tmg" type="checkbox" style="width:auto;margin:0" checked>ফেরত আনার সময় মিলিয়ে নিন (কিছু মুছবে না)</label>
 <div class="tabs"><button class="g" onclick="tgBackup().then(()=>{$('tm').textContent=$('cs').textContent})">📦 এখনই ব্যাকআপ</button><button class="g" onclick="tgRestore()">⬇ ফেরত আনুন</button></div>
 <div class="warn" id="tm"></div>`)}
@@ -338,7 +378,7 @@ function rDay(){const t=today();let L=[],i=0,o=0,w=0;
 function rDue(){const L=S.wifi.filter(c=>c.since<=wm&&!pay(c,wm));
  sendR('📶 '+ml(wm)+' এর বকেয়া ('+bn(L.length)+' জন)\n'+(L.map(c=>'• '+c.name+' '+tk(c.fee)).join('\n')||'সবাই পরিশোধ করেছেন 🎉')+'\n\nমোট বাকি: '+tk(L.reduce((a,c)=>a+c.fee,0)))}
 function reg(){try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}
- document.addEventListener('visibilitychange',()=>{if(document.hidden){if(bt){clearTimeout(bt);tgBackup()}}else tgPull()});setInterval(()=>{if(!document.hidden)tgPull()},60000)}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(bt){clearTimeout(bt);tgBackup()}}else autoSync()});setInterval(()=>{if(!document.hidden)autoSync()},45000)}
 
 function persist(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 function lbShow(){let t='';try{t=localStorage.getItem('amanot_lb')||''}catch(e){}$('lb').textContent=t?'সর্বশেষ ব্যাকআপ: '+fd(t):'এখনো ব্যাকআপ নেওয়া হয়নি'}
@@ -379,7 +419,7 @@ function renderAll(){render();wr();bkR();spR()}
 let obOpen=false;
 function openMods(first){obOpen=!!first;const m=S.mods||[];show(`<h1>${first?'স্বাগতম! 👋':'⚙ খাতা বাছুন'}</h1><p class="l">কী ধরনের হিসাব রাখবেন? এক বা একাধিক বাছুন। পরে যখন খুশি বদলানো যাবে।</p>${Object.keys(MODS).map(k=>`<label class="mod"><input type="checkbox" value="${k}" ${m.includes(k)?'checked':''}><span class="mi">${MODS[k].i}</span><span><b>${MODS[k].n}</b><small>${MODS[k].d}</small></span></label>`).join('')}<button style="width:100%;margin-top:16px" onclick="saveMods()">${first?'শুরু করুন':'সেভ করুন'}</button>`)}
 function saveMods(){obOpen=false;const v=[...document.querySelectorAll('.mod input:checked')].map(i=>i.value);if(!v.length)return;S.mods=['dep','bk','sp','wf'].filter(k=>v.includes(k));save();closeS();buildTabs();renderAll()}
-function boot(){load();normS();buildTabs();renderAll();syncLbl();if(!S.mods)openMods(true);tgPull()}
+function boot(){load();normS();try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}buildTabs();renderAll();syncLbl();if(!S.mods)openMods(true);autoSync()}
 
 /* ===== ছবি (একাধিক) ===== */
 async function savePhotos(p,files){const bl=[];for(let i=0;i<files.length&&i<6;i++){try{const b=await shrink(files[i]);await imgPut(p+'_'+i,b);bl.push(b)}catch(e){}}return bl}
