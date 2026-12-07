@@ -112,11 +112,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pr);box-
 .big .bv{font-size:26px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
 .big .hl{background:linear-gradient(135deg,color-mix(in srgb,var(--pr) 20%,transparent),color-mix(in srgb,var(--pr2) 16%,transparent))}.big .hl .bv{font-size:32px}
 #ta{font-size:22px;font-weight:700}
+.hn{font-size:13px;margin-top:10px;line-height:1.8;color:rgba(255,255,255,.92)}.hn .hr{color:#ffc4b5;font-weight:700}.hn .hg{color:#b9ffdd;font-weight:700}
+.sm{margin-top:18px;border:1px solid var(--bd);border-radius:16px;padding:10px 14px;font-size:13px;color:var(--mu)}.sm>div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.sm b{color:var(--tx);font-weight:600}.sm .out{color:var(--out)}.sm .in{color:var(--in)}
+.hnd summary{cursor:pointer;font-size:14px;margin-top:12px;color:rgba(255,255,255,.9);list-style:none;font-weight:600}.hnd summary::-webkit-details-marker,.sm summary::-webkit-details-marker{display:none}.hnd .hn{margin-top:6px}
+.sm summary{list-style:none;padding:2px 0}.sm[open] summary{margin-bottom:6px}
+body.priv .amt,body.priv .hero>b,body.priv .row b,body.priv .bv{filter:blur(9px);transition:filter .2s;cursor:pointer;user-select:none}
+body.priv .rv{filter:none!important}
 @media (prefers-reduced-motion:reduce){.hero{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা</h1><button class="g" onclick="openMods()">⚙ খাতা</button></div>
+<div class="hdr"><h1>📒 হিসাব খাতা</h1><span style="white-space:nowrap"><button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div class="hero"><small>মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
@@ -164,7 +170,7 @@ function addP(){const n=document.getElementById('nn').value.trim();if(!n)return;
 function openP(id){cur=S.people.find(p=>p.id===id);mode='d';drawP()}
 function drawP(){const p=cur;
  show(`<div style="display:flex;justify-content:space-between"><h1>${esc(p.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('drawP')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
- <div class="hero"><small>বর্তমান জমা</small><b>${tk(bal(p))}</b></div>${sumHtml(p)}
+ <div class="hero"><small>বর্তমান জমা</small><b>${tk(bal(p))}</b>${heroNote(p)}</div>${sumHtml(p)}
  ${p.tx.some(x=>x.t==='l'&&x.k!=='f'&&outs(p,x)>0)?`<div class="demo" style="flex-direction:column;align-items:stretch"><b style="font-size:14px">ফেরত বাকি (ঋণ ও আমার নেওয়া)</b>${p.tx.filter(x=>x.t==='l'&&x.k!=='f'&&outs(p,x)>0).map(x=>`<div class="tx"><div>${esc(x.who)}${x.k==='m'?' <small>(আমার নেওয়া)</small>':''}<span>${fd(x.d)} · মোট ${tk(x.a)}</span></div><div><b class="out">${tk(outs(p,x))}</b> <button style="padding:6px 10px;font-size:13px" onclick="openRep(${x.id})">${x.k==='m'?'জমা দিলাম':'ফেরত পেলাম'}</button></div></div>`).join('')}</div>`:''}
  <div class="tabs"><button class="${mode==='d'?'':'g'}" onclick="mode='d';drawP()">＋ জমা</button><button class="${mode==='w'?'':'g'}" onclick="mode='w';drawP()">− উত্তোলন</button><button class="${mode==='l'?'':'g'}" onclick="mode='l';drawP()">🤝 অন্যে নিল</button></div>
  ${mode==='l'?`<input id="twho" list="tkl" placeholder="কে নিল (নাম)"><datalist id="tkl">${TK()}</datalist><select id="tkind"><option value="l">অন্য কেউ নিল — পাওনা থাকবে (ফেরত দেবে)</option><option value="m">আমি/আমার পরিবার নিলাম (পরে ${esc(cur.name)}-এর হিসাবে জমা দেব)</option><option value="f">২ নম্বর / ${esc(cur.name)}-এর পরিবার (ফেরত নয়, জমা কমবে)</option></select>`:''}<input id="ta" type="number" inputmode="decimal" placeholder="টাকার পরিমাণ" oninput="fee()"><small style="color:var(--mu)">তারিখ ও পেমেন্টের মাধ্যম</small><input id="tdt" type="date" value="${today()}"><select id="tmd" onchange="fee()">${mode==='l'?MET:MET.replace('<option>বিকাশ','<option selected>বিকাশ')}</select>${mode==='d'?`<label style="display:block;margin-top:8px;font-size:14px"><input id="tbk" type="checkbox" style="width:auto;margin:0 6px 0 0" checked onchange="fee()">বিকাশ হলে চার্জ কেটে জমা ধরুন <a onclick="chgSet()" style="cursor:pointer">⚙</a></label><div id="tfee" class="big"><div class="r3"><span class="bl">টাকা লিখলে এখানে বড় করে হিসাব দেখাবে</span></div></div>`:mode==='w'?`<label style="display:block;margin-top:8px;font-size:14px"><input id="twb" type="checkbox" style="width:auto;margin:0 6px 0 0" checked onchange="fee()">বিকাশ ক্যাশ-আউট চার্জ ধরুন <a onclick="chgSet()" style="cursor:pointer">⚙</a></label><select id="twm" onchange="fee()"><option value="in">চার্জ টোটাল থেকেই কাটবে (হাতে কম পাবেন)</option><option value="ex">পুরো টাকা হাতে চাই, চার্জ বাড়তি</option></select><div id="tfee" style="font-size:13px;color:var(--mu);margin-top:4px"></div>`:''}<input id="tn" placeholder="নোট (ঐচ্ছিক)"><small style="color:var(--mu)">📎 স্ক্রিনশট (প্রমাণ, ঐচ্ছিক)</small><input id="tsc" type="file" accept="image/*">
@@ -172,6 +178,7 @@ function drawP(){const p=cur;
  <button style="width:100%;margin-top:6px" onclick="addT()">${({d:'জমা করুন',w:'উত্তোলন করুন',l:'লিখে রাখুন'})[mode]}</button>
  <h3 style="margin:16px 0 0">লেনদেনের ইতিহাস</h3>
  ${p.tx.slice().reverse().map(x=>`<div class="tx"><div>${lab(x)}<span>${fd(x.d)}${x.m?' · '+x.m:''}${x.c?(x.t==='w'?' · চার্জ '+tk(x.c)+(x.ex?' (বাড়তি)':'')+' · হাতে '+tk(x.h):' · টোটাল '+tk(x.g)+' − চার্জ '+tk(x.c)):''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImg('t${x.id}','drawP()')" style="cursor:pointer">📎</a> `:''}<b class="${isIn(x)?'in':'out'}">${isIn(x)?'+':'−'}${tk(x.a)}</b> <a onclick="delT(${x.id})" style="cursor:pointer">🗑</a></div></div>`).join('')||'<p style="color:var(--mu)">এখনো কোনো লেনদেন নেই</p>'}
+ ${sumSmall(p)}
  <div class="tabs"><button class="g" onclick="copyS()">📋 হিসাব কপি</button><button class="g" onclick="delP()">ব্যক্তি মুছুন</button></div>`)}
 async function addT(){const g=+$('ta').value;if(!(g>0))return;const w=$('wn'),m=$('tmd').value;let a=g,c=0,who='',k='';
  if(mode==='d'&&m==='বিকাশ'&&$('tbk').checked){c=calcFee(g);a=Math.round((g-c)*100)/100}
@@ -229,10 +236,18 @@ function editFee(){const v=Math.round(+prompt('নতুন মাসিক ব�
 function delW(){if(!confirm(cw.name+' কে মুছবেন?'))return;note('🗑 গ্রাহক মুছেছেন: '+cw.name);tomb(cw.id);S.wifi=S.wifi.filter(c=>c!==cw);save();closeS();wr()}
 const bjson=()=>{const c=TG(),o=Object.assign({},S);if(c.token&&c.chat&&c.keep!==false)o._tg={token:c.token,chat:c.chat,off:!!c.off};return JSON.stringify(o)};
 
+function sumVals(p){const S_=(a,f)=>a.reduce((s,x)=>s+f(x),0),D=p.tx.filter(x=>x.t==='d'),W=p.tx.filter(x=>x.t==='w'),Lo=p.tx.filter(x=>x.t==='l'),Rp=p.tx.filter(x=>x.t==='r');
+ return{D,W,Lo,Rp,g:S_(D,x=>x.g||x.a),c:S_(D,x=>x.c||0),wc:S_(W,x=>x.c||0),wh:S_(W,x=>x.a-(x.c||0)),lo:S_(Lo,x=>x.a),rp:S_(Rp,x=>x.a)}}
+function heroNote(p){const v=sumVals(p);if(!p.tx.length)return'';let h='<div class="hn">';
+ if(v.D.length)h+=`<div>জমা দেওয়া হয়েছিল (টোটাল) <span class="hg">${tk(v.g)}</span></div>`+(v.c?`<div>বিকাশ চার্জ বাবদ <span class="hr">−${tk(v.c)}</span> বাদ দিয়ে হলো <span class="hg">${tk(v.g-v.c)}</span></div>`:'');
+ if(v.W.length)h+=`<div>তোলা হয়েছে <span class="hr">−${tk(v.wh)}</span>`+(v.wc?` · তোলার চার্জ <span class="hr">−${tk(v.wc)}</span>`:'')+'</div>';
+ if(v.Lo.length)h+=`<div>অন্যে/পরিবার নিয়েছে <span class="hr">−${tk(v.lo)}</span>`+(v.Rp.length?` · ফেরত এসেছে <span class="hg">+${tk(v.rp)}</span>`:'')+'</div>';
+ return '<details class="hnd"><summary>▾ টোটাল ও বিকাশ চার্জ দেখুন (ট্যাপ করুন)</summary>'+h+'</div></details>'}
+function sumSmall(p){const v=sumVals(p);if(!p.tx.length)return'';const L=(l,x,c)=>`<div><span>${l}</span><b${c?` class="${c}"`:''}>${x}</b></div>`;
+ return `<details class="sm"><summary style="font-weight:600;color:var(--tx);cursor:pointer">▾ হিসাবের সারসংক্ষেপ (ট্যাপ করুন)</summary>${v.D.length?L('টোটাল পাঠিয়েছেন',tk(v.g))+(v.c?L('মোট বিকাশ চার্জ','−'+tk(v.c),'out'):'')+L('চার্জ বাদে আছে',tk(v.g-v.c),'in'):''}${v.W.length?L('তোলা হয়েছে (হাতে)','−'+tk(v.wh),'out')+(v.wc?L('বিকাশ চার্জ (তোলার সময়)','−'+tk(v.wc),'out'):''):''}${v.Lo.length?L('অন্যে/পরিবার নিয়েছে','−'+tk(v.lo),'out'):''}${v.Rp.length?L('ফেরত এসেছে','+'+tk(v.rp),'in'):''}${L('বর্তমান জমা (বাকি)',tk(bal(p)),'in')}</details>`}
 function sumHtml(p){const rw='display:flex;justify-content:space-between',S_=(a,f)=>a.reduce((s,x)=>s+f(x),0),Ln=(l,v,c,hl)=>`<div class="r3${hl?' hl':''}"><span class="bl">${l}</span><span class="bv${c?' '+c:''}">${v}</span></div>`;
  const D=p.tx.filter(x=>x.t==='d'),W=p.tx.filter(x=>x.t==='w'),Lo=p.tx.filter(x=>x.t==='l'),Rp=p.tx.filter(x=>x.t==='r');
  const g=S_(D,x=>x.g||x.a),c=S_(D,x=>x.c||0),wc=S_(W,x=>x.c||0),wh=S_(W,x=>x.a-(x.c||0)),lo=S_(Lo,x=>x.a),rp=S_(Rp,x=>x.a);let h='';
- if(p.tx.length)h+=`<div class="big">${D.length?Ln('টোটাল পাঠিয়েছেন',tk(g))+(c?Ln('মোট বিকাশ চার্জ','−'+tk(c),'out'):'')+Ln('চার্জ বাদে আছে',tk(g-c),'in',1):''}${W.length?Ln('তোলা হয়েছে (হাতে)','−'+tk(wh),'out')+(wc?Ln('বিকাশ চার্জ (তোলার সময়)','−'+tk(wc),'out'):''):''}${Lo.length?Ln('অন্যে/পরিবার নিয়েছে','−'+tk(lo),'out'):''}${Rp.length?Ln('ফেরত এসেছে','+'+tk(rp),'in'):''}<div class="r3 hl"><span class="bl">বর্তমান জমা (বাকি)</span><span class="bv in">${tk(bal(p))}</span></div></div>`;
  const T={};p.tx.filter(x=>x.t==='l'||x.t==='w').forEach(x=>{const n=x.t==='w'?'নিজে উত্তোলন':x.who,o=T[n]||(T[n]={n,k:x.t==='w'?'w':x.k,a:0,r:0});o.a+=x.a;o.r+=rpd(p,x.id)});
  const R=Object.values(T);
  if(R.length)h+='<h3 style="margin:14px 0 0">কে কত নিয়েছে</h3>'+R.map(o=>`<div class="tx"><div>${esc(o.n)} <small style="color:var(--mu)">${{l:'ঋণ',m:'আমার নেওয়া',f:'পরিবার',w:''}[o.k]}</small>${o.k==='f'||o.k==='w'?'':`<span>ফেরত ${tk(o.r)} · বাকি ${tk(o.a-o.r)}</span>`}</div><div><b class="out">−${tk(o.a)}</b></div></div>`).join('');
@@ -474,7 +489,9 @@ function renderAll(){render();wr();bkR();spR()}
 let obOpen=false;
 function openMods(first){obOpen=!!first;const m=S.mods||[];show(`<h1>${first?'স্বাগতম! 👋':'⚙ খাতা বাছুন'}</h1><p class="l">কী ধরনের হিসাব রাখবেন? এক বা একাধিক বাছুন। পরে যখন খুশি বদলানো যাবে।</p>${Object.keys(MODS).map(k=>`<label class="mod"><input type="checkbox" value="${k}" ${m.includes(k)?'checked':''}><span class="mi">${MODS[k].i}</span><span><b>${MODS[k].n}</b><small>${MODS[k].d}</small></span></label>`).join('')}<button style="width:100%;margin-top:16px" onclick="saveMods()">${first?'শুরু করুন':'সেভ করুন'}</button>`)}
 function saveMods(){obOpen=false;const v=[...document.querySelectorAll('.mod input:checked')].map(i=>i.value);if(!v.length)return;S.mods=['dep','bk','sp','wf'].filter(k=>v.includes(k));save();closeS();buildTabs();renderAll()}
-function boot(){load();normS();try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}buildTabs();renderAll();syncLbl();if(!S.mods)openMods(true);autoSync()}
+function togPriv(){const on=!document.body.classList.contains('priv');document.body.classList.toggle('priv',on);try{localStorage.setItem('amanot_priv',on?'1':'0')}catch(e){}document.querySelectorAll('.rv').forEach(e=>e.classList.remove('rv'));toast(on?'👁 টাকার অঙ্ক ঝাপসা। অঙ্কে ট্যাপ করলে দেখাবে':'👁 টাকার অঙ্ক সবসময় দেখাবে')}
+document.addEventListener('click',e=>{if(!document.body.classList.contains('priv'))return;const t=e.target.closest('.amt,.hero>b,.row b,.bv');if(t&&!t.classList.contains('rv')){e.stopPropagation();e.preventDefault();t.classList.add('rv')}},true);
+function boot(){try{if(localStorage.getItem('amanot_priv')==='1')document.body.classList.add('priv')}catch(e){}load();normS();try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}buildTabs();renderAll();syncLbl();if(!S.mods)openMods(true);autoSync()}
 
 /* ===== ছবি (একাধিক) ===== */
 async function savePhotos(p,files){const bl=[];for(let i=0;i<files.length&&i<6;i++){try{const b=await shrink(files[i]);await imgPut(p+'_'+i,b);bl.push(b)}catch(e){}}return bl}
