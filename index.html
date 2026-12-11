@@ -118,6 +118,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pr);box-
 .sm summary{list-style:none;padding:2px 0}.sm[open] summary{margin-bottom:6px}
 body.priv .amt,body.priv .hero>b,body.priv .row b,body.priv .bv,body.priv .tx b,body.priv .bar .bt b,body.priv .sm b,body.priv .hn span{filter:blur(9px);transition:filter .2s;cursor:pointer;user-select:none}
 body.priv .rv{filter:none!important}
+.fam{position:fixed;left:16px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:6;border-radius:30px;padding:14px 18px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){.hero{animation:none}*{transition:none!important}}
 </style>
 </head>
@@ -134,7 +135,9 @@ body.priv .rv{filter:none!important}
 <div class="chips" id="wch"></div><div id="wl"></div></div>
 <div id="bk" style="display:none"><div class="hero" id="bkh"></div><div id="bkl"></div></div>
 <div id="sp" style="display:none"><div class="hero" id="sph"></div><input id="spq" placeholder="🔍 কাস্টমার খুঁজুন" oninput="spR()"><div id="spl"></div></div>
+<div id="hp" style="display:none"><div class="mn"><button class="g" onclick="hpMv(-1)">‹</button><b id="hpm"></b><button class="g" onclick="hpMv(1)">›</button></div><div class="hero" id="hph"></div><div id="hpl"></div></div>
 <div id="toast" class="toast"></div>
+<button class="g fam" id="famchip" style="display:none" onclick="famOpen()">📤 পরিবারকে জানান</button>
 <button class="fab" id="fab" onclick="fabGo()">＋ নতুন ব্যক্তি</button>
 
 <div style="text-align:center;margin-top:24px"><button class="g" onclick="openT()">🤖 টেলিগ্রাম</button> <button class="g" onclick="openB()">💾 ব্যাকআপ</button><div id="lb" style="font-size:12px;color:var(--mu);margin-top:6px"></div><div id="cs" style="font-size:12px;color:var(--mu);margin-top:4px"></div></div>
@@ -146,10 +149,10 @@ const tk=n=>'৳'+bn(n);
 const today=()=>new Date().toISOString().slice(0,10);
 const fd=d=>new Date(d).toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let S={people:[],wifi:[],bk:[],sp:[],mods:null},cur=null,mode='d';
+let S={people:[],wifi:[],bk:[],sp:[],hp:[],mods:null},cur=null,mode='d';
 function save(){bkSoon();csSoon();try{localStorage.setItem('amanot',JSON.stringify(S))}catch(e){$('lb').textContent='⚠ এই ব্রাউজারে সেভ হচ্ছে না, ব্যাকআপ নিন'}}
 function load(){try{const v=localStorage.getItem('amanot');if(v){S=JSON.parse(v);return}}catch(e){}
- S={people:[],wifi:[],bk:[],sp:[],mods:null};}
+ S={people:[],wifi:[],bk:[],sp:[],hp:[],mods:null};}
 
 function render(){
  const q=document.getElementById('q').value.trim();
@@ -300,11 +303,57 @@ let bt=null;
 async function tgApi(m,body,form){const c=TG();if(!c.token||!c.chat)throw new Error('টেলিগ্রাম সেটিং দিন');
  const r=await fetch('https://api.telegram.org/bot'+c.token+'/'+m,form?{method:'POST',body}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  const j=await r.json();if(!j.ok)throw new Error(j.description||'ত্রুটি');return j.result}
-function note(t,bl){const c=TG();if(!c.token||c.off)return;
+/* ===== সহযোগিতা (ফুপু/আত্মীয়কে নিয়মিত ও অন্য সাহায্য) ===== */
+let hm=today().slice(0,7),ch=null;
+const hpTot=c=>(c.gives||[]).reduce((s,x)=>s+x.a,0),gv=(c,ym)=>(c.gives||[]).filter(x=>x.d.slice(0,7)===ym),gsum=(c,ym)=>gv(c,ym).reduce((s,x)=>s+x.a,0);
+function hpMv(n){let[y,m]=hm.split('-').map(Number);m+=n;if(m>12){m=1;y++}if(m<1){m=12;y--}hm=ymk(y,m);hpR()}
+function hpR(){const L=S.hp,now=ym0(),td=+today().slice(8,10);let mo=0,all=0,due=0;
+ L.forEach(c=>{all+=hpTot(c);mo+=gsum(c,hm);if(c.fee&&c.since<=hm&&!gv(c,hm).length)due+=c.fee});
+ $('hph').innerHTML=`<small>${ml(hm)} মাসে দিয়েছি</small><b>${tk(mo)}</b><div class="row"><div>এই মাসে বাকি<b>${tk(due)}</b></div><div>মোট দিয়েছি<b>${tk(all)}</b></div><div>ব্যক্তি<b>${bn(L.length)}</b></div></div>`;$('hpm').textContent=ml(hm);
+ $('hpl').innerHTML=L.map(c=>{const g=gv(c,hm),late=c.fee&&c.since<=hm&&!g.length&&(hm<now||(hm===now&&td>=(c.day||1)));
+  const sub=c.fee?(g.length?'✅ '+fd(g[g.length-1].d)+' তারিখে দিয়েছি':late?'⏰ '+(c.day?bn(c.day)+' তারিখ ছিল, ':'')+'এখনো দেওয়া হয়নি':'আসছে'+(c.day?' · '+bn(c.day)+' তারিখ':'')):bn((c.gives||[]).length)+' বার সাহায্য করেছি';
+  return `<div class="card" onclick="hpO(${c.id})"><div><div class="n">${esc(c.name)}</div><div class="s">${sub}</div></div><div class="amt ${c.fee&&!g.length?'out':'in'}">${g.length?tk(gsum(c,hm)):c.fee?tk(c.fee):tk(hpTot(c))}</div></div>`}).join('')||'<div class="empty">🤲<br>"＋ নতুন ব্যক্তি" চেপে শুরু করুন<br><small>যেমন: ফুপু · মাসে ৫,০০০ টাকা · ৫ তারিখ</small></div>'}
+function hpNew(){show(`<h1>নতুন ব্যক্তি</h1><input id="hn" placeholder="নাম (যেমন: ফুপু)"><input id="hf" type="number" inputmode="numeric" placeholder="প্রতি মাসে কত টাকা (নিয়মিত হলে)"><input id="hd" type="number" inputmode="numeric" placeholder="মাসের কত তারিখে দেন (যেমন ৫)"><small class="l">কোন মাস থেকে</small><input id="hs" type="month" value="${hm}"><p class="l">নিয়মিত না হলে টাকা ও তারিখ ফাঁকা রাখুন। পরে যখন সাহায্য করবেন লিখে রাখবেন।</p><div class="tabs"><button class="g" onclick="closeS()">বাতিল</button><button onclick="hpAdd()">যোগ করুন</button></div>`)}
+function hpAdd(){const n=$('hn').value.trim();if(!n)return;S.hp.push({id:Date.now(),name:n,fee:Math.round(+$('hf').value)||0,day:Math.round(+$('hd').value)||0,since:$('hs').value||hm,gives:[]});save();closeS();hpR()}
+function hpO(id){ch=S.hp.find(c=>c.id===id);hpDraw()}
+function hpDraw(){const c=ch,g=gv(c,hm),W=[...new Set(S.hp.flatMap(z=>(z.gives||[]).map(x=>x.why)).filter(Boolean))];
+ show(`<div class="ph"><h1>${esc(c.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('hpDraw')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
+ <div class="hero"><small>মোট দিয়েছি</small><b>${tk(hpTot(c))}</b><div class="row"><div>${ml(hm)}<b>${tk(gsum(c,hm))}</b></div>${c.fee?`<div>মাসিক<b>${tk(c.fee)}</b></div>`:''}${c.day?`<div>তারিখ<b>${bn(c.day)}</b></div>`:''}</div></div>
+ <h3>${c.fee?'টাকা দিলাম':'সাহায্য করলাম'}</h3>
+ <input id="ha" type="number" inputmode="decimal" placeholder="কত টাকা" value="${c.fee&&!g.length?c.fee:''}"><input id="hw" list="hwl" placeholder="কিসের জন্য (যেমন: মাসিক খরচ, ওষুধ, ভাড়া)"><datalist id="hwl">${W.map(w=>`<option value="${esc(w)}">`).join('')}</datalist><div class="chips">${W.slice(0,6).map(w=>`<button class="g" onclick="$('hw').value=this.textContent">${esc(w)}</button>`).join('')}</div>
+ <small class="l">তারিখ ও মাধ্যম</small><input id="hdt" type="date" value="${today()}"><select id="hmd">${MET}</select><input id="hn2" placeholder="নোট (ঐচ্ছিক)">${PIC}<input id="hf2" type="file" accept="image/*,video/*,audio/*" multiple>${REC}
+ <div class="warn" id="hwn"></div><button style="width:100%" onclick="hpGive()">দিলাম, লিখে রাখুন</button>
+ <h3>ইতিহাস</h3>${(c.gives||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).map(x=>`<div class="tx"><div>${ml(x.d.slice(0,7))}${x.why?' · '+esc(x.why):''}<span>${fd(x.d)}${x.m?' · '+x.m:''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('h${x.id}',${x.s},'hpDraw()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="out">${tk(x.a)}</b> <a onclick="hpDel(${x.id})" style="cursor:pointer">🗑</a></div></div>`).join('')||'<p class="l">এখনো কিছু দেওয়া হয়নি</p>'}
+ <div class="tabs"><button class="g" onclick="hpEdit()">মাসিক টাকা/তারিখ বদলান</button><button class="g" onclick="hpRm()">মুছুন</button></div>`)}
+async function hpGive(){const a=+$('ha').value,w=$('hwn');if(!(a>0)){w.textContent='⚠ টাকা লিখুন';return}
+ const id=Date.now(),d=$('hdt').value||today(),m=$('hmd').value,why=$('hw').value.trim(),n=$('hn2').value.trim(),bl=await savePhotos('h'+id,$('hf2').files);
+ ch.gives.push({id,d,a,m,why,s:bl.length,n});
+ noteN('🤲 দিলাম: '+ch.name+' · '+tk(a)+(why?'\n📝 '+why:'')+'\n📅 '+fd(d)+' · 💳 '+m+(n?'\n'+n:'')+'\n'+ml(d.slice(0,7))+' মাসে মোট: '+tk(gsum(ch,d.slice(0,7)))+' · সব মিলিয়ে: '+tk(hpTot(ch)),bl);save();hpR();hpDraw()}
+function hpDel(id){if(!confirm('এই লেনদেন মুছবেন?'))return;const x=ch.gives.find(t=>t.id===id);delImgs('h'+id,x.s||0);note('🗑 মুছেছেন: '+ch.name+' · '+tk(x.a));tomb(id);ch.gives=ch.gives.filter(t=>t.id!==id);save();hpR();hpDraw()}
+function hpEdit(){const f=prompt('প্রতি মাসে কত টাকা (নিয়মিত না হলে 0)',ch.fee||0);if(f===null)return;const d=prompt('মাসের কত তারিখে (না থাকলে 0)',ch.day||0);if(d===null)return;ch.fee=Math.round(+f)||0;ch.day=Math.round(+d)||0;save();hpR();hpDraw()}
+function hpRm(){if(!confirm(ch.name+' কে পুরো মুছবেন?'))return;note('🗑 ব্যক্তি মুছেছেন: '+ch.name);tomb(ch.id);S.hp=S.hp.filter(c=>c!==ch);save();closeS();hpR()}
+/* ===== পরিবারকে জানানো ===== */
+let fct=null;
+const FAM=()=>{try{return JSON.parse(localStorage.getItem('amanot_fam')||'[]')}catch(e){return[]}};
+function famChip(){const e=$('famchip');if(!e)return;e.style.display='';clearTimeout(fct);fct=setTimeout(()=>{e.style.display='none'},45000)}
+const waNum=n=>{let d=String(n).replace(/\D/g,'');if(d.length===11&&d[0]==='0')d='88'+d;return d};
+function famOpen(){const L=FAM(),M=window.lastMedia||[];show(`<div class="ph"><h1>📤 পরিবারকে জানান</h1><button class="g" onclick="closeS()">✕</button></div>
+ <p class="l">এই লেখাটা পাঠানো হবে। চাইলে বদলে নিন।</p><textarea id="famt" rows="7" style="width:100%;padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit">${esc(window.lastNote||'')}</textarea>
+ ${L.map((x,i)=>`<div class="two" style="margin-top:8px"><button style="flex:1" onclick="famWa(${i})">WhatsApp: ${esc(x.n)}</button><button class="g" onclick="famDel(${i})">🗑</button></div>`).join('')}
+ <button style="width:100%;margin-top:10px" onclick="famShare()">📲 Messenger / IMO / অন্য অ্যাপে${M.length?' (ছবি-ভিডিওসহ)':''}</button>
+ <button class="g" style="width:100%;margin-top:8px" onclick="famCopy()">📋 কপি করুন</button>
+ <h3>পরিবারের WhatsApp নম্বর যোগ</h3><div class="two"><input id="fn" placeholder="নাম (বাবা)"><input id="fw" inputmode="tel" placeholder="01XXXXXXXXX"></div><button class="g" style="width:100%;margin-top:8px" onclick="famAdd()">＋ যোগ করুন</button>`)}
+function famAdd(){const n=$('fn').value.trim(),w=waNum($('fw').value);if(!n||w.length<10){toast('নাম ও সঠিক নম্বর দিন');return}const L=FAM();L.push({n,w});localStorage.setItem('amanot_fam',JSON.stringify(L));famOpen()}
+function famDel(i){const L=FAM();L.splice(i,1);localStorage.setItem('amanot_fam',JSON.stringify(L));famOpen()}
+function famWa(i){const x=FAM()[i];window.open('https://wa.me/'+x.w+'?text='+encodeURIComponent($('famt').value),'_blank')}
+async function famShare(){const t=$('famt').value,fs=(window.lastMedia||[]).map((b,i)=>new File([b],'proof'+i+'.'+(((b.type||'').split('/')[1]||'bin').split(';')[0].replace('quicktime','mov')),{type:b.type}));
+ try{if(navigator.share){const o={text:t};if(fs.length&&navigator.canShare&&navigator.canShare({files:fs}))o.files=fs;await navigator.share(o)}else await famCopy()}catch(e){if(!e||e.name!=='AbortError')famCopy()}}
+async function famCopy(){const t=$('famt').value;try{await navigator.clipboard.writeText(t);toast('✅ কপি হয়েছে। যেকোনো অ্যাপে পেস্ট করুন')}catch(e){prompt('কপি করুন',t)}}
+function note(t,bl){window.lastNote=t;window.lastMedia=bl?[bl]:null;famChip();const c=TG();if(!c.token||c.off)return;(c.extra||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(id=>tgApi('sendMessage',{chat_id:id,text:t}).catch(()=>{}));
  (bl?(()=>{const f=new FormData();f.append('chat_id',c.chat);f.append('caption',t);f.append('photo',bl,'proof.jpg');return tgApi('sendPhoto',f,true)})():tgApi('sendMessage',{chat_id:c.chat,text:t})).then(()=>cs('🤖 টেলিগ্রামে পাঠানো হয়েছে ✓')).catch(()=>cs('⚠ টেলিগ্রামে পাঠানো যায়নি'))}
 function bkSoon(){if(!TG().token)return;clearTimeout(bt);bt=setTimeout(tgBackup,3000)}
 async function tgBackup(){bt=null;const c=TG();if(!c.token)return;
- if(!S.people.length&&!S.wifi.length&&!S.bk.length&&!S.sp.length){cs('⚠ হিসাব ফাঁকা, তাই ব্যাকআপ পাঠানো হয়নি');return}
+ if(!S.people.length&&!S.wifi.length&&!S.bk.length&&!S.sp.length&&!S.hp.length){cs('⚠ হিসাব ফাঁকা, তাই ব্যাকআপ পাঠানো হয়নি');return}
  try{const f=new FormData();f.append('chat_id',c.chat);f.append('disable_notification','true');
  f.append('caption','📦 অটো ব্যাকআপ · '+new Date().toLocaleString('bn-BD'));
  f.append('document',new Blob([bjson()],{type:'application/json'}),'amanot-backup-'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'.json');
@@ -335,7 +384,7 @@ const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function pack(str){const u=new TextEncoder().encode(str);if(window.CompressionStream){const r=new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('gzip')));return 'g'+b64(new Uint8Array(await r.arrayBuffer()))}return 'r'+b64(u)}
 async function unpack(t){const u=unb64(t.slice(1));if(t[0]==='g'){if(!window.DecompressionStream)throw new Error('এই ফোন সংকুচিত ডেটা খুলতে পারে না');return new TextDecoder().decode(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}return new TextDecoder().decode(u)}
 const KS=3900;let ct=null,csMeta=null,csBusy=false;
-const hasData=()=>S.people.length||S.wifi.length||S.bk.length||S.sp.length;
+const hasData=()=>S.people.length||S.wifi.length||S.bk.length||S.sp.length||S.hp.length;
 const SY=()=>{const c=TG();return(c.token&&c.chat)?'bot':(CST()?'cs':null)};
 const chatArg=c=>/^-?\d+$/.test(c)?+c:c,KSB=250;
 async function xRead(){
@@ -360,9 +409,9 @@ function flat(){const m=new Map(),T1={d:'জমা',w:'উত্তোলন',l:
  S.people.forEach(p=>{A(p.id,'ব্যক্তি: '+p.name);(p.tx||[]).forEach(x=>A(x.id,'💰 '+p.name+' · '+(T1[x.t]||x.t)+(x.who?' '+x.who:'')+' '+tk(x.a),x.d))});
  S.wifi.forEach(c=>{A(c.id,'গ্রাহক: '+c.name);(c.pays||[]).forEach(x=>A(x.id,'📶 '+c.name+' · বিল '+tk(x.a),x.d))});
  S.bk.forEach(b=>{A(b.id,'খাতা: '+b.name);(b.tx||[]).forEach(x=>A(x.id,'📒 '+b.name+' · '+(T2[x.t]||x.t)+(x.why?' '+x.why:'')+' '+tk(x.a),x.d))});
- S.sp.forEach(c=>{A(c.id,'কাস্টমার: '+c.name);(c.jobs||[]).forEach(x=>A(x.id,'🖨 '+c.name+' · '+x.item+' '+tk(x.a),x.d));(c.pays||[]).forEach(x=>A(x.id,'🖨 '+c.name+' · টাকা পেলাম '+tk(x.a),x.d))});return m}
+ S.sp.forEach(c=>{A(c.id,'কাস্টমার: '+c.name);(c.jobs||[]).forEach(x=>A(x.id,'🖨 '+c.name+' · '+x.item+' '+tk(x.a),x.d));(c.pays||[]).forEach(x=>A(x.id,'🖨 '+c.name+' · টাকা পেলাম '+tk(x.a),x.d))});S.hp.forEach(c=>{A(c.id,'ব্যক্তি: '+c.name);(c.gives||[]).forEach(x=>A(x.id,'🤲 '+c.name+' · দিলাম '+tk(x.a),x.d))});return m}
 function noteAdded(bf){const af=flat(),L=[];af.forEach((v,id)=>{if(!bf.has(id))L.push({id,t:v.t,d:v.d})});if(L.length){window.lastAdded=L;$('addedb').style.display=''}}
-function applyDels(){const D=new Set(S.dels||[]),F=a=>(a||[]).filter(x=>!D.has(x.id));S.people=F(S.people);S.people.forEach(p=>p.tx=F(p.tx));S.wifi=F(S.wifi);S.wifi.forEach(c=>c.pays=F(c.pays));S.bk=F(S.bk);S.bk.forEach(b=>b.tx=F(b.tx));S.sp=F(S.sp);S.sp.forEach(c=>{c.jobs=F(c.jobs);c.pays=F(c.pays)})}
+function applyDels(){const D=new Set(S.dels||[]),F=a=>(a||[]).filter(x=>!D.has(x.id));S.people=F(S.people);S.people.forEach(p=>p.tx=F(p.tx));S.wifi=F(S.wifi);S.wifi.forEach(c=>c.pays=F(c.pays));S.bk=F(S.bk);S.bk.forEach(b=>b.tx=F(b.tx));S.sp=F(S.sp);S.sp.forEach(c=>{c.jobs=F(c.jobs);c.pays=F(c.pays)});S.hp=F(S.hp);S.hp.forEach(c=>c.gives=F(c.gives))}
 function showAdded(){const L=window.lastAdded||[];if(!L.length){toast('সিঙ্কে নতুন কিছু যুক্ত হয়নি');return}
  const td=today();show(`<div class="ph"><h1>🔍 সিঙ্কে যুক্ত হলো</h1><button class="g" onclick="closeS()">✕</button></div>
  <p class="l">অন্য ফোন বা ক্লাউড থেকে এই ${bn(L.length)}টি তথ্য এই ফোনে এসেছে। একই লেনদেন দুই ফোনে আলাদা করে লিখলে দুটো আলাদা ধরা হয়, তাই দুবার দেখাতে পারে।</p>
@@ -426,7 +475,7 @@ async function tgRestore(){const m=$('tm');try{const ch=await tgApi('getChat',{c
  const fl=await tgApi('getFile',{file_id:f.file_id});const r=await fetch('https://api.telegram.org/file/bot'+TG().token+'/'+fl.file_path);rsText(await r.text())}catch(e){m.textContent='⚠ ফেরত আনা যায়নি: '+e.message}}
 function openT(){const c=TG();show(`<div style="display:flex;justify-content:space-between"><h1>🤖 টেলিগ্রাম বট</h1><button class="g" onclick="closeS()">✕</button></div>
 <p style="font-size:13px;color:var(--mu)">@BotFather থেকে বট বানিয়ে টোকেন নিন। @userinfobot থেকে আপনার Chat ID নিন। তারপর নিজের বটকে একবার /start লিখুন।</p>
-<input id="tk" type="password" placeholder="বট টোকেন" value="${esc(c.token||'')}"><input id="tc" inputmode="numeric" placeholder="আপনার Chat ID" value="${esc(c.chat||'')}">
+<input id="tk" type="password" placeholder="বট টোকেন" value="${esc(c.token||'')}"><input id="tc" inputmode="numeric" placeholder="আপনার Chat ID" value="${esc(c.chat||'')}"><input id="tx2" placeholder="পরিবারের Chat ID বা গ্রুপ ID (কমা দিয়ে, ঐচ্ছিক)" value="${esc(c.extra||'')}"><p class="l" style="margin:4px 0 0">বাবা বা ভাই টেলিগ্রামে বটকে /start দিলে তাদের নম্বর বসালে একই মেসেজ তাদের কাছেও যাবে।</p>
 <label style="display:block;margin-top:10px;font-size:14px"><input id="to" type="checkbox" style="width:auto;margin:0 6px 0 0" ${c.off?'':'checked'}>প্রতিটি লেনদেনের মেসেজ আসুক</label>
 <label style="display:block;margin-top:8px;font-size:14px"><input id="tkeep" type="checkbox" style="width:auto;margin:0 6px 0 0" ${c.keep===false?'':'checked'}>ব্যাকআপের সাথে টোকেন রাখুন (নতুন অ্যাপে নিজে যুক্ত হবে)</label>
 <p class="l" style="margin:4px 0 0">⚠ ব্যাকআপ ফাইলে বটের চাবি থাকে, তাই ফাইলটা কাউকে দেবেন না।</p>
@@ -436,7 +485,7 @@ function openT(){const c=TG();show(`<div style="display:flex;justify-content:spa
 <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input id="tmg" type="checkbox" style="width:auto;margin:0" checked>ফেরত আনার সময় মিলিয়ে নিন (কিছু মুছবে না)</label>
 <div class="tabs"><button class="g" onclick="tgBackup().then(()=>{$('tm').textContent=$('cs').textContent})">📦 এখনই ব্যাকআপ</button><button class="g" onclick="tgRestore()">⬇ ফেরত আনুন</button></div>
 <div class="warn" id="tm"></div>`)}
-async function tgSave(){localStorage.setItem('amanot_tg',JSON.stringify({token:$('tk').value.trim(),chat:$('tc').value.trim(),off:!$('to').checked,keep:$('tkeep').checked}));
+async function tgSave(){localStorage.setItem('amanot_tg',JSON.stringify({token:$('tk').value.trim(),chat:$('tc').value.trim(),off:!$('to').checked,keep:$('tkeep').checked,extra:$('tx2').value.trim()}));
  try{await tgApi('sendMessage',{chat_id:TG().chat,text:'✅ আমানত হিসাব টেলিগ্রামের সাথে যুক্ত হয়েছে'});$('tm').textContent='✅ সংযুক্ত! টেলিগ্রামে মেসেজ দেখুন'}catch(e){$('tm').textContent='⚠ '+e.message}}
 function sendR(t){tgApi('sendMessage',{chat_id:TG().chat,text:t}).then(()=>{$('tm').textContent='✅ পাঠানো হয়েছে'}).catch(e=>{$('tm').textContent='⚠ '+e.message})}
 function rDay(){const t=today();let L=[],i=0,o=0,w=0;
@@ -465,43 +514,74 @@ function bkCopy(){const m=$('bm');try{navigator.clipboard.writeText(bjson()).the
 function rsFile(i){const f=i.files[0];if(f)f.text().then(rsText)}
 function mergeInto(d){S.keep=[...new Set([...(S.keep||[]),...(d.keep||[])])];const D=new Set([...(S.dels||[]),...(d.dels||[])]);S.dels=[...D].slice(-4000);const U=(a,b,f)=>{a=a||[];(b||[]).forEach(x=>{const y=a.find(z=>z.id===x.id);if(!y)a.push(x);else if(f)f(y,x)});return a},T=(a,b)=>U(a,b).sort((p,q)=>(p.d||'').localeCompare(q.d||'')||p.id-q.id);
  S.people=U(S.people,d.people,(y,x)=>{y.tx=T(y.tx,x.tx)});S.wifi=U(S.wifi,d.wifi,(y,x)=>{y.pays=U(y.pays,x.pays)});
- S.bk=U(S.bk,d.bk,(y,x)=>{y.tx=T(y.tx,x.tx)});S.sp=U(S.sp,d.sp,(y,x)=>{y.jobs=T(y.jobs,x.jobs);y.pays=T(y.pays,x.pays)});
- S.rates=Object.assign({},d.rates||{},S.rates||{});if(d.mods)S.mods=['dep','bk','sp','wf'].filter(k=>(S.mods||[]).includes(k)||d.mods.includes(k));
- const F=a=>(a||[]).filter(x=>!D.has(x.id));S.people=F(S.people);S.people.forEach(p=>p.tx=F(p.tx));S.wifi=F(S.wifi);S.wifi.forEach(c=>c.pays=F(c.pays));S.bk=F(S.bk);S.bk.forEach(b=>b.tx=F(b.tx));S.sp=F(S.sp);S.sp.forEach(c=>{c.jobs=F(c.jobs);c.pays=F(c.pays)})}
+ S.bk=U(S.bk,d.bk,(y,x)=>{y.tx=T(y.tx,x.tx)});S.sp=U(S.sp,d.sp,(y,x)=>{y.jobs=T(y.jobs,x.jobs);y.pays=T(y.pays,x.pays)});S.hp=U(S.hp,d.hp,(y,x)=>{y.gives=T(y.gives,x.gives)});
+ S.rates=Object.assign({},d.rates||{},S.rates||{});if(d.mods)S.mods=['dep','bk','sp','hp','wf'].filter(k=>(S.mods||[]).includes(k)||d.mods.includes(k));
+ const F=a=>(a||[]).filter(x=>!D.has(x.id));S.people=F(S.people);S.people.forEach(p=>p.tx=F(p.tx));S.wifi=F(S.wifi);S.wifi.forEach(c=>c.pays=F(c.pays));S.bk=F(S.bk);S.bk.forEach(b=>b.tx=F(b.tx));S.sp=F(S.sp);S.sp.forEach(c=>{c.jobs=F(c.jobs);c.pays=F(c.pays)});S.hp=F(S.hp);S.hp.forEach(c=>c.gives=F(c.gives))}
 function rsText(t,mg){try{const d=JSON.parse(t);if(!d||!Array.isArray(d.people))throw 0;if(mg===undefined)mg=!!(($('bmg')&&$('bmg').checked)||($('tmg')&&$('tmg').checked));const tg=d._tg;delete d._tg;if(!confirm((mg?'দুই হিসাব মিলিয়ে নেওয়া হবে, কিছু মুছবে না।':'বর্তমান তথ্য মুছে ব্যাকআপের তথ্য বসবে।')+(tg&&tg.token?' টেলিগ্রামও নিজে যুক্ত হবে।':'')+' ঠিক আছে?'))return;if(tg&&tg.token&&tg.chat){localStorage.setItem('amanot_tg',JSON.stringify(Object.assign({},TG(),{token:tg.token,chat:tg.chat,off:tg.off})));cs('🤖 টেলিগ্রাম যুক্ত হয়েছে')}if(mg){normS();mergeInto(d)}else{d.wifi=d.wifi||[];S=d}normS();save();closeS();buildTabs();renderAll()}catch(e){($('bm')||$('tm')||{}).textContent='⚠ ব্যাকআপটি ঠিক নেই'}}
 
 /* ===== খাতা বাছাই ও ট্যাব ===== */
 const MODS={dep:{i:'💰',n:'আমানত',d:'অন্যের টাকা জমা রাখা, ঋণ, বিকাশ চার্জ',f:'＋ নতুন ব্যক্তি'},
  bk:{i:'📒',n:'জমা-খরচ',d:'নিজের বা সংসারের হিসাব। কিসের জন্য খরচ, ছবিসহ',f:'＋ নতুন খাতা'},
  sp:{i:'🖨',n:'দোকান',d:'প্রেস বা দোকানের বিল: মাপ × রেট, বাকি-পাওনা',f:'＋ নতুন কাস্টমার'},
- wf:{i:'📶',n:'মাসিক বিল',d:'ওয়াইফাই বা ভাড়ার মাসিক আদায়',f:'＋ নতুন গ্রাহক'}};
+ wf:{i:'📶',n:'মাসিক বিল',d:'ওয়াইফাই বা ভাড়ার মাসিক আদায়',f:'＋ নতুন গ্রাহক'},
+ hp:{i:'🤲',n:'সহযোগিতা',d:'ফুপু বা আত্মীয়কে মাসিক টাকা দেওয়া ও অন্য সাহায্যের হিসাব',f:'＋ নতুন ব্যক্তি'}};
 const ym0=()=>today().slice(0,7);
 function tomb(...ids){S.dels=S.dels||[];ids.forEach(i=>{if(!S.dels.includes(i))S.dels.push(i)})}
-function normS(){S.dels=S.dels||[];S.keep=S.keep||[];S.people=S.people||[];S.wifi=S.wifi||[];S.bk=S.bk||[];S.sp=S.sp||[];S.rates=S.rates||{};if(!S.mods&&(S.people.length||S.wifi.length))S.mods=['dep','wf']}
+function normS(){S.dels=S.dels||[];S.keep=S.keep||[];S.people=S.people||[];S.wifi=S.wifi||[];S.bk=S.bk||[];S.sp=S.sp||[];S.hp=S.hp||[];S.rates=S.rates||{};if(!S.mods&&(S.people.length||S.wifi.length))S.mods=['dep','wf'];if(!S.seenHp){S.seenHp=1;if(S.mods&&!S.mods.includes('hp'))S.mods=['dep','bk','sp','hp','wf'].filter(k=>S.mods.includes(k)||k==='hp')}}
 function buildTabs(){const m=S.mods||['bk'];if(!m.includes(tb))tb=m[0];
  $('seg').innerHTML=m.map(k=>`<button class="${k===tb?'on':''}" onclick="tab('${k}')">${MODS[k].i} ${MODS[k].n}</button>`).join('');
- ['dep','wf','bk','sp'].forEach(k=>$(k).style.display=(k===tb&&m.includes(k))?'':'none');$('fab').textContent=MODS[tb].f}
+ ['dep','wf','bk','sp','hp'].forEach(k=>$(k).style.display=(k===tb&&m.includes(k))?'':'none');$('fab').textContent=MODS[tb].f}
 function tab(k){tb=k;buildTabs()}
-function fabGo(){({dep:openAdd,wf:openW,bk:bkNew,sp:spNew})[tb]()}
-function renderAll(){render();wr();bkR();spR()}
+function fabGo(){({dep:openAdd,wf:openW,bk:bkNew,sp:spNew,hp:hpNew})[tb]()}
+function renderAll(){render();wr();bkR();spR();hpR()}
 let obOpen=false;
 function openMods(first){obOpen=!!first;const m=S.mods||[];show(`<h1>${first?'স্বাগতম! 👋':'⚙ খাতা বাছুন'}</h1><p class="l">কী ধরনের হিসাব রাখবেন? এক বা একাধিক বাছুন। পরে যখন খুশি বদলানো যাবে।</p>${Object.keys(MODS).map(k=>`<label class="mod"><input type="checkbox" value="${k}" ${m.includes(k)?'checked':''}><span class="mi">${MODS[k].i}</span><span><b>${MODS[k].n}</b><small>${MODS[k].d}</small></span></label>`).join('')}<button style="width:100%;margin-top:16px" onclick="saveMods()">${first?'শুরু করুন':'সেভ করুন'}</button>`)}
-function saveMods(){obOpen=false;const v=[...document.querySelectorAll('.mod input:checked')].map(i=>i.value);if(!v.length)return;S.mods=['dep','bk','sp','wf'].filter(k=>v.includes(k));save();closeS();buildTabs();renderAll()}
+function saveMods(){obOpen=false;const v=[...document.querySelectorAll('.mod input:checked')].map(i=>i.value);if(!v.length)return;S.mods=['dep','bk','sp','hp','wf'].filter(k=>v.includes(k));save();closeS();buildTabs();renderAll()}
 function togPriv(){const on=!document.body.classList.contains('priv');document.body.classList.toggle('priv',on);try{localStorage.setItem('amanot_priv',on?'1':'0')}catch(e){}document.querySelectorAll('.rv').forEach(e=>e.classList.remove('rv'));toast(on?'👁 টাকার অঙ্ক ঝাপসা। অঙ্কে ট্যাপ করলে দেখাবে':'👁 টাকার অঙ্ক সবসময় দেখাবে')}
 document.addEventListener('click',e=>{if(!document.body.classList.contains('priv'))return;const t=e.target.closest('.amt,.hero>b,.row b,.bv,.tx b,.bar .bt b,.sm b,.hn span');if(t&&!t.classList.contains('rv')){e.stopPropagation();e.preventDefault();t.classList.add('rv');const bx=t.closest('.hero,.sm');if(bx)bx.querySelectorAll('.amt,.hero>b,.row b,.bv,.tx b,.bar .bt b,.sm b,.hn span').forEach(z=>z.classList.add('rv'))}},true);
 function boot(){try{if(localStorage.getItem('amanot_priv')!=='0')document.body.classList.add('priv')}catch(e){document.body.classList.add('priv')}load();normS();try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}buildTabs();renderAll();syncLbl();if(!S.mods)openMods(true);autoSync()}
 
 /* ===== ছবি (একাধিক) ===== */
-const MAXV=40*1024*1024;
+const MAXV=1.5e9;
 async function saveMedia(p,files,extra){const L=[...(files||[]),...(extra||[])],bl=[];
- for(let i=0;i<L.length&&bl.length<6;i++){const f=L[i];try{let b;if((f.type||'').startsWith('image/'))b=await shrink(f);else{if(f.size>MAXV){toast('⚠ '+(f.name||'ফাইল')+' খুব বড় (৪০ MB-এর বেশি), বাদ গেছে',6000);continue}b=f}await imgPut(p+'_'+bl.length,b);bl.push(b)}catch(e){}}return bl}
+ for(let i=0;i<L.length&&bl.length<6;i++){const f=L[i];try{let b;if((f.type||'').startsWith('image/'))b=await shrink(f);else{if(f.size>MAXV){toast('⚠ '+(f.name||'ফাইল')+' অনেক বড় (১.৫ GB-এর বেশি), বাদ গেছে',6000);continue}b=f}await imgPut(p+'_'+bl.length,b);bl.push(b);if(b.size>49*1048576)toast('📎 '+bn(Math.round(b.size/1048576))+' MB-এর ফাইল ফোনে সেভ হয়েছে।\nটেলিগ্রাম বট ৫০ MB-এর বেশি নিতে পারে না, তাই ওটা চ্যাটে যাবে না। লেনদেনের 📎 খুলে 📤 শেয়ার চাপলে নিজে টেলিগ্রামে পাঠাতে পারবেন।',12000)}catch(e){toast('⚠ '+(f.name||'ফাইল')+' সেভ করা যায়নি। ফোনে জায়গা কম থাকতে পারে',7000)}}return bl}
 async function savePhotos(p,files){return saveMedia(p,files,takeRec())}
 async function showImgs(p,n,back){let h=`<button class="g" onclick="${back}">← ফিরে যান</button>`,c=0;
  for(let i=0;i<n;i++){try{let b=await imgGet(p+'_'+i);if(!b&&i===0)b=await imgGet(p);if(!b)continue;c++;const u=URL.createObjectURL(b),t=b.type||'';
-  h+=t.startsWith('video/')?`<video src="${u}" controls playsinline style="width:100%;border-radius:14px;margin-top:10px;background:#000"></video>`:t.startsWith('audio/')?`<div class="demo" style="display:block;margin-top:10px"><div class="l">🎙 ভয়েস প্রমাণ</div><audio src="${u}" controls style="width:100%;margin-top:6px"></audio></div>`:`<img src="${u}" style="width:100%;border-radius:14px;margin-top:10px">`}catch(e){}}
+  h+=(t.startsWith('video/')?`<video src="${u}" controls playsinline style="width:100%;border-radius:14px;margin-top:10px;background:#000"></video>`:t.startsWith('audio/')?`<div class="demo" style="display:block;margin-top:10px"><div class="l">🎙 ভয়েস প্রমাণ</div><audio src="${u}" controls style="width:100%;margin-top:6px"></audio></div>`:`<img src="${u}" style="width:100%;border-radius:14px;margin-top:10px">`)+`<button class="g" style="width:100%;margin-top:6px" onclick="shareM('${p}',${i})">📤 শেয়ার / টেলিগ্রামে পাঠান${b.size>49*1048576?' ('+bn(Math.round(b.size/1048576))+' MB)':''}</button>`+(t.startsWith('video/')&&b.size>49*1048576?`<button class="g" style="width:100%;margin-top:6px" onclick="squeezeP('${p}',${i})">🗜 ছোট করে টেলিগ্রামে পাঠান</button>`:'')}catch(e){}}
  if(!c)h+='<p class="l" style="margin-top:12px">ফাইল এই ফোনে নেই। টেলিগ্রামে পাঠানো আছে।</p>';show(h)}
+async function shareM(p,i){try{let b=await imgGet(p+'_'+i);if(!b&&i===0)b=await imgGet(p);if(!b)return;
+ const ext=((b.type||'').split('/')[1]||'bin').split(';')[0].replace('quicktime','mov'),f=new File([b],'proof-'+Date.now()+'.'+ext,{type:b.type});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'হিসাবের প্রমাণ'});
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('ফাইলটা ফোনে নামানো হচ্ছে')}}catch(e){if(!e||e.name!=='AbortError')toast('⚠ শেয়ার করা যায়নি')}}
 function delImgs(p,n){for(let i=0;i<n;i++)imgDel(p+'_'+i)}
-function noteN(t,bl){if(!bl||!bl.length)return note(t);const c=TG();if(!c.token||c.off)return;
+/* ===== বড় ভিডিও ছোট করা ===== */
+async function squeeze(src,onp){const u=URL.createObjectURL(src),v=document.createElement('video');v.src=u;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+ await new Promise((res,rej)=>{v.onloadedmetadata=res;v.onerror=()=>rej(new Error('ভিডিও পড়া যায়নি'))});
+ let dur=v.duration;if(!isFinite(dur)){v.currentTime=1e9;await new Promise(r=>{v.ontimeupdate=()=>{v.ontimeupdate=null;r()}});dur=v.duration;v.currentTime=0}
+ const w0=v.videoWidth,h0=v.videoHeight,k=Math.min(1,640/Math.max(w0,h0)),W=Math.max(2,Math.round(w0*k/2)*2),H=Math.max(2,Math.round(h0*k/2)*2);
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d'),vs=cv.captureStream(24);let ac=null;
+ try{ac=new(window.AudioContext||window.webkitAudioContext)();const sa=ac.createMediaElementSource(v),de=ac.createMediaStreamDestination();sa.connect(de);de.stream.getAudioTracks().forEach(t=>vs.addTrack(t));await ac.resume()}catch(e){ac=null;v.muted=true}
+ const bits=Math.max(250000,Math.min(1500000,Math.floor((44*1048576*8)/dur*0.88)-64000));
+ const mt=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+ const rec=new MediaRecorder(vs,Object.assign({videoBitsPerSecond:bits,audioBitsPerSecond:64000},mt?{mimeType:mt}:{})),ch=[];
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};const done=new Promise(r=>rec.onstop=r);rec.start(1000);
+ let stop=false;const draw=()=>{if(stop)return;cx.drawImage(v,0,0,W,H);if(onp)onp(Math.min(1,v.currentTime/(dur||1)));requestAnimationFrame(draw)};
+ await v.play();draw();await new Promise(r=>{v.onended=r});stop=true;rec.stop();await done;if(ac)try{ac.close()}catch(e){}URL.revokeObjectURL(u);
+ return new Blob(ch,{type:(rec.mimeType||mt||'video/webm').split(';')[0]})}
+function sendBlobTG(b,cap){const c=TG(),ext=(b.type||'').includes('mp4')?'mp4':'webm',f=new FormData();f.append('chat_id',c.chat);if(cap)f.append('caption',cap);f.append('video',b,'video.'+ext);
+ return tgApi('sendVideo',f,true).catch(()=>{const g=new FormData();g.append('chat_id',c.chat);if(cap)g.append('caption',cap);g.append('document',b,'video.'+ext);return tgApi('sendDocument',g,true)})}
+async function squeezeSend(b,cap){const c=TG();if(!c.token||c.off){toast('টেলিগ্রাম চালু নেই');return}
+ toast('🗜 ভিডিও ছোট করা হচ্ছে...\nঅ্যাপ খোলা রাখুন। ভিডিও যত লম্বা, তত সময় লাগবে',9000);
+ try{const sm=await squeeze(b,p=>cs('🗜 ভিডিও ছোট হচ্ছে '+bn(Math.round(p*100))+'%'));
+  if(sm.size>49*1048576){cs('⚠ ছোট করেও ৫০ MB-এর বেশি');toast('⚠ ছোট করেও ভিডিওটা ৫০ MB-এর বেশি। 📎 খুলে 📤 শেয়ার করুন',9000);return}
+  await sendBlobTG(sm,cap);cs('✅ ছোট করা ভিডিও টেলিগ্রামে গেছে ('+bn(Math.round(sm.size/104857.6)/10)+' MB)');toast('✅ ছোট করা ভিডিও টেলিগ্রামে পাঠানো হয়েছে',6000)}
+ catch(e){cs('⚠ ভিডিও ছোট করা যায়নি');toast('⚠ ভিডিও ছোট করা যায়নি ('+String((e&&e.message)||e)+')।\n📎 খুলে 📤 শেয়ার করুন',9000)}}
+async function squeezeP(p,i){let b=await imgGet(p+'_'+i);if(!b&&i===0)b=await imgGet(p);if(b)squeezeSend(b,'🗜 ছোট করা ভিডিও (প্রমাণ)')}
+function noteN(t,bl){if(!bl||!bl.length)return note(t);window.lastNote=t;window.lastMedia=bl;famChip();const c=TG();if(!c.token||c.off)return;(c.extra||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(id=>tgApi('sendMessage',{chat_id:id,text:t}).catch(()=>{}));const LIM=49*1048576,big=bl.filter(b=>b.size>LIM),isV=b=>(b.type||'').startsWith('video/'),bigV=big.filter(isV),bigO=big.filter(b=>!isV(b));let after=()=>{};
+ if(big.length){const L1=t.split('\n')[0];if(bigV.length){t+='\n🗜 '+bigV.map(b=>bn(Math.round(b.size/1048576))+' MB').join(', ')+' ভিডিও ছোট করে আলাদা পাঠানো হচ্ছে';after=()=>bigV.reduce((p,b)=>p.then(()=>squeezeSend(b,'🗜 ছোট করা ভিডিও · '+L1)),Promise.resolve())}
+  if(bigO.length)t+='\n⚠ '+bigO.map(b=>bn(Math.round(b.size/1048576))+' MB').join(', ')+' এর ফাইল বড় হওয়ায় টেলিগ্রামে যায়নি (বটের সীমা ৫০ MB)। ফোনে আছে।';
+  bl=bl.filter(b=>b.size<=LIM);if(!bl.length){note(t);after();return}}
  const doc=(b,cap)=>{const f=new FormData();f.append('chat_id',c.chat);if(cap)f.append('caption',cap);f.append('document',b,'proof'+((b.type||'').includes('webm')?'.webm':''));return tgApi('sendDocument',f,true)};
  const send=(b,cap)=>{const f=new FormData();f.append('chat_id',c.chat);if(cap)f.append('caption',cap);const ty=b.type||'';let p;
   if(ty.startsWith('video/')){f.append('video',b,'video.mp4');p=tgApi('sendVideo',f,true)}
@@ -509,7 +589,7 @@ function noteN(t,bl){if(!bl||!bl.length)return note(t);const c=TG();if(!c.token|
   else if(ty.startsWith('audio/')){return doc(b,cap)}
   else{f.append('photo',b,'p.jpg');p=tgApi('sendPhoto',f,true)}
   return p.catch(()=>doc(b,cap))};
- send(bl[0],t).then(()=>bl.slice(1).reduce((p,b)=>p.then(()=>send(b)),Promise.resolve())).then(()=>cs('🤖 টেলিগ্রামে পাঠানো হয়েছে ✓')).catch(()=>cs('⚠ টেলিগ্রামে পাঠানো যায়নি'))}
+ send(bl[0],t).then(()=>bl.slice(1).reduce((p,b)=>p.then(()=>send(b)),Promise.resolve())).then(()=>cs('🤖 টেলিগ্রামে পাঠানো হয়েছে ✓')).then(()=>after()).catch(()=>cs('⚠ টেলিগ্রামে পাঠানো যায়নি'))}
 const PIC='<small class="l">📷 ছবি / ভিডিও / স্ক্রিনশট (একাধিক দেওয়া যায়)</small>';
 const REC='<div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="g" id="recb" onclick="recToggle()">🎙 ভয়েস রেকর্ড করুন</button><span class="l" id="recst"></span></div>';
 let mr=null,rch=[],rt0=0,rti=null;window.recs=[];
