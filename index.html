@@ -671,7 +671,7 @@ label>.amtrow{margin-top:6px}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v23</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
+<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v24</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
@@ -697,7 +697,7 @@ label>.amtrow{margin-top:6px}
 <div class="sheet" id="sh" onclick="if(event.target===this)closeS()"><div class="pn" id="pn"></div></div>
 
 <script>
-const APP_VERSION='v23';
+const APP_VERSION='v24';
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>'৳'+bn(n);
 const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -2115,12 +2115,14 @@ function secReportData(sec,ids,period,custom){
   const rinNow=it.rin?Math.max(-closing,0):0;
   /* মোট খরচ = জমা দিয়ে মেটানো খরচই; বাকি ঋণ এতে ঢুকবে না */
   const coveredOut=it.rin?outTot-(rinNow-rinOpen):outTot;
+  /* v24: মোট জমা শুরুর জমাসহ — মোট জমা − মোট খরচ = ব্যালান্স */
+  const inWithOpening=(it.rin?Math.max(opening,0):opening)+inTot;
   const badge=it.rin?(it.owed>0?'কারো কাছ থেকে নেওয়া ঋণ বাকি '+shareTk(it.owed):'খাতা')
     :it.badge;
   const badgeKind=it.rin?(it.owed>0?'peach':'mint'):it.badgeKind;
   const note=it.rin?(it.owed>0?'⚠️ কারো কাছ থেকে নেওয়া ঋণ বাকি '+shareTk(it.owed):'')
     :it.note;
-  return{...it,badge,badgeKind,note,rows,opening,inTot,outTot,rinSet,
+  return{...it,badge,badgeKind,note,rows,opening,inTot,inWithOpening,outTot,rinSet,
          rinEvents:rinSet,rinOverall,coveredOut,
          openingFloor:it.rin?Math.max(opening,0):opening,
          closingFloor:it.rin?Math.max(closing,0):closing,
@@ -2128,6 +2130,8 @@ function secReportData(sec,ids,period,custom){
          rinNet:rinTot-rinReduced,outNormal:outTot-rinTot,closing,
          rinOpen,rinNow};});
  const tot={in:items.reduce((s,i)=>s+i.inTot,0),
+            inWithOpening:items.reduce((s,i)=>s+(i.inWithOpening||0),0),
+            openingPos:items.reduce((s,i)=>s+Math.max(i.rin?i.openingFloor:i.opening,0),0),
             out:items.reduce((s,i)=>s+i.outTot,0),
             rin:items.reduce((s,i)=>s+(i.rinTot||0),0),
             rinGross:items.reduce((s,i)=>s+(i.rinGross||0),0),
@@ -2455,9 +2459,9 @@ function secCanvas(rep,pageIdx,cv){
     x.fillRect(728,y,136,TH);}
    x.fillStyle=ink;x.font=shareFont(800,29);x.fillText('মোট',88,y+39);
    x.textAlign='right';
-   x.fillStyle=it.inTot?IN:mu;
-   shareFitFont(x,it.inTot?'+'+shareTk(it.inTot):'—',fitW,800,30);
-   x.fillText(it.inTot?'+'+shareTk(it.inTot):'—',RIN,y+39);
+   x.fillStyle=it.inWithOpening?IN:mu;
+   shareFitFont(x,it.inWithOpening?'+'+shareTk(it.inWithOpening):'—',fitW,800,30);
+   x.fillText(it.inWithOpening?'+'+shareTk(it.inWithOpening):'—',RIN,y+39);
    const itOut=it.rin?it.coveredOut:it.outTot;
    x.fillStyle=itOut?OUT:mu;
    shareFitFont(x,itOut?'−'+shareTk(itOut):'—',fitW,800,30);
@@ -2487,10 +2491,10 @@ function secCanvas(rep,pageIdx,cv){
       [sbNetV>=0?'সব মিলিয়ে আমি পাব':'সব মিলিয়ে আমি দেব',
        shareTk(Math.abs(sbNetV)),sbNetV>=0?IN:OUT]]
     :rinCol
-     ?[['মোট '+colIn,'+'+shareTk(rep.tot.in),IN],
+     ?[['মোট '+colIn+(rep.tot.openingPos>0?' (শুরুরসহ)':''),'+'+shareTk(rep.tot.inWithOpening),IN],
        ['মোট '+colOut,'−'+shareTk(rep.tot.covered),OUT],
        ['ব্যালান্স',shareTk(rep.tot.closingFloor),ink]]
-     :[['মোট '+colIn,'+'+shareTk(rep.tot.in),IN],
+     :[['মোট '+colIn+(rep.tot.openingPos>0?' (শুরুরসহ)':''),'+'+shareTk(rep.tot.inWithOpening),IN],
        ['মোট '+(colOut==='—'?'বেরিয়েছে':colOut),'−'+shareTk(rep.tot.out),OUT],
        [rep.rin&&rep.tot.closing<0?'ঋণ (জমার বেশি খরচ)':meta.closeLbl,balTk(rep.rin,rep.tot.closing),rep.rin&&rep.tot.closing<0?OUT:ink]];
   const cw=cells.length>3?232:312;
