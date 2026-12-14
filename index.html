@@ -618,6 +618,20 @@ label>.amtrow{margin-top:6px}
 .sbchoice{display:block;width:100%;text-align:left;margin-top:12px;padding:18px;border-radius:18px;background:var(--card);color:var(--tx);border:1.5px solid var(--bd);box-shadow:none;font-size:19px;font-weight:800}
 .sbchoice small{display:block;color:var(--mu);font-size:13.5px;font-weight:600;margin-top:4px;line-height:1.5}
 .sbchoice.dena{background:var(--peachbg)} .sbchoice.paona{background:var(--mintbg)}
+
+/* ===== v16: settings হিসাব-কার্ড ===== */
+.statscard{display:block;width:100%;text-align:left;margin:12px 0 4px;padding:16px 18px;border-radius:20px;background:var(--card);color:var(--tx);border:1.5px solid var(--bd);box-shadow:var(--sh)}
+.statscard .st-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.statscard .st-lbl{font-size:15.5px;font-weight:750}
+.statscard .st-num{font-size:30px;font-weight:850;line-height:1.1}
+.statscard .st-hint{color:var(--mu);font-size:12.5px;font-weight:600;margin-top:2px}
+.statscard .st-arrow{font-size:20px;color:var(--mu);transition:transform .25s ease}
+.statscard.open .st-arrow{transform:rotate(180deg)}
+.statsdetail{overflow:hidden;max-height:0;opacity:0;transition:max-height .35s ease,opacity .3s ease}
+.statsdetail.open{max-height:460px;opacity:1}
+.statsrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px solid var(--bd);font-size:15px}
+.statsrow b{font-weight:850;white-space:nowrap}
+.statsrow .peach{color:var(--out)} .statsrow .mint{color:var(--minttx)}
 </style>
 </head>
 <body>
@@ -1065,7 +1079,35 @@ function tab(k){tb=k;buildTabs();const e=$(k);if(e&&e.classList){e.classList.rem
 function fabGo(){({dep:openAdd,wf:openW,bk:bkNew,sp:spNew,sb:sbNew,hp:hpNew})[tb]()}
 function renderAll(){render();wr();bkR();spR();sbR();hpR()}
 let obOpen=false;
-function openMods(first){obOpen=!!first;const m=S.mods||[];show(`<h1>${first?'স্বাগতম! 👋':'⚙ খাতা বাছুন'}</h1><p class="l">কী ধরনের হিসাব রাখবেন? এক বা একাধিক বাছুন। পরে যখন খুশি বদলানো যাবে।</p>${Object.keys(MODS).map(k=>`<label class="mod"><input type="checkbox" value="${k}" ${m.includes(k)?'checked':''}><span class="mi">${MODS[k].i}</span><span><b>${MODS[k].n}</b><small>${MODS[k].d}</small></span></label>`).join('')}<button style="width:100%;margin-top:16px" onclick="saveMods()">${first?'শুরু করুন':'সেভ করুন'}</button>`)}
+function statsCounts(){
+ const nm=a=>(a||[]).map(x=>(x.name||'').trim().toLowerCase()).filter(Boolean);
+ const uniq=new Set([...nm(S.people),...nm(S.sp),...nm(S.shopBaki),...nm(S.wifi),...nm(S.hp)]);
+ const tx=(a,k)=>(a||[]).reduce((s,x)=>s+((x[k]||[]).length),0);
+ return{total:uniq.size+(S.bk||[]).length,
+  dep:(S.people||[]).length,bk:(S.bk||[]).length,sp:(S.sp||[]).length,
+  dena:(S.shopBaki||[]).filter(s=>!sbIsP(s)).length,
+  paona:(S.shopBaki||[]).filter(s=>sbIsP(s)).length,
+  wf:(S.wifi||[]).length,hp:(S.hp||[]).length,
+  tx:tx(S.people,'tx')+tx(S.bk,'tx')+tx(S.sp,'jobs')+tx(S.sp,'pays')
+    +tx(S.shopBaki,'tx')+tx(S.wifi,'pays')+tx(S.hp,'gives')}}
+function statsToggle(){const c=$('statscard'),d=$('statsdetail');if(!c||!d)return;
+ c.classList.toggle('open');d.classList.toggle('open')}
+function statsCard(){const c=statsCounts();
+ const row=(t,v,cls)=>'<div class="statsrow"><span>'+t+'</span><b class="'+(cls||'')+'">'+bn(v)+'</b></div>';
+ return '<button class="statscard" id="statscard" onclick="statsToggle()">'
+  +'<span class="st-top"><span><span class="st-lbl">👥 মোট ব্যক্তি/খাতা</span>'
+  +'<span class="st-num" style="display:block">'+bn(c.total)+' জন/টি</span>'
+  +'<span class="st-hint">আপনার হিসাবের মোট মানুষ আর খাতা — বিস্তারিত দেখতে চাপ দিন</span></span>'
+  +'<span class="st-arrow">⌄</span></span>'
+  +'<span class="statsdetail" id="statsdetail" style="display:block">'
+  +row('💰 আমানত ব্যক্তি',c.dep)+row('📒 জমা-খরচ খাতা',c.bk)
+  +row('🖨 দোকান কাস্টমার',c.sp)
+  +row('🤝 দেনা-পাওনা — আমি দেব',c.dena,'peach')
+  +row('🤝 দেনা-পাওনা — আমি পাব',c.paona,'mint')
+  +row('📶 মাসিক বিল গ্রাহক',c.wf)+row('🤲 সহযোগিতা ব্যক্তি',c.hp)
+  +row('🧾 মোট লেনদেন',c.tx)
+  +'</span></button>'}
+function openMods(first){obOpen=!!first;const m=S.mods||[];show(`<h1>${first?'স্বাগতম! 👋':'⚙ খাতা বাছুন'}</h1>${statsCard()}<p class="l">কী ধরনের হিসাব রাখবেন? এক বা একাধিক বাছুন। পরে যখন খুশি বদলানো যাবে।</p>${Object.keys(MODS).map(k=>`<label class="mod"><input type="checkbox" value="${k}" ${m.includes(k)?'checked':''}><span class="mi">${MODS[k].i}</span><span><b>${MODS[k].n}</b><small>${MODS[k].d}</small></span></label>`).join('')}<button style="width:100%;margin-top:16px" onclick="saveMods()">${first?'শুরু করুন':'সেভ করুন'}</button>`)}
 function saveMods(){obOpen=false;const v=[...document.querySelectorAll('.mod input:checked')].map(i=>i.value);if(!v.length)return;S.mods=['dep','bk','sp','sb','hp','wf'].filter(k=>v.includes(k));save();closeS();buildTabs();renderAll()}
 function togPriv(){const on=!document.body.classList.contains('priv');document.body.classList.toggle('priv',on);try{localStorage.setItem('amanot_priv',on?'1':'0')}catch(e){}document.querySelectorAll('.rv').forEach(e=>e.classList.remove('rv'));toast(on?'👁 টাকার অঙ্ক ঝাপসা। অঙ্কে ট্যাপ করলে দেখাবে':'👁 টাকার অঙ্ক সবসময় দেখাবে')}
 document.addEventListener('click',e=>{if(!document.body.classList.contains('priv'))return;const t=e.target.closest('.amt,.hero>b,.row b,.bv,.tx b,.bar .bt b,.sm b,.hn span');if(t&&!t.classList.contains('rv')){e.stopPropagation();e.preventDefault();t.classList.add('rv');const bx=t.closest('.hero,.sm');if(bx)bx.querySelectorAll('.amt,.hero>b,.row b,.bv,.tx b,.bar .bt b,.sm b,.hn span').forEach(z=>z.classList.add('rv'))}},true);
