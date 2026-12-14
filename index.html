@@ -6,11 +6,11 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* v4 থিম: আগেই বসাও */try{var _tp=localStorage.getItem('amanot_theme')||'sada';document.documentElement.dataset.theme=_tp==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'govir':'sada'):_tp}catch(e){}</script>
+<script>/* v10: আপডেটের পর প্রথমবার সাদা থিম নিজে থেকে বসবে; পরে নিজে বাছলে সেটাই থাকবে */try{if(!localStorage.getItem('amanot_theme_v10')){localStorage.setItem('amanot_theme','sada');localStorage.setItem('amanot_theme_v10','1')}var _tp=localStorage.getItem('amanot_theme')||'sada';document.documentElement.dataset.theme=_tp==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'govir':'sada'):_tp}catch(e){document.documentElement.dataset.theme='sada'}</script>
 <style>
 /* ===== হিসাব খাতা — নতুন ডিজাইন (শুধু চেহারা; হিসাব/সিঙ্কের লজিক আগের মতোই) ===== */
 :root{color-scheme:light;--bg:#f4f1ea;--card:#ffffff;--card2:#fbf9f4;--tx:#1d1a16;--mu:#7d766a;--pr:#0e7a55;--pr2:#0a6e7a;--prt:#fff;--in:#0e7a55;--out:#c2540a;--bd:rgba(74,62,40,.12);--hg1:#13b57e;--hg2:#0a7d68;--hg3:#075e75;--edge:#075f43;--hi:#17c98d;--sh:0 1px 2px rgba(74,62,40,.05),0 16px 30px -20px rgba(74,62,40,.35);--glass:rgba(255,255,255,.82)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#05120e;--card:rgba(19,40,32,.78);--card2:rgba(24,48,39,.85);--tx:#eaf6f0;--mu:#95b5a8;--pr:#25c98d;--pr2:#1fb6c9;--prt:#03231a;--in:#4ade9e;--out:#fb923c;--bd:rgba(125,255,208,.15);--hg1:#0ea873;--hg2:#087a68;--hg3:#065a74;--edge:#04503a;--hi:#2fe0a4;--sh:0 1px 0 rgba(255,255,255,.08) inset,0 18px 32px -18px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.4);--glass:rgba(13,32,25,.78)}}
+@media (prefers-color-scheme:dark){:root[data-theme="govir"],:root[data-theme="royal"],:root[data-theme="dark"]{color-scheme:dark;--bg:#05120e;--card:rgba(19,40,32,.78);--card2:rgba(24,48,39,.85);--tx:#eaf6f0;--mu:#95b5a8;--pr:#25c98d;--pr2:#1fb6c9;--prt:#03231a;--in:#4ade9e;--out:#fb923c;--bd:rgba(125,255,208,.15);--hg1:#0ea873;--hg2:#087a68;--hg3:#065a74;--edge:#04503a;--hi:#2fe0a4;--sh:0 1px 0 rgba(255,255,255,.08) inset,0 18px 32px -18px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.4);--glass:rgba(13,32,25,.78)}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#05120e;--card:rgba(19,40,32,.78);--card2:rgba(24,48,39,.85);--tx:#eaf6f0;--mu:#95b5a8;--pr:#25c98d;--pr2:#1fb6c9;--prt:#03231a;--in:#4ade9e;--out:#fb923c;--bd:rgba(125,255,208,.15);--hg1:#0ea873;--hg2:#087a68;--hg3:#065a74;--edge:#04503a;--hi:#2fe0a4;--sh:0 1px 0 rgba(255,255,255,.08) inset,0 18px 32px -18px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.4);--glass:rgba(13,32,25,.78)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:110px}
@@ -189,12 +189,12 @@ body{background:radial-gradient(640px 340px at 108% -4%,rgba(255,190,140,.35),tr
 .settle.hot{background:#dff3e7;border-color:var(--pr);transform:scale(1.015)}
 .settle.hot span{color:#0b6e4c;font-weight:700}
 .listhd{margin:16px 2px 0;font-size:15px;font-weight:750}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .row>div{background:rgba(37,201,141,.13);border-color:rgba(125,255,208,.16)}
-:root:not([data-theme="light"]) .row>div:only-child{background:rgba(251,146,60,.13);border-color:rgba(251,146,60,.22)}
-:root:not([data-theme="light"]) .hbadge.mint{background:rgba(37,201,141,.18);color:#5eeab4}
-:root:not([data-theme="light"]) .hbadge.peach{background:rgba(251,146,60,.18);color:#ffb27a}
-:root:not([data-theme="light"]) .settle.hot{background:rgba(37,201,141,.16)}
-:root:not([data-theme="light"]) .settle.hot span{color:#5eeab4}}
+@media (prefers-color-scheme:dark){:root[data-theme="govir"] .row>div,:root[data-theme="royal"] .row>div,:root[data-theme="dark"] .row>div{background:rgba(37,201,141,.13);border-color:rgba(125,255,208,.16)}
+:root[data-theme="govir"] .row>div:only-child,:root[data-theme="royal"] .row>div:only-child,:root[data-theme="dark"] .row>div:only-child{background:rgba(251,146,60,.13);border-color:rgba(251,146,60,.22)}
+:root[data-theme="govir"] .hbadge.mint,:root[data-theme="royal"] .hbadge.mint,:root[data-theme="dark"] .hbadge.mint{background:rgba(37,201,141,.18);color:#5eeab4}
+:root[data-theme="govir"] .hbadge.peach,:root[data-theme="royal"] .hbadge.peach,:root[data-theme="dark"] .hbadge.peach{background:rgba(251,146,60,.18);color:#ffb27a}
+:root[data-theme="govir"] .settle.hot,:root[data-theme="royal"] .settle.hot,:root[data-theme="dark"] .settle.hot{background:rgba(37,201,141,.16)}
+:root[data-theme="govir"] .settle.hot span,:root[data-theme="royal"] .settle.hot span,:root[data-theme="dark"] .settle.hot span{color:#5eeab4}}
 
 /* ===== v3: বাতাসে দোলা + আরও প্রিমিয়াম + দোকান বাকি ===== */
 body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(50px)}
@@ -252,15 +252,15 @@ body::after{width:380px;height:380px;bottom:-150px;left:-130px;background:radial
 .tx .sbic.pay{background:#dff3e7}
 .tx .sbbtns{display:flex;gap:4px;flex:none}
 .tx .sbbtns button{padding:5px 9px;font-size:13px;border-radius:9px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shoprow{background:rgba(251,146,60,.14)!important;border-color:rgba(251,146,60,.26)!important}
-:root:not([data-theme="light"]) .sbrem{background:rgba(251,146,60,.13);border-color:rgba(251,146,60,.25)}
-:root:not([data-theme="light"]) .sbrem.done{background:rgba(37,201,141,.13);border-color:rgba(125,255,208,.2)}
-:root:not([data-theme="light"]) .tx .sbic{background:rgba(251,146,60,.16)}
-:root:not([data-theme="light"]) .tx .sbic.pay{background:rgba(37,201,141,.16)}}
+@media (prefers-color-scheme:dark){:root[data-theme="govir"] .shoprow,:root[data-theme="royal"] .shoprow,:root[data-theme="dark"] .shoprow{background:rgba(251,146,60,.14)!important;border-color:rgba(251,146,60,.26)!important}
+:root[data-theme="govir"] .sbrem,:root[data-theme="royal"] .sbrem,:root[data-theme="dark"] .sbrem{background:rgba(251,146,60,.13);border-color:rgba(251,146,60,.25)}
+:root[data-theme="govir"] .sbrem.done,:root[data-theme="royal"] .sbrem.done,:root[data-theme="dark"] .sbrem.done{background:rgba(37,201,141,.13);border-color:rgba(125,255,208,.2)}
+:root[data-theme="govir"] .tx .sbic,:root[data-theme="royal"] .tx .sbic,:root[data-theme="dark"] .tx .sbic{background:rgba(251,146,60,.16)}
+:root[data-theme="govir"] .tx .sbic.pay,:root[data-theme="royal"] .tx .sbic.pay,:root[data-theme="dark"] .tx .sbic.pay{background:rgba(37,201,141,.16)}}
 @media (prefers-reduced-motion:reduce){.hwrap,.hwrap.gust{animation:none!important}}
 
 /* ===== v4: 🎨 থিম পিকার + নতুন সোনালি-সবুজ ডিফল্ট ===== */
-:root[data-theme="sada"]{color-scheme:light;--bg:#f7f8f7;--card:#ffffff;--card2:#f4f7f5;--tx:#17211c;--mu:#5b6b62;--pr:#075e46;--pr2:#075e46;--prt:#ffffff;--btntx:#ffffff;--in:#0a7a4b;--out:#c0392b;--bd:#d9e2dd;--hg1:#075e46;--hg2:#075e46;--hg3:#075e46;--edge:#075e46;--hi:#075e46;--sh:0 1px 2px rgba(23,33,28,.06);--glass:#ffffff;--gold:#075e46;--heroamt:#17211c;--glow1:transparent;--glow2:transparent;--blob1:transparent;--blob2:transparent;--mintbg:#e8f3ec;--minttx:#075e46;--peachbg:#fdf0ee;--peachtx:#b03a2e;--pin1:#c9d4cd;--pin2:#8fa398;--string:#b7c4bc}
+:root[data-theme="sada"]{color-scheme:light;--bg:#f7f8f7;--card:#ffffff;--card2:#f4f7f5;--tx:#17211c;--mu:#5b6b62;--pr:#075e46;--pr2:#075e46;--prt:#ffffff;--btntx:#ffffff;--in:#0a7a4b;--out:#c0392b;--bd:#d9e2dd;--hg1:#ffffff;--hg2:#f4f7f5;--hg3:#eef3f0;--edge:#d9e2dd;--hi:#075e46;--sh:0 1px 2px rgba(23,33,28,.06);--glass:#ffffff;--gold:#cfded6;--heroamt:#17211c;--glow1:transparent;--glow2:transparent;--blob1:transparent;--blob2:transparent;--mintbg:#e8f3ec;--minttx:#075e46;--peachbg:#fdf0ee;--peachtx:#b03a2e;--pin1:#c9d4cd;--pin2:#8fa398;--string:#b7c4bc}
 :root[data-theme="gold"]{color-scheme:light;--bg:#faf2e4;--card:#fffdf8;--card2:#fdf4e3;--tx:#241c10;--mu:#75644a;--pr:#0b6e4c;--pr2:#0a5f6e;--prt:#ffffff;--btntx:#ffffff;--in:#0a6b47;--out:#a84308;--bd:rgba(122,95,40,.16);--hg1:#0f9d6c;--hg2:#0a6e5c;--hg3:#084f63;--edge:#075f43;--hi:#13a56f;--sh:0 1px 2px rgba(122,95,40,.06),0 18px 32px -20px rgba(122,95,40,.42);--glass:rgba(255,253,248,.86);--gold:#c9962e;--heroamt:#ffe9b8;--glow1:rgba(255,190,110,.5);--glow2:rgba(64,205,160,.38);--blob1:rgba(255,183,120,.55);--blob2:rgba(64,205,160,.42);--mintbg:#e0f3e7;--minttx:#0a5c3e;--peachbg:#fdeeda;--peachtx:#93400a;--pin1:#ffeeb8;--pin2:#c9962e;--string:rgba(160,120,50,.75)}
 :root[data-theme="govir"]{color-scheme:dark;--bg:#04120d;--card:rgba(18,42,33,.82);--card2:rgba(23,52,41,.88);--tx:#eaf6f0;--mu:#9dbcae;--pr:#25c98d;--pr2:#1fb6c9;--prt:#03231a;--btntx:#03231a;--in:#4ade9e;--out:#fda45c;--bd:rgba(125,255,208,.16);--hg1:#0ea873;--hg2:#087a68;--hg3:#065a74;--edge:#04503a;--hi:#2fe0a4;--sh:0 1px 0 rgba(255,255,255,.08) inset,0 18px 32px -18px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.4);--glass:rgba(12,32,25,.82);--gold:#e8c476;--heroamt:#c9ffe2;--glow1:rgba(31,182,201,.30);--glow2:rgba(37,201,141,.30);--blob1:rgba(37,201,141,.34);--blob2:rgba(31,182,201,.30);--mintbg:rgba(37,201,141,.18);--minttx:#6ff0ba;--peachbg:rgba(251,146,60,.18);--peachtx:#ffb98a;--pin1:#ffeeb8;--pin2:#c9962e;--string:rgba(232,196,118,.7)}
 :root[data-theme="sunset"]{color-scheme:light;--bg:#fdf0ea;--card:#fffaf7;--card2:#fdeee6;--tx:#2d1830;--mu:#7c5f74;--pr:#b83a78;--pr2:#6d28d9;--prt:#ffffff;--btntx:#ffffff;--in:#0a6b47;--out:#b03a08;--bd:rgba(150,80,110,.16);--hg1:#f0654f;--hg2:#c2417d;--hg3:#6d28d9;--edge:#8e2a5c;--hi:#f2705c;--sh:0 1px 2px rgba(150,80,110,.06),0 18px 32px -20px rgba(150,80,110,.42);--glass:rgba(255,250,247,.86);--gold:#e8933a;--heroamt:#ffe3c2;--glow1:rgba(249,115,98,.42);--glow2:rgba(167,110,250,.36);--blob1:rgba(249,150,110,.5);--blob2:rgba(192,132,252,.42);--mintbg:#e0f3e7;--minttx:#0a5c3e;--peachbg:#ffe7d2;--peachtx:#93400a;--pin1:#ffd9c2;--pin2:#e0654a;--string:rgba(190,90,110,.7)}
@@ -446,6 +446,15 @@ button{color:var(--btntx)}
 :root[data-theme="sada"] .secfoot{background:#ffffff}
 :root[data-theme="sada"] .expchk{background:#ffffff;border-color:#b7c4bc}
 :root[data-theme="sada"] .chip{background:#ffffff;border-color:#efc7c0;color:#c0392b}
+/* ===== v10: সাদা থিমে বড় সবুজ ব্লক নয় — statement-এর মতো সাদা, সরু সবুজ ছোঁয়া ===== */
+:root[data-theme="sada"] .seg button.on{background:#e8f3ec;color:#075e46;box-shadow:inset 0 0 0 1px #b9d4c6}
+:root[data-theme="sada"] .hero{border-top:4px solid #075e46}
+:root[data-theme="sada"] .secshare,:root[data-theme="sada"] .wshare{background:#e8f3ec;color:#075e46;border:1px solid #b9d4c6;box-shadow:none}
+:root[data-theme="sada"] .card .shr{background:#e8f3ec;color:#075e46;border:1px solid #cfded6;box-shadow:none}
+:root[data-theme="sada"] .perchips button{background:#ffffff;color:var(--tx);border:1px solid var(--bd);box-shadow:none}
+:root[data-theme="sada"] .perchips button.on{background:#e8f3ec;color:#075e46;border-color:#b9d4c6}
+:root[data-theme="sada"] .demo{color:#17211c}
+:root[data-theme="sada"] .hdr button.g{background:#ffffff;color:var(--tx)}
 </style>
 </head>
 <body>
@@ -1243,7 +1252,7 @@ function applyTheme(){const r=themeResolved();
  try{document.documentElement.dataset.theme=r}catch(e){}
  try{const m=document.querySelector('meta[name="theme-color"]');if(m&&THMETA[r])m.setAttribute('content',THMETA[r])}catch(e){}
  return r}
-function setTheme(id){try{localStorage.setItem('amanot_theme',id)}catch(e){}
+function setTheme(id){try{localStorage.setItem('amanot_theme',id);localStorage.setItem('amanot_theme_v10','1')}catch(e){}
  applyTheme();themeOpen();
  const t=THEMES.find(x=>x.id===id);toast('🎨 থিম: '+(t?t.n:id))}
 function themeOpen(){const cur=themePref();
@@ -1254,6 +1263,7 @@ function themeOpen(){const cur=themePref();
    +'<span class="thsw" style="background:'+t.sw+'"><i></i><u style="background:'+t.dot+'"></u></span>'
    +'<b>'+t.n+'</b><small>'+t.d+'</small></button>').join('')+'</div>')}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themePref()==='auto')applyTheme()})}catch(e){}
+try{if(!localStorage.getItem('amanot_theme_v10')){localStorage.setItem('amanot_theme','sada');localStorage.setItem('amanot_theme_v10','1')}}catch(e){}
 applyTheme();
 
 /* ===== v5: 📤 প্রতিটা হিসাব আলাদা PNG কার্ডে শেয়ার (ডেটা বদলায় না) ===== */
