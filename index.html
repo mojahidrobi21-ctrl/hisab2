@@ -689,7 +689,7 @@ label>.amtrow{margin-top:6px}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v30</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
+<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v31</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('dep','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('dep','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('dep','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('dep','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('dep','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('dep','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('dep','other')">অন্য অ্যাপে শেয়ার</button><div class="tshint">সরাসরি পাঠাতে হিসাব খাতা অ্যাপ (APK) ব্যবহার করুন। লেখা সরাসরি ওই অ্যাপে যাবে, ছবি/PDF-তে ফোনের তালিকা থেকে অ্যাপ বাছতে হবে।</div></div><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
@@ -715,7 +715,7 @@ label>.amtrow{margin-top:6px}
 <div class="sheet" id="sh" onclick="if(event.target===this)closeS()"><div class="pn" id="pn"></div></div>
 
 <script>
-const APP_VERSION='v30';
+const APP_VERSION='v31';
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>'৳'+bn(n);
 const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1052,15 +1052,15 @@ async function csPush(){ct=null;if(!SY()||csBusy)return;csBusy=true;
  }catch(e){window.syncErr=String((e&&e.message)||e);cs('⚠ ক্লাউডে সেভ হয়নি ['+window.syncErr+']')}finally{csBusy=false}}
 async function autoSync(){if(!SY()||csBusy)return;const r=await csPull();if(r==='empty'&&hasData())csSoon()}
 function openHow(){show(`<div class="ph"><h1>☁ ক্লাউড সিঙ্ক চালু করুন</h1><button class="g" onclick="closeS()">✕</button></div>
-<p class="l">যে কোনো ফোনে, সাধারণ ভাবে অ্যাপ খুললেও হিসাব টেলিগ্রামের মাধ্যমে মিলে যায়। শুধু প্রতিটি ফোনে একবার টোকেন ও Chat ID দিতে হবে।</p>
+<p class="l">যে কোনো ফোনে, সাধারণ ভাবে অ্যাপ খুললেও হিসাব টেলিগ্রামের মাধ্যমে মিলে যায়। শুধু প্রতিটি ফোনে একবার বটের টোকেন দিলেই হবে, Chat ID লাগবে না।</p>
 <div class="tx"><div>১. নিচের <b>🤖 টেলিগ্রাম</b> বোতাম চাপুন।</div></div>
-<div class="tx"><div>২. একই বটের <b>টোকেন</b> ও <b>Chat ID</b> বসিয়ে <b>সেভ ও টেস্ট</b> চাপুন।</div></div>
+<div class="tx"><div>২. বটের <b>টোকেন</b> বসিয়ে <b>🔗 Connect করুন</b> চাপুন। চ্যানেল নিজে খুঁজে নেবে।</div></div>
 <div class="tx"><div>৩. ওপরের <b>🔄 সিঙ্ক</b> চাপুন। প্রথম ফোন হিসাব তুলে দেবে, বাকি ফোন নামিয়ে নেবে।</div></div>
 <div class="tabs"><button onclick="closeS();openT()">🤖 টেলিগ্রাম খুলুন</button></div>`)}
 let tt=null;
 function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),ms||3200)}
 function syncLbl(){const t=+localStorage.getItem('amanot_syncAt'),on=!!SY();$('howb').style.display=on?'none':'';$('syncst').textContent=on?(t?'☁ সর্বশেষ সিঙ্ক: '+new Date(t).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}):'☁ ক্লাউড চালু'):'ক্লাউড সিঙ্ক বন্ধ'}
-async function syncNow(re){if(!SY()){toast('☁ সিঙ্ক চালু করতে আগে 🤖 টেলিগ্রামে টোকেন ও Chat ID দিন',6000);openHow();return}
+async function syncNow(re){if(!SY()){toast('☁ সিঙ্ক চালু করতে আগে 🤖 টেলিগ্রামে টোকেন দিয়ে Connect করুন',6000);openHow();return}
  toast('🔄 সিঙ্ক হচ্ছে...');const n0=idc(S),r=await csPull(true);if((window.pendDup||[]).length&&!$('sh').classList.contains('on')){showDups();return}
  if(r===false){toast('⚠ সিঙ্ক হয়নি\nকারণ: '+(window.syncErr||''),10000)}
  else if(r==='empty'){if(hasData()){await csPush();toast('☁ আপনার হিসাব প্রথমবার টেলিগ্রাম ক্লাউডে তোলা হলো ✓')}else toast('ℹ ক্লাউডে এখনো কোনো হিসাব নেই')}
@@ -1069,15 +1069,162 @@ async function syncNow(re){if(!SY()){toast('☁ সিঙ্ক চালু ক
 async function tgRestore(){const m=$('tm');try{const ch=await tgApi('getChat',{chat_id:TG().chat});const f=ch.pinned_message&&ch.pinned_message.document;
  if(!f){m.textContent='⚠ টেলিগ্রামে পিন করা ব্যাকআপ পাওয়া যায়নি';return}
  const fl=await tgApi('getFile',{file_id:f.file_id});const r=await fetch('https://api.telegram.org/file/bot'+TG().token+'/'+fl.file_path);rsText(await r.text())}catch(e){m.textContent='⚠ ফেরত আনা যায়নি: '+e.message}}
+/* ===== v31: token-only auto connect (Telegram Drive-এর মতো) ===== */
+async function tgApiTok(token,m,body){
+ let ctl=null,tmr=null;
+ try{if(window.AbortController){ctl=new AbortController();tmr=setTimeout(()=>ctl.abort(),20000)}}catch(e){}
+ try{
+  const r=await fetch('https://api.telegram.org/bot'+token+'/'+m,
+   {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{}),
+    signal:ctl?ctl.signal:undefined});
+  const j=await r.json();if(!j.ok)throw new Error(j.description||'ত্রুটি');return j.result;
+ }catch(e){
+  if(e&&e.name==='AbortError')throw new Error('ইন্টারনেট ধীর, আবার চেষ্টা করুন');
+  throw e;
+ }finally{if(tmr)clearTimeout(tmr)}
+}
+const TG_TYPE_LBL={channel:'📢 চ্যানেল',supergroup:'👥 গ্রুপ',group:'👥 গ্রুপ',private:'👤 নিজের চ্যাট'};
+function tgChatName(c){
+ return c.title||[c.first_name,c.last_name].filter(Boolean).join(' ')||(c.username?'@'+c.username:'')||('Chat '+c.id);
+}
+function tgChatsFromUpdates(updates){
+ const seen=new Map();
+ const add=c=>{
+  if(!c||c.id===undefined||c.id===null)return;
+  const id=String(c.id);
+  if(!seen.has(id))seen.set(id,{id,name:tgChatName(c),type:c.type||'',
+   label:TG_TYPE_LBL[c.type]||'💬 চ্যাট'});
+ };
+ (updates||[]).forEach(u=>{
+  if(!u)return;
+  ['message','edited_message','channel_post','edited_channel_post'].forEach(k=>{
+   if(u[k]&&u[k].chat)add(u[k].chat)});
+  ['my_chat_member','chat_member'].forEach(k=>{
+   if(u[k]&&u[k].chat)add(u[k].chat)});
+  if(u.callback_query&&u.callback_query.message&&u.callback_query.message.chat)
+   add(u.callback_query.message.chat);
+ });
+ const rank=t=>t==='channel'?0:(t==='supergroup'||t==='group')?1:2;
+ return [...seen.values()].sort((a,b)=>rank(a.type)-rank(b.type));
+}
+function tgAutoMsg(html){const e=$('tgauto');if(e)e.innerHTML=html}
+function tgChatCards(chats){
+ window._tgChats=chats;
+ return chats.map((c,i)=>
+  '<div class="card" style="margin-top:8px"><div class="cm"><div class="n">'+esc(c.name)+
+  (c.saved?' <small>(আগের connect)</small>':'')+'</div><div class="s">'+esc(c.label)+
+  '</div></div><button onclick="tgPickIdx('+i+')">Connect করুন</button></div>').join('');
+}
+async function tgAuto(){
+ const token=($('tk')?$('tk').value:'').trim();
+ if(typeof UC_DEMO!=='undefined'&&UC_DEMO){
+  tgAutoMsg('<p class="l">🤖 বট পাওয়া গেছে: <b>হিসাব বট (ডেমো)</b> @hisab_demo_bot</p>'+
+   '<p class="l">কোন চ্যানেলে হিসাব রাখবেন, বেছে নিন:</p>'+
+   tgChatCards([{id:'-100111',name:'আমার হিসাব চ্যানেল (ডেমো)',type:'channel',label:'📢 চ্যানেল'},
+                {id:'-100222',name:'পরিবারের গ্রুপ (ডেমো)',type:'supergroup',label:'👥 গ্রুপ'}]));
+  return;
+ }
+ if(!token||token.indexOf(':')<0){
+  tgAutoMsg('<p class="warn">⚠ আগে বটের টোকেনটা বসান। টোকেন @BotFather থেকে পাওয়া যায়।</p>');return;
+ }
+ tgAutoMsg('<p class="l">⏳ বট দেখছি...</p>');
+ let me;
+ try{me=await tgApiTok(token,'getMe',{})}
+ catch(e){tgAutoMsg('<p class="warn">⚠ টোকেন ঠিক নেই মনে হচ্ছে: '+esc(e.message)+
+  '<br>টোকেনটা আবার কপি করে বসান।</p>');return}
+ const botLine='<p class="l">🤖 বট পাওয়া গেছে: <b>'+esc(me.first_name||'বট')+'</b>'+
+  (me.username?' @'+esc(me.username):'')+'</p>';
+ tgAutoMsg(botLine+'<p class="l">⏳ চ্যানেল/চ্যাট খুঁজছি...</p>');
+ let chats=[];
+ for(let attempt=0;attempt<3&&!chats.length;attempt++){
+  try{
+   const ups=await tgApiTok(token,'getUpdates',
+    {timeout:2,allowed_updates:['message','edited_message','channel_post',
+     'edited_channel_post','my_chat_member','chat_member','callback_query']});
+   chats=tgChatsFromUpdates(ups);
+  }catch(e){
+   if(attempt===2){
+    tgAutoMsg(botLine+'<p class="warn">⚠ চ্যানেল খুঁজতে সমস্যা: '+esc(e.message)+'</p>'+
+     '<button style="width:100%" onclick="tgAuto()">🔄 আবার চেষ্টা করুন</button>');
+    return;
+   }
+  }
+  if(!chats.length&&attempt<2)await new Promise(r=>setTimeout(r,1200));
+ }
+ /* আগের সেভ করা chat থাকলে তালিকায় রাখুন (একই token হলে) */
+ const prev=TG();
+ if(prev.chat&&prev.token===token&&!chats.some(c=>c.id===String(prev.chat))){
+  let nm='আগের সেভ করা চ্যাট';
+  try{const gc=await tgApiTok(token,'getChat',{chat_id:chatArg(String(prev.chat))});
+   nm=tgChatName(gc)}catch(e){}
+  chats.unshift({id:String(prev.chat),name:nm,type:'',label:'💬 চ্যাট',saved:true});
+ }
+ if(!chats.length){
+  tgAutoMsg(botLine+
+   '<p class="l"><b>এখনো কোনো চ্যানেল পাওয়া যায়নি। এই ৩টা কাজ করুন:</b></p>'+
+   '<div class="tx"><div>১. টেলিগ্রামে আপনার চ্যানেল খুলুন, বটটাকে চ্যানেলের <b>Admin</b> করুন।</div></div>'+
+   '<div class="tx"><div>২. চ্যানেলে একটা <b>মেসেজ লিখুন</b> (যেকোনো কিছু)।</div></div>'+
+   '<div class="tx"><div>৩. এখানে ফিরে আবার <b>Connect</b> চাপুন।</div></div>'+
+   '<button style="width:100%;margin-top:8px" onclick="tgAuto()">🔄 আবার Connect করুন</button>');
+  return;
+ }
+ if(chats.length===1){
+  tgAutoMsg(botLine+'<p class="l">⏳ '+esc(chats[0].name)+' — connect করছি...</p>');
+  await tgPick(chats[0].id,token);
+  return;
+ }
+ tgAutoMsg(botLine+'<p class="l">কোন চ্যানেলে হিসাব রাখবেন, বেছে নিন:</p>'+tgChatCards(chats));
+}
+function tgPickIdx(i){
+ const c=(window._tgChats||[])[i];if(!c)return;
+ if(typeof UC_DEMO!=='undefined'&&UC_DEMO){
+  tgAutoMsg('<p class="l">✅ <b>Connect হয়েছে — হিসাব ফিরে এসেছে</b> (ডেমো: '+esc(c.name)+')</p>');
+  return;
+ }
+ return tgPick(c.id,($('tk')?$('tk').value:'').trim());
+}
+async function tgPick(chatId,token){
+ token=(token||'').trim();
+ const prev=TG();
+ const off=$('to')?!$('to').checked:!!prev.off;
+ const keep=$('tkeep')?$('tkeep').checked:prev.keep!==false;
+ const extra=$('tx2')?$('tx2').value.trim():(prev.extra||'');
+ localStorage.setItem('amanot_tg',JSON.stringify(
+  {token,chat:String(chatId),off,keep,extra}));
+ if($('tc'))$('tc').value=String(chatId);
+ tgAutoMsg('<p class="l">⏳ Connect পরীক্ষা করছি...</p>');
+ try{
+  await tgApi('sendMessage',{chat_id:chatArg(String(chatId)),
+   text:'✅ হিসাব খাতা connect হয়েছে'});
+ }catch(e){
+  tgAutoMsg('<p class="warn">⚠ ওই চ্যানেলে মেসেজ পাঠানো যায়নি: '+esc(e.message)+
+   '<br>বটটাকে চ্যানেলের <b>Admin</b> করে আবার Connect চাপুন।</p>'+
+   '<button style="width:100%" onclick="tgAuto()">🔄 আবার চেষ্টা করুন</button>');
+  return;
+ }
+ tgAutoMsg('<p class="l">⏳ হিসাব ফিরিয়ে আনছি...</p>');
+ let restored=false;
+ try{
+  const r=await csPull(true);
+  if(r==='empty'&&hasData())await csPush();
+  if(r&&r!=='empty'&&r!==false)restored=true;
+ }catch(e){}
+ try{const p=await tgPull(true);if(p)restored=true}catch(e){}
+ syncLbl();
+ tgAutoMsg('<p class="l">✅ <b>Connect হয়েছে'+
+  (restored||hasData()?' — হিসাব ফিরে এসেছে':'')+'</b></p>'+
+  '<p class="l">এখন থেকে হিসাব নিজে নিজে এই চ্যানেলে সেভ হবে।</p>');
+ const tm=$('tm');if(tm)tm.textContent='✅ Connect হয়েছে';
+}
 function openT(){const c=TG();show(`<div style="display:flex;justify-content:space-between"><h1>🤖 টেলিগ্রাম বট</h1><button class="g" onclick="closeS()">✕</button></div>
-<p style="font-size:13px;color:var(--mu)">@BotFather থেকে বট বানিয়ে টোকেন নিন। @userinfobot থেকে আপনার Chat ID নিন। তারপর নিজের বটকে একবার /start লিখুন।</p>
-<input id="tk" type="password" placeholder="বট টোকেন" value="${esc(c.token||'')}"><input id="tc" inputmode="numeric" placeholder="আপনার Chat ID" value="${esc(c.chat||'')}"><input id="tx2" placeholder="পরিবারের Chat ID বা গ্রুপ ID (কমা দিয়ে, ঐচ্ছিক)" value="${esc(c.extra||'')}"><p class="l" style="margin:4px 0 0">বাবা বা ভাই টেলিগ্রামে বটকে /start দিলে তাদের নম্বর বসালে একই মেসেজ তাদের কাছেও যাবে।</p>
+<p style="font-size:13px;color:var(--mu)">শুধু বটের <b>টোকেন</b> দিন, তারপর <b>Connect</b> চাপুন। চ্যানেল নিজে খুঁজে হিসাব ফিরিয়ে আনবে। Chat ID লাগবে না।</p>
+<input id="tk" type="password" placeholder="বট টোকেন এখানে বসান" value="${esc(c.token||'')}"><button style="width:100%;margin-top:8px;font-size:17px;padding:14px" onclick="tgAuto()">🔗 Connect করুন</button><div id="tgauto">${c.chat?'<p class="l">✅ আগের connect আছে। বদলাতে চাইলে টোকেন বসিয়ে আবার Connect চাপুন।</p>':''}</div><button class="g" style="width:100%;margin-top:8px" onclick="const e=$('tgadv');e.style.display=e.style.display==='none'?'':'none'">আগের মতো নিজে বসাবো ▾</button><div id="tgadv" style="display:none"><input id="tc" inputmode="numeric" placeholder="আপনার Chat ID" value="${esc(c.chat||'')}"><input id="tx2" placeholder="পরিবারের Chat ID বা গ্রুপ ID (কমা দিয়ে, ঐচ্ছিক)" value="${esc(c.extra||'')}"><p class="l" style="margin:4px 0 0">বাবা বা ভাই টেলিগ্রামে বটকে /start দিলে তাদের নম্বর বসালে একই মেসেজ তাদের কাছেও যাবে।</p>
 <label style="display:block;margin-top:10px;font-size:14px"><input id="to" type="checkbox" style="width:auto;margin:0 6px 0 0" ${c.off?'':'checked'}>প্রতিটি লেনদেনের মেসেজ আসুক</label>
 <label style="display:block;margin-top:8px;font-size:14px"><input id="tkeep" type="checkbox" style="width:auto;margin:0 6px 0 0" ${c.keep===false?'':'checked'}>ব্যাকআপের সাথে টোকেন রাখুন (নতুন অ্যাপে নিজে যুক্ত হবে)</label>
 <p class="l" style="margin:4px 0 0">⚠ ব্যাকআপ ফাইলে বটের চাবি থাকে, তাই ফাইলটা কাউকে দেবেন না।</p>
-<button style="width:100%;margin-top:10px" onclick="tgSave()">সেভ ও টেস্ট</button>
+<button style="width:100%;margin-top:10px" onclick="tgSave()">সেভ ও টেস্ট</button></div>
 <div class="tabs"><button class="g" onclick="rDay()">📊 আজকের</button><button class="g" onclick="rDue()">📶 বকেয়া</button><button class="g" onclick="rLoan()">🤝 ঋণ</button></div>
-<p class="l" style="margin:10px 0 0">🔄 দুই ফোনে একই টোকেন ও Chat ID দিলে হিসাব নিজে মিলে যায়।</p><div class="tabs"><button class="g" onclick="syncNow()">🔄 এখনই সিঙ্ক করুন</button></div>
+<p class="l" style="margin:10px 0 0">🔄 দুই ফোনে একই টোকেন দিয়ে Connect করলেই হিসাব নিজে মিলে যায়।</p><div class="tabs"><button class="g" onclick="syncNow()">🔄 এখনই সিঙ্ক করুন</button></div>
 <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input id="tmg" type="checkbox" style="width:auto;margin:0" checked>ফেরত আনার সময় মিলিয়ে নিন (কিছু মুছবে না)</label>
 <div class="tabs"><button class="g" onclick="tgBackup().then(()=>{$('tm').textContent=$('cs').textContent})">📦 এখনই ব্যাকআপ</button><button class="g" onclick="tgRestore()">⬇ ফেরত আনুন</button></div>
 <div class="warn" id="tm"></div>`)}
