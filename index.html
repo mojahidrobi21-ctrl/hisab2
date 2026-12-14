@@ -683,13 +683,16 @@ label>.amtrow{margin-top:6px}
 .txtshare .tsfmt button{flex:1;padding:9px 4px;border-radius:13px;border:1px solid var(--bd);background:transparent;color:var(--mu);font-size:13.5px;font-weight:800;cursor:pointer}
 .txtshare .tsfmt button.on{background:var(--tx);color:var(--card);border-color:var(--tx)}
 .txtshare .tsfmt button:active{transform:scale(.97)}
+
+/* ===== v29: শেয়ার hint ===== */
+.txtshare .tshint{font-size:12px;color:var(--mu);margin:7px 2px 0;line-height:1.45}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v28</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
+<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v29</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
-<div id="dep"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('dep','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('dep','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('dep','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('dep','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('dep','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('dep','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('dep','other')">অন্য অ্যাপে শেয়ার</button></div><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
+<div id="dep"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('dep','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('dep','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('dep','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('dep','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('dep','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('dep','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('dep','other')">অন্য অ্যাপে শেয়ার</button><div class="tshint">লেখা সরাসরি ওই অ্যাপে যাবে। ছবি/PDF ফাইলে ফোনের তালিকা থেকে অ্যাপ বাছতে হবে।</div></div><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
 <div class="row"><div>ব্যক্তি<b id="cnt">০</b></div><div>আজ জমা<b id="tin">৳০</b></div><div>আজ উত্তোলন<b id="tout">৳০</b></div></div><div class="row"><div>ফেরত বাকি (ঋণ ও আমার নেওয়া)<b id="tloan">৳০</b></div></div><div class="row"><div class="shoprow" onclick="goSb()">🤝 দেনা-পাওনা ›<b id="tshop">আমি দেব ৳০ · আমি পাব ৳০</b></div></div></div>
 
 <div id="hang" class="hang"></div>
@@ -697,13 +700,13 @@ label>.amtrow{margin-top:6px}
 <div class="listhd">সবাই</div>
 <input id="q" placeholder="🔍 নাম দিয়ে খুঁজুন" oninput="render()">
 <div id="list"></div></div>
-<div id="wf" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('wf','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('wf','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('wf','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('wf','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('wf','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('wf','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('wf','other')">অন্য অ্যাপে শেয়ার</button></div><div class="mn"><button class="g" onclick="mv(-1)">‹</button><b id="mlb"></b><button class="g" onclick="mv(1)">›</button></div>
+<div id="wf" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('wf','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('wf','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('wf','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('wf','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('wf','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('wf','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('wf','other')">অন্য অ্যাপে শেয়ার</button><div class="tshint">লেখা সরাসরি ওই অ্যাপে যাবে। ছবি/PDF ফাইলে ফোনের তালিকা থেকে অ্যাপ বাছতে হবে।</div></div><div class="mn"><button class="g" onclick="mv(-1)">‹</button><b id="mlb"></b><button class="g" onclick="mv(1)">›</button></div>
 <div class="hero"><small>এই মাসে আদায়</small><b id="wc">৳০</b><div class="row"><div>বাকি<b id="wd">৳০</b></div><div>মোট বিল<b id="we">৳০</b></div><div>গ্রাহক<b id="wn2">০</b></div></div></div>
 <div id="wwarn"></div><div class="chips" id="wch"></div><div id="wl"></div></div>
-<div id="bk" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('bk','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('bk','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('bk','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('bk','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('bk','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('bk','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('bk','other')">অন্য অ্যাপে শেয়ার</button></div><div class="hero" id="bkh"></div><div id="bkl"></div></div>
-<div id="sp" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('sp','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('sp','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('sp','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('sp','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('sp','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('sp','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('sp','other')">অন্য অ্যাপে শেয়ার</button></div><div class="hero" id="sph"></div><input id="spq" placeholder="🔍 কাস্টমার খুঁজুন" oninput="spR()"><div id="spl"></div></div>
-<div id="sb" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('sb','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('sb','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('sb','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('sb','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('sb','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('sb','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('sb','other')">অন্য অ্যাপে শেয়ার</button></div><div class="sbhd"><h2>🤝 দেনা-পাওনা</h2><p>আমি যাদের দেব, আর যাদের কাছে পাব — দোকান বা মানুষ</p></div><div class="hero" id="sbhero"></div><input id="sbq" placeholder="🔍 দোকান / মানুষের নাম দিয়ে খুঁজুন" oninput="sbR()"><div id="sbl"></div></div>
-<div id="hp" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('hp','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('hp','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('hp','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('hp','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('hp','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('hp','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('hp','other')">অন্য অ্যাপে শেয়ার</button></div><div class="mn"><button class="g" onclick="hpMv(-1)">‹</button><b id="hpm"></b><button class="g" onclick="hpMv(1)">›</button></div><div class="hero" id="hph"></div><div id="hpl"></div></div>
+<div id="bk" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('bk','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('bk','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('bk','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('bk','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('bk','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('bk','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('bk','other')">অন্য অ্যাপে শেয়ার</button><div class="tshint">লেখা সরাসরি ওই অ্যাপে যাবে। ছবি/PDF ফাইলে ফোনের তালিকা থেকে অ্যাপ বাছতে হবে।</div></div><div class="hero" id="bkh"></div><div id="bkl"></div></div>
+<div id="sp" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('sp','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('sp','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('sp','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('sp','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('sp','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('sp','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('sp','other')">অন্য অ্যাপে শেয়ার</button><div class="tshint">লেখা সরাসরি ওই অ্যাপে যাবে। ছবি/PDF ফাইলে ফোনের তালিকা থেকে অ্যাপ বাছতে হবে।</div></div><div class="hero" id="sph"></div><input id="spq" placeholder="🔍 কাস্টমার খুঁজুন" oninput="spR()"><div id="spl"></div></div>
+<div id="sb" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('sb','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('sb','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('sb','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('sb','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('sb','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('sb','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('sb','other')">অন্য অ্যাপে শেয়ার</button><div class="tshint">লেখা সরাসরি ওই অ্যাপে যাবে। ছবি/PDF ফাইলে ফোনের তালিকা থেকে অ্যাপ বাছতে হবে।</div></div><div class="sbhd"><h2>🤝 দেনা-পাওনা</h2><p>আমি যাদের দেব, আর যাদের কাছে পাব — দোকান বা মানুষ</p></div><div class="hero" id="sbhero"></div><input id="sbq" placeholder="🔍 দোকান / মানুষের নাম দিয়ে খুঁজুন" oninput="sbR()"><div id="sbl"></div></div>
+<div id="hp" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('hp','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('hp','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('hp','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('hp','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('hp','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('hp','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('hp','other')">অন্য অ্যাপে শেয়ার</button><div class="tshint">লেখা সরাসরি ওই অ্যাপে যাবে। ছবি/PDF ফাইলে ফোনের তালিকা থেকে অ্যাপ বাছতে হবে।</div></div><div class="mn"><button class="g" onclick="hpMv(-1)">‹</button><b id="hpm"></b><button class="g" onclick="hpMv(1)">›</button></div><div class="hero" id="hph"></div><div id="hpl"></div></div>
 <div id="toast" class="toast"></div>
 <button class="g fam" id="famchip" style="display:none" onclick="famOpen()">📤 পরিবারকে জানান</button>
 <button class="fab" id="fab" onclick="fabGo()">＋ নতুন ব্যক্তি</button>
@@ -712,7 +715,7 @@ label>.amtrow{margin-top:6px}
 <div class="sheet" id="sh" onclick="if(event.target===this)closeS()"><div class="pn" id="pn"></div></div>
 
 <script>
-const APP_VERSION='v28';
+const APP_VERSION='v29';
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>'৳'+bn(n);
 const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -2725,7 +2728,9 @@ function secText(sec){
 }
 function secShareLink(app,text){
  const enc=encodeURIComponent(text);
- if(app==='wa')return 'https://wa.me/?text='+enc;
+ if(app==='wa')return /Android/i.test(navigator.userAgent||'')
+   ? 'intent://send?text='+enc+'#Intent;package=com.whatsapp;scheme=whatsapp;end'
+   : 'whatsapp://send?text='+enc;
  if(app==='msg')return /Android/i.test(navigator.userAgent||'')
    ? 'intent://#Intent;action=android.intent.action.SEND;type=text/plain;package=com.facebook.orca;S.android.intent.extra.TEXT='+enc+';end'
    : 'fb-messenger://';
@@ -2747,7 +2752,7 @@ async function secTextShare(sec,app,skipConfirm){
     +'<p class="l">ডেমোতে আসল অ্যাপ খুলবে না। আসল অ্যাপে এই লেখাটাই '+(app==='wa'?'WhatsApp':app==='msg'?'Messenger':app==='imo'?'imo':'অন্য অ্যাপ')+'-এ যাবে:</p>'
     +'<textarea readonly rows="14" style="width:100%;padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit">'+esc(text)+'</textarea>');
    return}
- if(app==='wa'){window.open(secShareLink('wa',text),'_blank');return}
+ if(app==='wa'){location.href=secShareLink('wa',text);return}
  if(app==='msg'||app==='imo'){
    const android=/Android/i.test(navigator.userAgent||'');
    if(!android){ /* iPhone: লেখা কপি করে অ্যাপ খুলি, পেস্ট করতে হবে */
@@ -2784,38 +2789,169 @@ function secWrap(x,text,maxW){
  if(cur||!lines.length)lines.push(cur);
  return lines;
 }
-function secCanvasPages(sec){
- const W=1080,PAD=64,LH=46;
- const raw=secLines(sec);
- const meas=document.createElement('canvas').getContext('2d');
- const wrapped=[];
- raw.forEach((ln,i)=>{
-  meas.font=(i===0?'800 44px':'400 34px')+' sans-serif';
-  if(ln===''){wrapped.push({t:'',b:false});return}
-  secWrap(meas,ln,W-PAD*2).forEach((w,j)=>wrapped.push({t:w,b:i===0||ln.startsWith('মোট')||ln.startsWith('ব্যালান্স')}));
- });
- const perPage=30,pages=[];
- for(let s=0;s<wrapped.length;s+=perPage){
-  const chunk=wrapped.slice(s,s+perPage);
-  const H=Math.max(420,140+chunk.length*LH+70);
-  const c=document.createElement('canvas');c.width=W;c.height=H;
-  const x=c.getContext('2d');
-  x.fillStyle='#f7f6f2';x.fillRect(0,0,W,H);
-  x.fillStyle='#ffffff';
-  if(x.roundRect){x.beginPath();x.roundRect(28,28,W-56,H-56,28);x.fill()}
-  else x.fillRect(28,28,W-56,H-56);
-  x.fillStyle='#171713';x.textBaseline='top';
-  let y=64;
-  chunk.forEach((ln,i)=>{
-   x.font=(s===0&&i===0?'800 44px':ln.b?'800 34px':'400 34px')+' sans-serif';
-   x.fillStyle=(s===0&&i===0)?'#171713':ln.t.includes('ঋণ')?'#b03a2e':'#26261f';
-   if(ln.t)x.fillText(ln.t,PAD,y);
-   y+=LH;
-  });
-  x.font='400 26px sans-serif';x.fillStyle='#8a877c';
-  x.fillText('হিসাব খাতা · পেজ '+(pages.length+1),PAD,H-72);
-  pages.push(c);
+/* ===== v29: কলাম টেবিল ছবি/PDF ===== */
+function secTable(sec){
+ const G=[];let cols,grand;
+ const row=(d,desc,inn,out,bal,red)=>({d,desc,inn,out,bal,red:!!red});
+ if(sec==='dep'){
+  cols=['তারিখ','বিবরণ','জমা','বেরিয়েছে','ব্যালান্স'];let gi=0,go=0;
+  S.people.forEach(p=>{let run=0;const rows=p.tx.map(x=>{run+=isIn(x)?x.a:-x.a;
+    return row(fd(x.d),({d:'জমা',w:'উত্তোলন',l:(x.who||'')+' নিল',r:(x.who||'')+' ফেরত দিলেন'})[x.t]+(x.n?' ('+x.n+')':''),
+      isIn(x)?tk(x.a):'',isIn(x)?'':tk(x.a),tk(run),run<0)});
+   const inn=_sum(p.tx.filter(isIn),x=>x.a),out=_sum(p.tx.filter(x=>!isIn(x)),x=>x.a);gi+=inn;go+=out;
+   G.push({name:p.name,sub:oweP(p)?'ফেরত বাকি: '+tk(oweP(p)):'',rows,
+     tot:{inn:tk(inn),out:tk(out),bal:tk(bal(p)),red:bal(p)<0}})});
+  grand={inn:tk(gi),out:tk(go),bal:tk(gi-go),red:gi-go<0};
+ }else if(sec==='bk'){
+  cols=['তারিখ','বিবরণ','জমা','খরচ','ব্যালান্স'];let gi=0,go=0;
+  S.bk.forEach(b=>{let run=0;const rows=b.tx.map(x=>{run+=isUp(x)?x.a:-x.a;
+    return row(fd(x.d),({i:'জমা',o:'খরচ',b:'ঋণ নিলাম',p:'ঋণ শোধ'})[x.t]+(x.why?' — '+x.why:'')+(x.n?' ('+x.n+')':''),
+      x.t==='i'?tk(x.a):'',(x.t==='o'||x.t==='p')?tk(x.a):'',bkTk(b,run),isSongsar(b)&&run<0)});
+   const inn=_sum(b.tx.filter(x=>x.t==='i'),x=>x.a),out=_sum(b.tx.filter(x=>x.t==='o'||x.t==='p'),x=>x.a);gi+=inn;go+=out;
+   G.push({name:b.name,sub:bkOwed(b)?'কারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(b)):'',rows,
+     tot:{inn:tk(inn),out:tk(out),bal:bkTk(b,bkB(b)),red:isSongsar(b)&&bkB(b)<0}})});
+  const ba=_sum(S.bk,b=>bkB(b));
+  grand={inn:tk(gi),out:tk(go),bal:ba<0?'ঋণ '+tk(-ba):tk(ba),red:ba<0};
+ }else if(sec==='sp'){
+  cols=['তারিখ','বিবরণ','বিল','পেয়েছি','বাকি'];let gb=0,gp=0;
+  S.sp.forEach(c=>{let run=0;
+   const ev=[...c.jobs.map(j=>({d:j.d,w:'কাজ — '+jobTxt(j),inn:j.a,out:0})),
+             ...c.pays.map(p=>({d:p.d,w:'টাকা পেলাম'+(p.n?' ('+p.n+')':''),inn:0,out:p.a}))]
+     .sort((a,b)=>a.d.localeCompare(b.d));
+   const rows=ev.map(e=>{run+=e.inn-e.out;
+     return row(fd(e.d),e.w,e.inn?tk(e.inn):'',e.out?tk(e.out):'',tk(Math.max(run,0)),run>0)});
+   gb+=spB(c);gp+=spP(c);
+   G.push({name:c.name,sub:c.phone||'',rows,
+     tot:{inn:tk(spB(c)),out:tk(spP(c)),bal:tk(Math.max(spD(c),0)),red:spD(c)>0}})});
+  grand={inn:tk(gb),out:tk(gp),bal:tk(Math.max(gb-gp,0)),red:gb-gp>0};
+ }else if(sec==='sb'){
+  cols=['তারিখ','বিবরণ','বাকি বাড়ল','কমল','এখন বাকি'];
+  (S.shopBaki||[]).forEach(s=>{let run=0;
+   const rows=(s.tx||[]).map(x=>{run+=x.t==='p'?-x.a:x.a;
+     return row(fd(x.d),sbTxLbl(s,x.t)+(x.note?' — '+x.note:''),
+       x.t==='p'?'':tk(x.a),x.t==='p'?tk(x.a):'',tk(Math.max(run,0)),run>0)});
+   const inn=_sum((s.tx||[]).filter(x=>x.t!=='p'),x=>x.a),out=_sum((s.tx||[]).filter(x=>x.t==='p'),x=>x.a);
+   G.push({name:(sbIsP(s)?'আমি পাব — ':'আমি দেব — ')+s.name,sub:'',rows,
+     tot:{inn:tk(inn),out:tk(out),bal:tk(Math.max(sbRem(s),0)),red:sbRem(s)>0}})});
+  grand={inn:'আমি দেব '+tk(sbTotD()),out:'আমি পাব '+tk(sbTotP()),bal:'',red:false,raw:true};
+ }else if(sec==='wf'){
+  cols=['তারিখ','বিবরণ','বিল','আদায়','বাকি'];let gb=0,gp=0,gd=0;
+  S.wifi.forEach(c=>{const paid=_sum(c.pays||[],x=>x.a),due=wfDueTot(c,ym0());
+   gp+=paid;gd+=due;gb+=paid+due;
+   const rows=(c.pays||[]).map(x=>row(fd(x.d),'বিল দিয়েছে ('+ml(x.ym)+')','',tk(x.a),''));
+   G.push({name:c.name,sub:'মাসিক বিল: '+tk(c.fee||0)+(c.phone?' · '+c.phone:''),rows,
+     tot:{inn:tk(paid+due),out:tk(paid),bal:tk(due),red:due>0}})});
+  grand={inn:tk(gb),out:tk(gp),bal:tk(gd),red:gd>0};
+ }else{
+  cols=['তারিখ','বিবরণ','জমা','দিয়েছি','মোট দিয়েছি'];let gt=0;
+  S.hp.forEach(c=>{let run=0;gt+=hpTot(c);
+   const rows=(c.gives||[]).map(x=>{run+=x.a;
+     return row(fd(x.d),'দিলাম'+(x.why?' — '+x.why:'')+(x.n?' ('+x.n+')':''),'',tk(x.a),tk(run))});
+   G.push({name:c.name,sub:c.fee?'মাসিক: '+tk(c.fee):'',rows,
+     tot:{inn:'',out:tk(hpTot(c)),bal:tk(hpTot(c)),red:false}})});
+  grand={inn:'',out:tk(gt),bal:tk(gt),red:false};
  }
+ return {cols,groups:G,grand};
+}
+function secCanvasPages(sec){
+ const T=secTable(sec),W=1200,PAD=48,IW=W-PAD*2;
+ const CW=[222,342,170,170,200],CX=[];{let a=PAD;CW.forEach(w=>{CX.push(a);a+=w})}
+ const meas=document.createElement('canvas').getContext('2d');
+ const F=(b,s)=>(b?'800 ':'400 ')+s+'px sans-serif';
+ const items=[];
+ const clip=(x,t,maxW)=>{if(x.measureText(t).width<=maxW)return t;
+   while(t.length>1&&x.measureText(t+'…').width>maxW)t=t.slice(0,-1);return t+'…'};
+ items.push({h:118,draw(x,y){
+   x.textAlign='left';x.textBaseline='top';
+   x.font=F(1,42);x.fillStyle='#171713';
+   x.fillText(clip(x,'হিসাব খাতা — '+SEC_TITLES[sec].replace(/^\S+\s/,''),IW),PAD,y);
+   x.font=F(0,30);x.fillStyle='#6f6c61';x.fillText(fd(today()),PAD,y+58);
+ }});
+ const cell=(x,ci,t,y,bold,color,align)=>{
+   x.font=F(bold,29);x.fillStyle=color;x.textAlign=align||'left';
+   const tx=align==='right'?CX[ci]+CW[ci]-14:CX[ci]+14;
+   x.fillText(clip(x,String(t||''),CW[ci]-26),tx,y);
+ };
+ const grid=(x,y,h,bg)=>{
+   if(bg){x.fillStyle=bg;x.fillRect(PAD,y,IW,h)}
+   x.strokeStyle='#ddd8cc';x.lineWidth=1.5;
+   x.beginPath();
+   CX.forEach(cx=>{x.moveTo(cx,y);x.lineTo(cx,y+h)});
+   x.moveTo(PAD+IW,y);x.lineTo(PAD+IW,y+h);
+   x.moveTo(PAD,y+h);x.lineTo(PAD+IW,y+h);
+   x.stroke();
+ };
+ T.groups.forEach(g=>{
+  items.push({h:g.sub?92:62,draw(x,y){
+    x.textAlign='left';x.textBaseline='top';
+    x.font=F(1,34);x.fillStyle='#171713';
+    x.fillText(clip(x,g.name,IW),PAD,y+14);
+    if(g.sub){x.font=F(0,27);x.fillStyle='#6f6c61';x.fillText(clip(x,g.sub,IW),PAD,y+56)}
+  }});
+  items.push({h:56,draw(x,y){
+    grid(x,y,56,'#171713');x.textBaseline='middle';
+    T.cols.forEach((c,ci)=>cell(x,ci,c,y+28,1,'#ffffff',ci>=2?'right':'left'));
+  }});
+  if(!g.rows.length)items.push({h:54,draw(x,y){
+    grid(x,y,54,'#ffffff');x.textBaseline='middle';
+    cell(x,1,'কোনো লেনদেন নেই',y+27,0,'#8a877c');
+  }});
+  g.rows.forEach((r,ri)=>{
+   meas.font=F(0,29);
+   const dl=secWrap(meas,r.desc,CW[1]-26).slice(0,2);
+   const h=Math.max(54,dl.length*37+18);
+   items.push({h,draw(x,y){
+     grid(x,y,h,ri%2?'#f7f6f2':'#ffffff');x.textBaseline='middle';
+     cell(x,0,r.d,y+h/2,0,'#26261f');
+     x.font=F(0,29);x.fillStyle='#26261f';x.textAlign='left';
+     dl.forEach((ln,li)=>x.fillText(clip(x,ln,CW[1]-26),CX[1]+14,
+       y+h/2+(li-(dl.length-1)/2)*37));
+     cell(x,2,r.inn,y+h/2,0,'#137a4a','right');
+     cell(x,3,r.out,y+h/2,0,'#b03a2e','right');
+     cell(x,4,r.bal,y+h/2,1,r.red?'#b03a2e':'#171713','right');
+   }});
+  });
+  items.push({h:60,draw(x,y){
+    grid(x,y,60,'#ebeae5');x.textBaseline='middle';
+    cell(x,1,'মোট',y+30,1,'#171713');
+    cell(x,2,g.tot.inn,y+30,1,'#137a4a','right');
+    cell(x,3,g.tot.out,y+30,1,'#b03a2e','right');
+    cell(x,4,g.tot.bal,y+30,1,g.tot.red?'#b03a2e':'#171713','right');
+  }});
+  items.push({h:26,draw(){}});
+ });
+ items.push({h:158,draw(x,y){
+   x.fillStyle='#171713';
+   if(x.roundRect){x.beginPath();x.roundRect(PAD,y,IW,146,20);x.fill()}
+   else x.fillRect(PAD,y,IW,146);
+   x.textBaseline='top';x.textAlign='left';x.font=F(1,32);x.fillStyle='#ffffff';
+   const gl=T.grand.raw
+     ?[T.grand.inn,T.grand.out]
+     :['মোট '+T.cols[2]+': '+T.grand.inn,'মোট '+T.cols[3]+': '+T.grand.out,
+       T.cols[4]+': '+T.grand.bal];
+   gl.filter(Boolean).forEach((ln,i)=>{
+     x.fillStyle=(i===2&&T.grand.red)?'#ffb4a2':'#ffffff';
+     x.fillText(clip(x,ln,IW-48),PAD+26,y+20+i*42)});
+ }});
+ const MAXH=1560,pages=[];let cur=[],curH=0;
+ const flush=()=>{
+   const H=Math.max(460,64+curH+84);
+   const c=document.createElement('canvas');c.width=W;c.height=H;
+   const x=c.getContext('2d');
+   x.fillStyle='#f7f6f2';x.fillRect(0,0,W,H);
+   x.fillStyle='#ffffff';
+   if(x.roundRect){x.beginPath();x.roundRect(24,24,W-48,H-48,28);x.fill()}
+   else x.fillRect(24,24,W-48,H-48);
+   let y=56;cur.forEach(it=>{it.draw(x,y);y+=it.h});
+   x.font=F(0,25);x.fillStyle='#8a877c';x.textAlign='left';x.textBaseline='top';
+   x.fillText('হিসাব খাতা | পেজ '+(pages.length+1),PAD,H-66);
+   pages.push(c);cur=[];curH=0;
+ };
+ items.forEach(it=>{
+   if(curH+it.h>MAXH&&cur.length)flush();
+   cur.push(it);curH+=it.h;
+ });
+ if(cur.length||!pages.length)flush();
  return pages;
 }
 function canvasBlob(c,type,q){
