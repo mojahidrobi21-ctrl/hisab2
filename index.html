@@ -636,10 +636,29 @@ label>.amtrow{margin-top:6px}
 .statscard .st-users{display:block;font-size:17px;font-weight:800;margin-bottom:2px}
 .statscard .st-users b{font-size:27px;font-weight:850}
 .statscard .st-sep{display:block;border-top:1px solid var(--bd);margin:12px 0}
+
+/* ===== v17: ঋণ থেকে খরচ সারি হাইলাইট (শুধু সংসার খরচ) ===== */
+.tx.rinrow{background:var(--peachbg);border-left:4px solid #c0392b;border-radius:10px;padding-left:9px;padding-right:7px;margin:3px 0}
+.tx.rinred{background:var(--mintbg);border-left:4px solid var(--minttx);border-radius:10px;padding-left:9px;padding-right:7px;margin:3px 0}
+.rinbadge{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:999px;background:#fdf0ee;color:#b03a2e;border:1px solid #efc7c0;font-size:12px;font-weight:800}
+.rinbadge.red{background:#dff2e6;color:#137a4a;border-color:#c4e4d2}
+
+/* ===== v17: তারিখ-সময় কার্ড (উপরের ডান কোণ) ===== */
+.dtbar{display:flex;justify-content:flex-end;margin:0 0 10px}
+.dtpill{display:flex;align-items:center;gap:11px;max-width:100%;background:var(--card);border:1px solid var(--bd);border-radius:17px;padding:7px 14px 7px 8px;box-shadow:var(--sh)}
+.dtcal{flex:none;background:#171713;color:#ffffff;border-radius:13px;padding:5px 10px;text-align:center;line-height:1.15}
+.dtcal b{display:block;font-size:20px;font-weight:850}
+.dtcal small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.dtlines{min-width:0;line-height:1.45}
+.dtlines .dt1{font-size:14.5px;font-weight:800;color:var(--tx);white-space:nowrap}
+.dtlines .dt2{font-size:13px;font-weight:650;color:var(--mu);white-space:nowrap}
+.dtlines .dttime{color:var(--tx);font-weight:850}
+.dtlines .dtsec{font-size:11.5px;color:var(--mu);font-weight:700}
+@media (max-width:380px){.dtlines .dt1{font-size:13.5px}.dtlines .dt2{font-size:12px}}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা</h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div>
+<div class="hdr"><h1>📒 হিসাব খাতা</h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
@@ -1146,7 +1165,38 @@ function openMods(first){obOpen=!!first;const m=S.mods||[];userCountInit();show(
 function saveMods(){obOpen=false;const v=[...document.querySelectorAll('.mod input:checked')].map(i=>i.value);if(!v.length)return;S.mods=['dep','bk','sp','sb','hp','wf'].filter(k=>v.includes(k));save();closeS();buildTabs();renderAll()}
 function togPriv(){const on=!document.body.classList.contains('priv');document.body.classList.toggle('priv',on);try{localStorage.setItem('amanot_priv',on?'1':'0')}catch(e){}document.querySelectorAll('.rv').forEach(e=>e.classList.remove('rv'));toast(on?'👁 টাকার অঙ্ক ঝাপসা। অঙ্কে ট্যাপ করলে দেখাবে':'👁 টাকার অঙ্ক সবসময় দেখাবে')}
 document.addEventListener('click',e=>{if(!document.body.classList.contains('priv'))return;const t=e.target.closest('.amt,.hero>b,.row b,.bv,.tx b,.bar .bt b,.sm b,.hn span');if(t&&!t.classList.contains('rv')){e.stopPropagation();e.preventDefault();t.classList.add('rv');const bx=t.closest('.hero,.sm');if(bx)bx.querySelectorAll('.amt,.hero>b,.row b,.bv,.tx b,.bar .bt b,.sm b,.hn span').forEach(z=>z.classList.add('rv'))}},true);
-function boot(){try{if(localStorage.getItem('amanot_priv')!=='0')document.body.classList.add('priv')}catch(e){document.body.classList.add('priv')}load();normS();try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}buildTabs();renderAll();syncLbl();userCountInit();if(!S.mods)openMods(true);autoSync()}
+/* বাংলাদেশ সংশোধিত বাংলা পঞ্জিকা (২০১৯): বৈশাখ-আশ্বিন ৩১, কার্তিক-মাঘ ৩০,
+   ফাল্গুন ২৯ (ইংরেজি লিপ ইয়ারে ৩০), চৈত্র ৩০; ১ বৈশাখ = ১৪ এপ্রিল */
+const BN_MONTHS=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+function banglaDate(dt){const y=dt.getFullYear();
+ const start=new Date(y,3,14),day=new Date(y,dt.getMonth(),dt.getDate());
+ let by=y-593,from=start;
+ if(day<start){by=y-594;from=new Date(y-1,3,14)}
+ let n=Math.round((day-from)/864e5);
+ const leap=(y%4===0&&y%100!==0)||y%400===0;
+ const lens=[31,31,31,31,31,31,30,30,30,30,leap?30:29,30];
+ let mi=0;while(n>=lens[mi]){n-=lens[mi];mi++}
+ return{d:n+1,m:mi,month:BN_MONTHS[mi],y:by}}
+const bnD=s=>String(s).replace(/\d/g,c=>'০১২৩৪৫৬৭৮৯'[c]);
+const EN_MONTHS_BN=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const BN_DAYS=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+function dtPeriod(h){return h<4?'রাত':h<6?'ভোর':h<12?'সকাল':h<15?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত'}
+function dtParts(now){const b=banglaDate(now),h=now.getHours(),h12=h%12||12;
+ const mm=String(now.getMinutes()).padStart(2,'0'),ss=String(now.getSeconds()).padStart(2,'0');
+ return{b,day:BN_DAYS[now.getDay()],
+  bn:b.d+' '+b.month+' '+b.y+' বঙ্গাব্দ',
+  en:now.getDate()+' '+EN_MONTHS_BN[now.getMonth()]+' '+now.getFullYear(),
+  time:dtPeriod(h)+' '+bn(h12)+':'+bnD(mm),sec:bnD(ss)}}
+function clockTick(){const el=document.getElementById('dtpill');if(!el)return;
+ const p=dtParts(new Date());
+ el.innerHTML='<span class="dtcal"><b>'+bn(p.b.d)+'</b><small>'+p.b.month+'</small></span>'
+  +'<span class="dtlines"><span class="dt1">'+p.day+' · '+bnD(p.bn)+'</span><br>'
+  +'<span class="dt2">'+bnD(p.en)+' · <span class="dttime">'+p.time+'</span>'
+  +' <span class="dtsec">'+p.sec+' সেকেন্ড</span></span></span>'}
+let _clockT=null;
+function clockStart(){clockTick();if(_clockT)clearInterval(_clockT);
+ _clockT=setInterval(clockTick,1000)}
+function boot(){try{if(localStorage.getItem('amanot_priv')!=='0')document.body.classList.add('priv')}catch(e){document.body.classList.add('priv')}load();normS();try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}buildTabs();renderAll();syncLbl();userCountInit();clockStart();if(!S.mods)openMods(true);autoSync()}
 
 /* ===== ছবি (একাধিক) ===== */
 const MAXV=1.5e9;
@@ -1216,6 +1266,22 @@ const bkB=b=>b.tx.reduce((s,x)=>s+(isUp(x)?x.a:-x.a),0);
 const isSongsar=b=>/সংসার/.test((b&&b.name)||'');
 const bkTk=(b,n)=>isSongsar(b)&&n<0?'ঋণ ৳'+bn(-n):tk(n);
 const bkRin=(b,n)=>isSongsar(b)&&n<0;
+/* প্রতি লেনদেনে কতটা ঋণ থেকে গেল: ব্যালান্স শূন্যের নিচে নামানো/শূন্য বা ঋণে থাকা অবস্থায় খরচের অংশটাই ঋণ */
+const bkRinPart=(prev,run,amt)=>amt<0?Math.max(Math.max(-run,0)-Math.max(-prev,0),0):0;
+const bkRinReduce=(prev,run,amt)=>amt>0?Math.max(Math.max(-prev,0)-Math.max(-run,0),0):0;
+const bkRinMap=b=>{const m={};if(!isSongsar(b))return m;let run=0;
+ [...(b.tx||[])].sort((a,c)=>String(a.d||'').localeCompare(String(c.d||''))||a.id-c.id)
+ .forEach(x=>{const prev=run,amt=isUp(x)?x.a:-x.a;run+=amt;
+  m[x.id]={prev,run,part:bkRinPart(prev,run,amt),
+   red:x.t==='i'?bkRinReduce(prev,run,amt):0,
+   cross:prev>0&&run<0,fromZero:prev===0&&bkRinPart(prev,run,amt)>0}});
+ return m};
+const bkRinBadge=(x,r)=>{if(!r)return'';
+ if(r.part>0)return '<span class="rinbadge">'
+  +(r.part<x.a?'বাড়তি '+tk(r.part)+' ঋণ'
+    :(x.t==='p'?'ঋণ থেকে শোধ ':'ঋণ থেকে খরচ ')+tk(r.part))+'</span>';
+ if(r.red>0)return '<span class="rinbadge red">ঋণ কমল '+tk(r.red)+'</span>';
+ return''};
 const bkOwe=b=>{const m={};b.tx.forEach(x=>{if(x.t!=='b'&&x.t!=='p')return;const o=m[x.why]||(m[x.why]={n:x.why,b:0,p:0});if(x.t==='b')o.b+=x.a;else o.p+=x.a});return Object.values(m)};
 const bkOwed=b=>bkOwe(b).reduce((s,o)=>s+Math.max(o.b-o.p,0),0);
 const LND=()=>[...new Set(S.bk.flatMap(b=>b.tx.filter(x=>x.t==='b').map(x=>x.why)))];
@@ -1242,12 +1308,17 @@ function bkD(){const b=cb,mon=b.tx.filter(x=>x.t==='o'&&x.d.slice(0,7)===ym0()),
  <input id="ba" type="number" inputmode="decimal" placeholder="টাকা">${bmo==='b'||bmo==='p'?`<input id="bw" list="bwl" placeholder="${bmo==='b'?'কার কাছ থেকে ঋণ নিলেন (নাম)':'কাকে ঋণ শোধ করলেন (নাম)'}"><datalist id="bwl">${LND().map(l=>`<option value="${esc(l)}">`).join('')}</datalist><div class="chips">${LND().map(l=>`<button class="g" onclick="$('bw').value=this.textContent">${esc(l)}</button>`).join('')}</div>`:`<input id="bw" list="bwl" placeholder="${bmo==='o'?'কিসের জন্য (যেমন: বাজার, ওষুধ)':'কোথা থেকে (যেমন: বিদেশের টাকা, বেতন)'}"><datalist id="bwl">${W.map(w=>`<option value="${esc(w)}">`).join('')}</datalist><div class="chips">${W.slice(0,8).map(w=>`<button class="g" onclick="$('bw').value=this.textContent">${esc(w)}</button>`).join('')}</div>`}
  ${bmo==='b'?'':`<input id="bac" list="bacl" value="${(bmo==='o'||bmo==='p')&&bkAcc(b)[0]&&bkAcc(b)[0].b>0?esc(bkAcc(b)[0].n):''}" placeholder="${bmo==='i'?'কোথায় জমা (যেমন: ডাচ-বাংলা ব্যাংক, বিকাশ, হাতে নগদ)':bmo==='p'?'কোন জায়গা থেকে শোধ দিলেন':'কোথা থেকে নিলেন (যেমন: ডাচ-বাংলা ব্যাংক, বা ঋণদাতার নাম)'}"><datalist id="bacl">${ACCS().map(a=>`<option value="${esc(a)}">`).join('')}</datalist><div class="chips">${ACCS().map(a=>`<button class="g" onclick="$('bac').value=this.textContent">${esc(a)}</button>`).join('')}</div>`}<small class="l">${bmo==='i'?'কোন তারিখে জমা দিয়েছেন':bmo==='b'?'কোন তারিখে ঋণ নিয়েছেন':bmo==='p'?'শোধের তারিখ':'খরচের তারিখ'}</small><input id="bd" type="date" value="${today()}"><select id="bmd">${MET}</select><input id="bn2" placeholder="নোট (ঐচ্ছিক)">${PIC}<input id="bs" type="file" accept="image/*,video/*,audio/*" multiple>${REC}
  <div class="warn" id="bwn"></div><button style="width:100%" onclick="bkTx()">${{o:'খরচ লিখুন',i:'জমা করুন',b:'ঋণ নিলাম লিখুন',p:'ঋণ শোধ লিখুন'}[bmo]}</button>
- <h3>ইতিহাস</h3>${b.tx.slice().reverse().map(x=>`<div class="tx"><div>${esc(bkLbl(x))}<span>${fd(x.d)}${x.acc&&x.t!=='b'?' · 🏦 '+esc(x.acc):''}${x.m?' · '+x.m:''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('k${x.id}',${x.s},'bkD()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="${isUp(x)?'in':'out'}">${isUp(x)?'+':'−'}${tk(x.a)}</b> <a onclick="bkDel(${x.id})" style="cursor:pointer">🗑</a></div></div>`).join('')||'<p class="l">এখনো কিছু লেখা হয়নি</p>'}
+ <h3>ইতিহাস</h3>${(()=>{const _rm=bkRinMap(b);return b.tx.slice().reverse().map(x=>{const _r=_rm[x.id];return `<div class="tx${_r&&_r.part>0?' rinrow':_r&&_r.red>0?' rinred':''}"><div>${esc(bkLbl(x))}<span>${fd(x.d)}${x.acc&&x.t!=='b'?' · 🏦 '+esc(x.acc):''}${x.m?' · '+x.m:''}${x.n?' · '+esc(x.n):''}</span>${bkRinBadge(x,_r)}</div><div>${x.s?`<a onclick="showImgs('k${x.id}',${x.s},'bkD()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="${isUp(x)?'in':'out'}">${isUp(x)?'+':'−'}${tk(x.a)}</b> <a onclick="bkDel(${x.id})" style="cursor:pointer">🗑</a></div></div>`}).join('')})()||'<p class="l">এখনো কিছু লেখা হয়নি</p>'}
  <div class="tabs"><button class="g" onclick="bkStmt()">📋 হিসাব কপি</button><button class="g" onclick="bkRm()">খাতা মুছুন</button></div>`)}
 async function bkTx(){const a=+$('ba').value,w=$('bwn');if(!(a>0)){w.textContent='⚠ টাকা লিখুন';return}
  const why0=$('bw').value.trim();if((bmo==='b'||bmo==='p')&&!why0){w.textContent='⚠ নাম লিখুন';return}
  const acc=bmo==='b'?why0:$('bac').value.trim();
- if(bmo==='o'||bmo==='p'){const A=bkAcc(cb).find(o=>o.n===(acc||'নির্ধারিত নয়')),have=A?A.b:0;if(a>have&&!w.dataset.ok){w.textContent='⚠ '+(acc||'এখানে')+' এখন '+(bkRin(cb,have)?bkTk(cb,have):'জমা আছে '+tk(have))+', এর চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok=1;return}}
+ if((bmo==='o'||bmo==='p')&&isSongsar(cb)){const bal=bkB(cb),part=bkRinPart(bal,bal-a,-a);
+  if(part>0&&!w.dataset.okRin){w.textContent=bal<=0
+   ?'⚠ জমা শেষ — এই খরচের '+tk(part)+' ঋণ থেকে হবে, ঋণ বেড়ে '+tk(-bal+part)+' হবে। আবার চাপলে লিখা হবে।'
+   :'⚠ জমা আছে '+tk(bal)+' — বাড়তি '+tk(part)+' ঋণ হবে। আবার চাপলে লিখা হবে।';
+   w.dataset.okRin=1;return}}
+ if(bmo==='o'||bmo==='p'){const A=bkAcc(cb).find(o=>o.n===(acc||'নির্ধারিত নয়')),have=A?A.b:0;if(a>have&&!w.dataset.ok&&!w.dataset.okRin){w.textContent='⚠ '+(acc||'এখানে')+' এখন '+(bkRin(cb,have)?bkTk(cb,have):'জমা আছে '+tk(have))+', এর চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok=1;return}}
  if(bmo==='p'){const O=bkOwe(cb).find(o=>o.n===why0),ow=O?O.b-O.p:0;if(a>ow&&!w.dataset.ok2){w.textContent='⚠ '+why0+'-এর ঋণ বাকি '+tk(ow)+', এর চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok2=1;return}}
  const id=Date.now(),why=$('bw').value.trim(),d=$('bd').value||today(),m=$('bmd').value,n=$('bn2').value.trim(),bl=await savePhotos('k'+id,$('bs').files);
  cb.tx.push({id,t:bmo,a,d,why,acc,m,s:bl.length,n});
@@ -1896,7 +1967,7 @@ function secItems(sec){
  if(sec==='bk')return (S.bk||[]).map(b=>{const owed=bkOwed(b),bl=bkB(b),
    rin=bkRin(b,bl);return{
    id:b.id,name:b.name,hue:(b.id*47)%360,rin:isSongsar(b),
-   txs:shareSort(b.tx).map(x=>({d:x.d,id:x.id,amt:isUp(x)?x.a:-x.a,
+   txs:shareSort(b.tx).map(x=>({d:x.d,id:x.id,t:x.t,amt:isUp(x)?x.a:-x.a,
      title:bkLbl(x),sub:(x.acc?'🏦 '+x.acc:'')+(x.m?' · '+x.m:'')+(x.n?' · '+x.n:'')})),
    badge:rin?'বাড়তি ঋণ '+shareTk(-bl)
         :(owed>0?'কারো কাছ থেকে নেওয়া ঋণ বাকি '+shareTk(owed):'খাতা'),
@@ -1949,8 +2020,10 @@ function secReportData(sec,ids,period,custom){
   let run=opening;
   const rows=it.txs.filter(x=>secInRange(x.d,range)).map(x=>{
    const prev=run;run+=x.amt;
-   return{d:x.d,title:x.title,sub:x.sub,amt:x.amt,run,
-          rinCross:!!it.rin&&prev>=0&&run<0};});
+   const rinPart=it.rin?bkRinPart(prev,run,x.amt):0;
+   return{d:x.d,title:x.title,sub:x.sub,amt:x.amt,run,t:x.t,
+          rinPart,rinReduce:(it.rin&&x.t==='i')?bkRinReduce(prev,run,x.amt):0,
+          rinCross:rinPart>0&&prev>0,rinFromZero:rinPart>0&&prev===0};});
   const inTot=rows.filter(r=>r.amt>0).reduce((s,r)=>s+r.amt,0);
   const outTot=rows.filter(r=>r.amt<0).reduce((s,r)=>s-r.amt,0);
   return{...it,rows,opening,inTot,outTot,closing:opening+inTot-outTot};});
@@ -2149,6 +2222,10 @@ function secCanvas(rep,pageIdx,cv){
   y+=HH;
   chunk.rows.forEach((r,i)=>{
    if(i%2===1){x.fillStyle='#f7f9fa';x.fillRect(64,y,952,RH);}
+   if(r&&r.rinPart>0){x.fillStyle='#fdf0ee';x.fillRect(64,y,952,RH);
+    x.fillStyle='#c0392b';x.fillRect(64,y,7,RH);}
+   else if(r&&r.rinReduce>0){x.fillStyle='#eef7f1';x.fillRect(64,y,952,RH);
+    x.fillStyle='#137a4a';x.fillRect(64,y,7,RH);}
    if(!r){
     x.fillStyle=mu;x.font=shareFont(600,27);x.textAlign='center';
     x.fillText('এই সময়ে লেনদেন নেই',540,y+39);x.textAlign='left';
@@ -2156,11 +2233,17 @@ function secCanvas(rep,pageIdx,cv){
     x.fillStyle=mu;x.font=shareFont(600,27);
     x.fillText(shareFit(x,shareShortDate(r.d),140),88,y+39);
     x.fillStyle=ink;x.font=shareFont(650,28);
-    const descFull=(r.rinCross?r.title+' · বাড়তি অংশ ঋণ':r.title+(r.sub?', '+r.sub:'')).replace(/ · /g,', ');
-    const desc=r.rinCross?descFull
+    const rinLbl=r.rinPart>0
+      ?(r.rinPart<-r.amt?'বাড়তি '+shareTk(r.rinPart)+' ঋণ'
+        :(r.t==='p'?'ঋণ থেকে শোধ ':'ঋণ থেকে খরচ ')+shareTk(r.rinPart))
+      :(r.rinReduce>0?'ঋণ কমল '+shareTk(r.rinReduce):'');
+    const descFull=(rinLbl?r.title+' · '+rinLbl
+      :r.title+(r.sub?', '+r.sub:'')).replace(/ · /g,', ');
+    const desc=rinLbl?descFull
       :(x.measureText(descFull).width<=264?descFull
         :shareFit(x,r.title.replace(/ · /g,', '),264));
-    if(r.rinCross)shareFitFont(x,desc,264,650,28);
+    if(rinLbl){x.fillStyle=r.rinPart>0?'#b03a2e':'#137a4a';
+     shareFitFont(x,desc,264,700,28);}
     x.fillText(desc,232,y+39);
     x.textAlign='right';
     if(r.amt>0){x.fillStyle=IN;
