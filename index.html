@@ -671,7 +671,7 @@ label>.amtrow{margin-top:6px}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v22</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
+<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v23</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
@@ -697,7 +697,7 @@ label>.amtrow{margin-top:6px}
 <div class="sheet" id="sh" onclick="if(event.target===this)closeS()"><div class="pn" id="pn"></div></div>
 
 <script>
-const APP_VERSION='v22';
+const APP_VERSION='v23';
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>'৳'+bn(n);
 const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1345,23 +1345,35 @@ const bkOwed=b=>bkOwe(b).reduce((s,o)=>s+Math.max(o.b-o.p,0),0);
 /* v22: ঋণ আলাদা সেট; মোট খরচ = জমা দিয়ে মেটানো খরচই */
 const bkRinNow=b=>isSongsar(b)?Math.max(-bkB(b),0):0;
 const bkCoveredOut=b=>{const out=b.tx.filter(x=>!isUp(x)).reduce((s,x)=>s+x.a,0);return isSongsar(b)?out-bkRinNow(b):out};
+/* v23: FIFO বাকি ঋণ অংশ (আসল লেনদেনসহ) — summary-তে ঋণ বাদ দিতে */
+const bkRinSet=b=>{if(!isSongsar(b))return[];let run=0;const q=[];
+ [...(b.tx||[])].sort((a,c)=>String(a.d||'').localeCompare(String(c.d||''))||a.id-c.id)
+ .forEach(x=>{const prev=run,amt=isUp(x)?x.a:-x.a;run+=amt;
+  const rp=bkRinPart(prev,run,amt);let rd=bkRinReduce(prev,run,amt);
+  if(rp>0)q.push({id:x.id,d:x.d,left:rp});
+  while(rd>0&&q.length){const t=Math.min(q[0].left,rd);q[0].left-=t;rd-=t;if(q[0].left<=0)q.shift()}});
+ return q};
+/* এই মাসের খরচ: বাকি ঋণের অংশ বাদ, শোধ হয়ে যাওয়া ঋণ খরচেই থাকে */
+const bkMonthOut=(b,ym)=>{const tot=b.tx.filter(x=>x.t==='o'&&x.d.slice(0,7)===ym).reduce((s,x)=>s+x.a,0);
+ return tot-bkRinSet(b).filter(q=>String(q.d).slice(0,7)===ym).reduce((s,q)=>s+q.left,0)};
+const bkHeroJoma=L=>L.reduce((s,b)=>s+(isSongsar(b)?Math.max(bkB(b),0):bkB(b)),0);
 const LND=()=>[...new Set(S.bk.flatMap(b=>b.tx.filter(x=>x.t==='b').map(x=>x.why)))];
 const bkLbl=x=>x.t==='b'?'🤝 '+x.why+' থেকে ঋণ নিলাম':x.t==='p'?'↩ '+x.why+' কে ঋণ শোধ':(x.why||(x.t==='i'?'জমা':'খরচ'));
 const bkAcc=b=>{const m={};b.tx.forEach(x=>{const k=x.acc||'নির্ধারিত নয়',o=m[k]||(m[k]={n:k,b:0,ld:''});o.b+=isUp(x)?x.a:-x.a;if(isUp(x)&&x.d>o.ld)o.ld=x.d;if(x.t==='b')o.ln=1});return Object.values(m).sort((a,c)=>c.b-a.b)};
 const ACCS=()=>[...new Set(S.bk.flatMap(b=>b.tx.map(x=>x.acc)).filter(Boolean))];
 let cb=null,bmo='o';
-function bkR(){const L=S.bk;let mo=0;L.forEach(b=>b.tx.forEach(x=>{if(x.t==='o'&&x.d.slice(0,7)===ym0())mo+=x.a}));
- $('bkh').innerHTML=`<small>সব খাতায় বর্তমান জমা</small><b>${tk(L.reduce((s,b)=>s+bkB(b),0))}</b><div class="row"><div>খাতা<b>${bn(L.length)}</b></div><div>এই মাসে খরচ<b>${tk(mo)}</b></div><div>নেওয়া ঋণ বাকি<b>${tk(L.reduce((s,b)=>s+bkOwed(b),0))}</b></div></div>`;
+function bkR(){const L=S.bk,mo=L.reduce((s,b)=>s+bkMonthOut(b,ym0()),0),rin=L.reduce((s,b)=>s+bkRinNow(b),0),owed=L.reduce((s,b)=>s+bkOwed(b),0);
+ $('bkh').innerHTML=`<small>সব খাতায় বর্তমান জমা</small><b>${tk(bkHeroJoma(L))}</b><div class="row"><div>খাতা<b>${bn(L.length)}</b></div><div>এই মাসে খরচ<b>${tk(mo)}</b></div><div>ঋণ<b>${tk(rin)}</b></div></div>${owed?`<div style="font-size:13px;margin-top:8px">🤝 কারো কাছ থেকে নেওয়া ঋণ বাকি ${tk(owed)}</div>`:''}`;
  $('bkl').innerHTML=L.map(b=>`<div class="card" onclick="bkO(${b.id})"><span class="av" style="--h:${(b.id*47)%360}">${esc((b.name||'?').trim().charAt(0))}</span><div class="cm"><div class="n">${esc(b.name)}</div><div class="s">${b.tx.length?'সর্বশেষ: '+fd(b.tx[b.tx.length-1].d):'কোনো লেনদেন নেই'}${bkOwed(b)?' · কারো কাছ থেকে নেওয়া ঋণ বাকি '+tk(bkOwed(b)):''}</div></div><div class="amt${bkRin(b,bkB(b))?' rin':''}">${bkTk(b,bkB(b))}</div></div>`).join('')||'<div class="empty">📒<br>"＋ নতুন খাতা" চেপে শুরু করুন<br><small>যেমন: সংসার খরচ, বিদেশের টাকা, ব্যবসা</small></div>'}
 function bkNew(){show(`<h1>নতুন খাতা</h1><input id="bn1" placeholder="খাতার নাম (যেমন: সংসার খরচ)"><div class="chips">${['সংসার খরচ','বিদেশের টাকা','ব্যবসা','ব্যক্তিগত'].map(n=>`<button class="g" onclick="$('bn1').value='${n}'">${n}</button>`).join('')}</div><div class="tabs"><button class="g" onclick="closeS()">বাতিল</button><button onclick="bkAdd()">তৈরি করুন</button></div>`)}
 function bkAdd(){const n=$('bn1').value.trim();if(!n)return;S.bk.push({id:Date.now(),name:n,tx:[]});save();closeS();bkR()}
 function bkO(id){cb=S.bk.find(b=>b.id===id);bmo='o';bkD()}
 const WHY=()=>[...new Set(S.bk.flatMap(b=>b.tx.map(x=>x.why)).filter(Boolean))];
-function bkD(){const b=cb,mon=b.tx.filter(x=>x.t==='o'&&x.d.slice(0,7)===ym0()),C={};mon.forEach(x=>{const k=x.why||'অন্যান্য';C[k]=(C[k]||0)+x.a});
- const cs_=Object.entries(C).sort((a,c)=>c[1]-a[1]),mx=cs_.length?cs_[0][1]:1,mt=mon.reduce((s,x)=>s+x.a,0),W=WHY();
+function bkD(){const b=cb,mon=b.tx.filter(x=>x.t==='o'&&x.d.slice(0,7)===ym0()),C={},_rq={};bkRinSet(b).forEach(q=>_rq[q.id]=(_rq[q.id]||0)+q.left);mon.forEach(x=>{const k=x.why||'অন্যান্য',v=x.a-(_rq[x.id]||0);if(v>0)C[k]=(C[k]||0)+v});
+ const cs_=Object.entries(C).sort((a,c)=>c[1]-a[1]),mx=cs_.length?cs_[0][1]:1,mt=bkMonthOut(b,ym0()),W=WHY();
  show(`<div class="ph"><h1>${esc(b.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('bkD')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
  <div class="hero"><small>বর্তমান জমা</small><b>${isSongsar(b)?tk(Math.max(bkB(b),0)):bkTk(b,bkB(b))}</b><div class="row"><div>মোট জমা<b>${tk(b.tx.filter(x=>x.t==='i').reduce((s,x)=>s+x.a,0))}</b></div><div>${isSongsar(b)?'মোট খরচ':'এই মাসে খরচ'}<b>${tk(isSongsar(b)?bkCoveredOut(b):mt)}</b></div><div>${isSongsar(b)?'ঋণ':'নেওয়া ঋণ বাকি'}<b>${tk(isSongsar(b)?bkRinNow(b):bkOwed(b))}</b></div></div></div>
- ${b.tx.length?`<h3>টাকা কোথায় আছে</h3>`+bkAcc(b).map(o=>`<div class="tx"><div>${o.ln?'🤝 ঋণ — ':'🏦 '}${esc(o.n)}<span>${o.ld?(o.ln?'ঋণ নেওয়া: ':'সর্বশেষ জমা: ')+fd(o.ld):''}</span></div><div><b class="${o.b<0?'out':'in'}">${bkTk(b,o.b)}</b></div></div>`).join(''):''}
+ ${b.tx.length?`<h3>টাকা কোথায় আছে</h3>`+bkAcc(b).map(o=>`<div class="tx"><div>${o.ln?'🤝 ঋণ — ':'🏦 '}${esc(o.n)}<span>${o.ld?(o.ln?'ঋণ নেওয়া: ':'সর্বশেষ জমা: ')+fd(o.ld):''}</span></div><div><b class="${o.b<0?'out':'in'}">${isSongsar(b)&&o.b<0?tk(0):bkTk(b,o.b)}</b></div></div>`).join(''):''}
  ${bkOwe(b).length?`<h3>কারো কাছ থেকে নেওয়া ঋণ — আমি যাদের কাছে ঋণী</h3>`+bkOwe(b).map(o=>`<div class="tx"><div>🤝 ${esc(o.n)}<span>নিয়েছি ${tk(o.b)} · শোধ ${tk(o.p)}</span></div><div><b class="${o.b-o.p>0?'out':'in'}">${o.b-o.p>0?'বাকি '+tk(o.b-o.p):'শোধ ✓'}</b></div></div>`).join(''):''}
  ${cs_.length?`<h3>এই মাসের খরচ, কিসে কত</h3>`+cs_.map(([k,v])=>`<div class="bar"><div class="bt"><span>${esc(k)}</span><b>${tk(v)}</b></div><div class="bf"><i style="width:${Math.max(4,v/mx*100)}%"></i></div></div>`).join(''):''}
  <div class="tabs"><button class="${bmo==='i'?'':'g'}" onclick="bmo='i';bkD()">＋ জমা / আয়</button><button class="${bmo==='o'?'':'g'}" onclick="bmo='o';bkD()">− খরচ</button></div>
@@ -1383,7 +1395,7 @@ async function bkTx(){const a=+$('ba').value,w=$('bwn');if(!(a>0)){w.textContent
  if(bmo==='p'){const O=bkOwe(cb).find(o=>o.n===why0),ow=O?O.b-O.p:0;if(a>ow&&!w.dataset.ok2){w.textContent='⚠ '+why0+'-এর ঋণ বাকি '+tk(ow)+', এর চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok2=1;return}}
  const id=Date.now(),why=$('bw').value.trim(),d=$('bd').value||today(),m=$('bmd').value,n=$('bn2').value.trim(),bl=await savePhotos('k'+id,$('bs').files);
  cb.tx.push({id,t:bmo,a,d,why,acc,m,s:bl.length,n});
- noteN(({o:'🧾 খরচ: ',i:'💵 জমা: ',b:'🤝 ঋণ নিলাম: ',p:'↩ ঋণ শোধ: '}[bmo])+cb.name+' · '+tk(a)+(why?'\n'+(bmo==='b'||bmo==='p'?'👤 ':'📝 ')+why:'')+(acc&&bmo!=='b'?'\n🏦 '+acc:'')+'\n📅 '+fd(d)+' · 💳 '+m+(n?'\n'+n:'')+'\nএখন '+(bkRin(cb,bkB(cb))?'ঋণ (জমার বেশি খরচ): ':'মোট জমা: ')+bkTk(cb,bkB(cb))+(bkOwed(cb)?'\n🤝 কারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(cb)):''),bl);save();bkR();bkD()}
+ noteN(({o:'🧾 খরচ: ',i:'💵 জমা: ',b:'🤝 ঋণ নিলাম: ',p:'↩ ঋণ শোধ: '}[bmo])+cb.name+' · '+tk(a)+(why?'\n'+(bmo==='b'||bmo==='p'?'👤 ':'📝 ')+why:'')+(acc&&bmo!=='b'?'\n🏦 '+acc:'')+'\n📅 '+fd(d)+' · 💳 '+m+(n?'\n'+n:'')+'\nএখন মোট জমা: '+(isSongsar(cb)?tk(Math.max(bkB(cb),0)):bkTk(cb,bkB(cb)))+(bkRinNow(cb)?'\nঋণ: '+tk(bkRinNow(cb)):'')+(bkOwed(cb)?'\n🤝 কারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(cb)):''),bl);save();bkR();bkD()}
 function bkDel(id){if(!confirm('এই লেনদেন মুছবেন?'))return;const x=cb.tx.find(t=>t.id===id);delImgs('k'+id,x.s||0);note('🗑 মুছেছেন: '+cb.name+' · '+(x.why||'')+' '+tk(x.a));tomb(id);cb.tx=cb.tx.filter(t=>t.id!==id);(S.shopBaki||[]).forEach(s=>(s.tx||[]).forEach(z=>{if(z.expId===id){delete z.expId;delete z.expBk}}));save();bkR();bkD()}
 function bkRm(){if(!confirm(cb.name+' খাতা পুরো মুছবেন?'))return;note('🗑 খাতা মুছেছেন: '+cb.name);tomb(cb.id);S.bk=S.bk.filter(b=>b!==cb);save();closeS();bkR()}
 function bkStmt(){const b=cb,t=b.name+' এর হিসাব\n'+b.tx.map(x=>fd(x.d)+': '+({i:'জমা +',o:'খরচ −',b:'ঋণ নিলাম +',p:'ঋণ শোধ −'}[x.t])+tk(x.a)+(x.why?' ('+x.why+')':'')).join('\n')+'\n'+(isSongsar(b)?'বর্তমান জমা: '+tk(Math.max(bkB(b),0))+'\nমোট খরচ: '+tk(bkCoveredOut(b))+(bkRinNow(b)?'\nঋণ: '+tk(bkRinNow(b)):''):'বর্তমান জমা: '+bkTk(b,bkB(b)))+(bkOwed(b)?'\nকারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(b)):'');
