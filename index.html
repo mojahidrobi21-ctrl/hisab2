@@ -169,8 +169,8 @@ body{background:radial-gradient(640px 340px at 108% -4%,rgba(255,190,140,.35),tr
 .hcard{position:relative;width:148px;padding:13px 13px 12px;border-radius:20px;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--bd);box-shadow:0 18px 28px -18px rgba(74,62,40,.45),0 3px 8px rgba(74,62,40,.07);cursor:grab;touch-action:pan-x;user-select:none;-webkit-user-select:none;transform:rotate(var(--tilt,-1deg))}
 .hcard::before{content:"";position:absolute;top:-5px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9a917f 70%);box-shadow:0 2px 4px rgba(74,62,40,.35)}
 .hcard.dragging{cursor:grabbing;z-index:30;box-shadow:0 30px 44px -18px rgba(74,62,40,.55)}
-.hwrap.cut .hstring,.hwrap.cut .hpin{opacity:0;transition:opacity .18s}
-.hwrap.cut .hcard{transition:transform .45s cubic-bezier(.5,-0.2,.8,.6),opacity .45s;transform:translateY(120px) rotate(7deg)!important;opacity:0}
+
+
 .htop{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
 .hcard .av{width:44px;height:44px;border-radius:14px;font-size:19px}
 .hbadge{flex:none;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:750;white-space:nowrap}
@@ -554,7 +554,7 @@ button{color:var(--btntx)}
  100%{transform:rotate(calc(var(--tilt,0deg) - .8deg)) translateY(0)}}
 /* drag/cut-এর সময় দোলা থামবে (wrap JS-এ animation:none হয়) */
 .hcard.dragging{animation:none}
-.hwrap.cut .hcard{animation:none}
+
 /* reduced-motion: দোলা বন্ধ, layout অক্ষত */
 @media (prefers-reduced-motion:reduce){
  .hwrap,.hwrap.gust,.hwrap.gusted,.hcard{animation:none!important}}
@@ -563,6 +563,40 @@ button{color:var(--btntx)}
 :root[data-hisab-theme="sada"] .seg button.on{background:#171713;color:#ffffff;box-shadow:0 2px 8px -2px rgba(60,55,45,.35)}
 /* FAB যেন তালিকার শেষের টাকা না ঢাকে: নিচে একটু বেশি জায়গা */
 body{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+
+/* ===== v14: লাইভ দোলা (JS) + ইলাস্টিক সুতো + ক্যালকুলেটর ===== */
+.hwrap{animation:none!important;transform-origin:50% 5px;will-change:transform}
+.hcard{animation:none!important;will-change:transform}
+.hstring{transform-origin:50% 0;will-change:height,transform}
+.hwrap .hpin{opacity:1!important}
+.amtrow{display:flex;gap:6px;align-items:stretch;margin-top:8px}
+.amtrow>input{flex:1;min-width:0;margin-top:0}
+.amtrow>.calcbtn{flex:none;width:52px;padding:0;font-size:20px;border-radius:14px;
+ background:#ffffff;color:#171713;border:1px solid #e3e0d8;box-shadow:0 1px 2px rgba(60,55,45,.06)}
+.two>.amtrow{margin-top:8px}
+label>.amtrow{margin-top:6px}
+#calcsh{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;
+ justify-content:center;background:rgba(23,23,19,.42)}
+#calcsh.on{display:flex}
+#calcpn{width:100%;max-width:560px;max-height:94dvh;overflow:auto;
+ padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));
+ border-radius:26px 26px 0 0;background:#f7f6f2;color:#171713;
+ box-shadow:0 -4px 18px rgba(60,55,45,.16)}
+#calcpn h1{font-size:20px;margin:2px 0 4px}
+.calcrow{display:flex;gap:6px;align-items:center;margin-top:8px}
+.calcrow .cname{flex:1.2;min-width:0;margin-top:0;background:#fff}
+.calcrow .camt{flex:1;min-width:0;margin-top:0;background:#fff;text-align:right}
+.calcrow .cdel{flex:none;width:42px;height:46px;padding:0;border-radius:13px;
+ background:#fff;color:#c0392b;border:1px solid #e3e0d8;font-size:17px}
+#calctot{margin-top:12px;padding:13px;border-radius:16px;background:#fff;
+ border:1px solid #e3e0d8;font-size:17px;display:flex;justify-content:space-between}
+#calctot b{font-size:21px}
+.calckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.calckeys button{padding:13px 0;font-size:17px;border-radius:13px;background:#fff;
+ color:#171713;border:1px solid #e3e0d8;box-shadow:none}
+.calckeys button.eq{background:#171713;color:#fff}
+#calcexpr{margin-top:10px;background:#fff;text-align:right;font-size:18px}
+#calcmsg{color:#c0392b;font-size:13.5px;min-height:19px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -682,25 +716,25 @@ function wr(){
    +(due>0?`<span class="hbadge warn">⚠️ ${tk(due)} বাকি</span>`
            :`<span class="hbadge mint">✅ পরিশোধ${adv?' · অগ্রিম '+tk(adv):''}</span>`)
    +'</div>'}).join('')||'<p style="color:var(--mu);text-align:center;margin-top:30px">কোনো গ্রাহক নেই</p>'}
-function openW(){show(`<h1>নতুন ওয়াইফাই গ্রাহক</h1><input id="wn1" placeholder="নাম"><input id="wp" placeholder="ফোন (ঐচ্ছিক)" inputmode="tel"><input id="wfee" type="number" inputmode="numeric" placeholder="মাসিক বিল (টাকা)"><small style="color:var(--mu)">কোন মাস থেকে বিল শুরু</small><input id="wsn" type="month" value="${wm}"><div class="tabs"><button class="g" onclick="closeS()">বাতিল</button><button onclick="addW()">যোগ করুন</button></div>`)}
+function openW(){show(`<h1>নতুন ওয়াইফাই গ্রাহক</h1><input id="wn1" placeholder="নাম"><input id="wp" placeholder="ফোন (ঐচ্ছিক)" inputmode="tel"><input id="wfee" type="number" inputmode="numeric" placeholder="মাসিক বিল (টাকা)"><input id="wnote" placeholder="নোট (ঐচ্ছিক)"><small style="color:var(--mu)">কোন মাস থেকে বিল শুরু</small><input id="wsn" type="month" value="${wm}"><div class="tabs"><button class="g" onclick="closeS()">বাতিল</button><button onclick="addW()">যোগ করুন</button></div>`)}
 function addW(){const n=$('wn1').value.trim(),f=Math.round(+$('wfee').value);if(!n||!(f>0))return;
- S.wifi.push({id:Date.now(),name:n,phone:$('wp').value.trim(),fee:f,since:$('wsn').value||wm,pays:[]});note('📶 নতুন গ্রাহক: '+n+' · মাসিক '+tk(f));save();closeS();wr()}
+ S.wifi.push({id:Date.now(),name:n,phone:$('wp').value.trim(),fee:f,since:$('wsn').value||wm,pays:[],note:$('wnote')?$('wnote').value.trim():''});note('📶 নতুন গ্রাহক: '+n+' · মাসিক '+tk(f));save();closeS();wr()}
 function wo(id){cw=S.wifi.find(c=>c.id===id);wd()}
 function wd(){const c=cw,p=pay(c,wm),dm=wfMonths(c,ym0()).filter(k=>wfDueM(c,k)>0);
  const pdM=wfPaid(c,wm),dueM=wfDueM(c,wm),advM=wfAdvM(c,wm),prevD=wfPrevDue(c,wm),totD=wfDueTot(c,wm);
  show(`<div style="display:flex;justify-content:space-between"><h1>${esc(c.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('wd')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
- <div class="hero"><small>মাসিক বিল</small><b>${tk(c.fee)}</b></div>
+ <div class="hero"><small>মাসিক বিল</small><b>${tk(c.fee)}</b>${c.note?`<div style="font-size:13px;color:var(--mu);margin-top:4px">${esc(c.note)}</div>`:``}</div>
  <h3 style="margin:14px 0 0">${ml(wm)}</h3>
  ${totD>0?`<div class="wwarn">⚠️ <b>${tk(totD)} বাকি আছে</b> — এই মাসে বাকি ${tk(dueM)}${prevD?' · আগের মাসের বাকি '+tk(prevD):''}। মাসিক বিল ${tk(c.fee)}${pdM?', এ মাসে দিয়েছেন '+tk(pdM):''}।</div>`
   :`<div class="wwarn ok">✅ এই মাসের বিল পুরো পরিশোধ হয়েছে${advM?' · অগ্রিম আছে '+tk(advM):''}।</div>`}
- <input id="pa" type="number" inputmode="numeric" value="${dueM||c.fee}"><small style="color:var(--mu)">${dueM?'কম দিলেও লিখতে পারবেন — বাকি অংশ ⚠️ বাকি হিসেবে থেকে যাবে। ':''}পেমেন্টের তারিখ ও মাধ্যম</small><input id="pd" type="date" value="${today()}"><select id="pm">${MET}</select><small style="color:var(--mu)">📎 ছবি / ভিডিও / স্ক্রিনশট (প্রমাণ, ঐচ্ছিক)</small><input id="ps" type="file" accept="image/*,video/*,audio/*" multiple>${REC}<button style="width:100%;margin-top:8px" onclick="payW()">${dueM?'বিল পেলাম':'আরও টাকা পেলাম (অগ্রিম)'}</button>
+ <input id="pa" type="number" inputmode="numeric" value="${dueM||c.fee}"><input id="pnote" placeholder="নোট (ঐচ্ছিক)"><small style="color:var(--mu)">${dueM?'কম দিলেও লিখতে পারবেন — বাকি অংশ ⚠️ বাকি হিসেবে থেকে যাবে। ':''}পেমেন্টের তারিখ ও মাধ্যম</small><input id="pd" type="date" value="${today()}"><select id="pm">${MET}</select><small style="color:var(--mu)">📎 ছবি / ভিডিও / স্ক্রিনশট (প্রমাণ, ঐচ্ছিক)</small><input id="ps" type="file" accept="image/*,video/*,audio/*" multiple>${REC}<button style="width:100%;margin-top:8px" onclick="payW()">${dueM?'বিল পেলাম':'আরও টাকা পেলাম (অগ্রিম)'}</button>
  ${dm.length?`<div style="margin-top:12px;font-size:13px;color:var(--mu)">⚠️ বাকি আছে যেসব মাসে (ট্যাপ করুন):</div>`+dm.map(k=>`<span class="chip" onclick="wm='${k}';wr();wd()">${ml(k)} · বাকি ${tk(wfDueM(c,k))}</span>`).join(''):'<div style="margin-top:12px;font-size:13px" class="in">কোনো বকেয়া নেই 🎉</div>'}
  <h3 style="margin:16px 0 0">বিলের ইতিহাস</h3>
- ${c.pays.slice().sort((a,b)=>b.ym.localeCompare(a.ym)).map(x=>`<div class="tx"><div>${ml(x.ym)}<span>পরিশোধ: ${fd(x.d)}${x.m?' · '+x.m:''}</span></div><div>${x.s?`<a onclick="showImgs('w${x.id}',${x.s},'wd()')" style="cursor:pointer">📎</a> `:''}<b class="in">${tk(x.a)}</b> <a onclick="delPay(${x.id})" style="cursor:pointer">🗑</a></div></div>`).join('')||'<p style="color:var(--mu)">এখনো কোনো বিল নেওয়া হয়নি</p>'}
+ ${c.pays.slice().sort((a,b)=>b.ym.localeCompare(a.ym)).map(x=>`<div class="tx"><div>${ml(x.ym)}<span>পরিশোধ: ${fd(x.d)}${x.m?' · '+x.m:''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('w${x.id}',${x.s},'wd()')" style="cursor:pointer">📎</a> `:''}<b class="in">${tk(x.a)}</b> <a onclick="delPay(${x.id})" style="cursor:pointer">🗑</a></div></div>`).join('')||'<p style="color:var(--mu)">এখনো কোনো বিল নেওয়া হয়নি</p>'}
  <div class="tabs"><button class="g" onclick="editFee()">ফি বদলান</button><button class="g" onclick="delW()">গ্রাহক মুছুন</button></div>`)}
 async function payW(){const a=Math.round(+$('pa').value),d=$('pd').value||today();if(!(a>0))return;
  const id=Date.now(),m=$('pm').value;const bl=await savePhotos('w'+id,$('ps').files),s=bl.length;
- cw.pays.push({id,ym:wm,a,d,m,s});const _due=wfDueM(cw,wm),_adv=wfAdvM(cw,wm);
+ cw.pays.push({id,ym:wm,a,d,m,s,n:$('pnote')?$('pnote').value.trim():''});const _due=wfDueM(cw,wm),_adv=wfAdvM(cw,wm);
  noteN('📶 বিল পেলাম: '+cw.name+' · '+ml(wm)+' · '+tk(a)+'\n📅 '+fd(d)+' · 💳 '+m
   +(_due?'\n⚠️ এখনো বাকি: '+tk(_due)+' (মাসিক বিল '+tk(cw.fee)+')':_adv?'\n✅ পরিশোধ · অগ্রিম '+tk(_adv):'\n✅ পুরো পরিশোধ'),bl);
  save();wr();wd();toast(_due?'⚠️ '+tk(_due)+' বাকি রয়ে গেল':'✅ বিল পরিশোধ হয়েছে')}
@@ -752,13 +786,13 @@ function txMsg(p,x){const H={d:'➕ জমা: ',w:'➖ উত্তোলন: '
 function openRep(id){const x=cur.tx.find(t=>t.id===id),o=outs(cur,x);
  show(`<div style="display:flex;justify-content:space-between"><h1>${esc(x.who)} ${x.k==='m'?'জমা দিলেন':'ফেরত দিলেন'}</h1><button class="g" onclick="drawP()">←</button></div>
  <div class="hero"><small>ঋণ বাকি (${esc(cur.name)} এর জমা থেকে)</small><b>${tk(o)}</b></div>
- <input id="ra" type="number" inputmode="decimal" value="${o}"><small style="color:var(--mu)">তারিখ ও মাধ্যম</small><input id="rdt" type="date" value="${today()}"><select id="rmd">${MET}</select>
+ <input id="ra" type="number" inputmode="decimal" value="${o}"><input id="rnote" placeholder="নোট (ঐচ্ছিক)"><small style="color:var(--mu)">তারিখ ও মাধ্যম</small><input id="rdt" type="date" value="${today()}"><select id="rmd">${MET}</select>
  <small style="color:var(--mu)">📎 স্ক্রিনশট (ঐচ্ছিক)</small><input id="rsc" type="file" accept="image/*,video/*,audio/*" multiple>${REC}<div class="warn" id="rwn"></div>
  <button style="width:100%;margin-top:6px" onclick="repPay(${id})">${x.k==='m'?'জমা করলাম':'ফেরত নিলাম'}</button>`)}
 async function repPay(lid){const x=cur.tx.find(t=>t.id===lid),o=outs(cur,x),a=+$('ra').value;if(!(a>0))return;
  if(a>o){$('rwn').textContent='⚠ বাকি ঋণের চেয়ে বেশি ('+tk(o)+')';return}
  const id=Date.now();const bl=await savePhotos('t'+id,$('rsc').files),s=bl.length;
- const r={id,t:'r',a,d:$('rdt').value||today(),m:$('rmd').value,s,lid,who:x.who,k:x.k,n:''};cur.tx.push(r);
+ const r={id,t:'r',a,d:$('rdt').value||today(),m:$('rmd').value,s,lid,who:x.who,k:x.k,n:$('rnote')?$('rnote').value.trim():''};cur.tx.push(r);
  noteN(txMsg(cur,r),bl);save();render();drawP()}
 function rLoan(){const L=[];let T=0;S.people.forEach(p=>p.tx.filter(x=>x.t==='l'&&x.k!=='f'&&outs(p,x)>0).forEach(x=>{const o=outs(p,x);T+=o;L.push('• '+x.who+' '+tk(o)+' ('+p.name+' এর জমা থেকে, '+fd(x.d)+')')}));
  sendR('🤝 ঋণ তালিকা\n'+(L.join('\n')||'কোনো ঋণ বাকি নেই 🎉')+'\n\nমোট বাইরে: '+tk(T))}
@@ -785,8 +819,8 @@ function hpR(){const L=S.hp,now=ym0(),td=+today().slice(8,10);let mo=0,all=0,due
  $('hpl').innerHTML=L.map(c=>{const g=gv(c,hm),late=c.fee&&c.since<=hm&&!g.length&&(hm<now||(hm===now&&td>=(c.day||1)));
   const sub=c.fee?(g.length?'✅ '+fd(g[g.length-1].d)+' তারিখে দিয়েছি':late?'⏰ '+(c.day?bn(c.day)+' তারিখ ছিল, ':'')+'এখনো দেওয়া হয়নি':'আসছে'+(c.day?' · '+bn(c.day)+' তারিখ':'')):bn((c.gives||[]).length)+' বার সাহায্য করেছি';
   return `<div class="card" onclick="hpO(${c.id})"><span class="av" style="--h:${(c.id*47)%360}">${esc((c.name||'?').trim().charAt(0))}</span><div class="cm"><div class="n">${esc(c.name)}</div><div class="s">${sub}</div></div><div class="amt ${c.fee&&!g.length?'out':'in'}">${g.length?tk(gsum(c,hm)):c.fee?tk(c.fee):tk(hpTot(c))}</div></div>`}).join('')||'<div class="empty">🤲<br>"＋ নতুন ব্যক্তি" চেপে শুরু করুন<br><small>যেমন: ফুপু · মাসে ৫,০০০ টাকা · ৫ তারিখ</small></div>'}
-function hpNew(){show(`<h1>নতুন ব্যক্তি</h1><input id="hn" placeholder="নাম (যেমন: ফুপু)"><input id="hf" type="number" inputmode="numeric" placeholder="প্রতি মাসে কত টাকা (নিয়মিত হলে)"><input id="hd" type="number" inputmode="numeric" placeholder="মাসের কত তারিখে দেন (যেমন ৫)"><small class="l">কোন মাস থেকে</small><input id="hs" type="month" value="${hm}"><p class="l">নিয়মিত না হলে টাকা ও তারিখ ফাঁকা রাখুন। পরে যখন সাহায্য করবেন লিখে রাখবেন।</p><div class="tabs"><button class="g" onclick="closeS()">বাতিল</button><button onclick="hpAdd()">যোগ করুন</button></div>`)}
-function hpAdd(){const n=$('hn').value.trim();if(!n)return;S.hp.push({id:Date.now(),name:n,fee:Math.round(+$('hf').value)||0,day:Math.round(+$('hd').value)||0,since:$('hs').value||hm,gives:[]});save();closeS();hpR()}
+function hpNew(){show(`<h1>নতুন ব্যক্তি</h1><input id="hn" placeholder="নাম (যেমন: ফুপু)"><input id="hf" type="number" inputmode="numeric" placeholder="প্রতি মাসে কত টাকা (নিয়মিত হলে)"><input id="hfnote" placeholder="নোট (ঐচ্ছিক)"><input id="hd" type="number" inputmode="numeric" placeholder="মাসের কত তারিখে দেন (যেমন ৫)"><small class="l">কোন মাস থেকে</small><input id="hs" type="month" value="${hm}"><p class="l">নিয়মিত না হলে টাকা ও তারিখ ফাঁকা রাখুন। পরে যখন সাহায্য করবেন লিখে রাখবেন।</p><div class="tabs"><button class="g" onclick="closeS()">বাতিল</button><button onclick="hpAdd()">যোগ করুন</button></div>`)}
+function hpAdd(){const n=$('hn').value.trim();if(!n)return;S.hp.push({id:Date.now(),name:n,fee:Math.round(+$('hf').value)||0,day:Math.round(+$('hd').value)||0,since:$('hs').value||hm,gives:[],note:$('hfnote')?$('hfnote').value.trim():''});save();closeS();hpR()}
 function hpO(id){ch=S.hp.find(c=>c.id===id);hpDraw()}
 function hpDraw(){const c=ch,g=gv(c,hm),W=[...new Set(S.hp.flatMap(z=>(z.gives||[]).map(x=>x.why)).filter(Boolean))];
  show(`<div class="ph"><h1>${esc(c.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('hpDraw')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
@@ -968,7 +1002,7 @@ function rDue(){const L=S.wifi.filter(c=>c.since<=wm&&wfDueTot(c,wm)>0);
  sendR('📶 '+ml(wm)+' পর্যন্ত বকেয়া ('+bn(L.length)+' জন)\n'
   +(L.map(c=>'• '+c.name+' ⚠️ বাকি '+tk(wfDueTot(c,wm))+' (এ মাসে '+tk(wfDueM(c,wm))+')').join('\n')||'সবাই পরিশোধ করেছেন 🎉')
   +'\n\nমোট বাকি: '+tk(L.reduce((a,c)=>a+wfDueTot(c,wm),0)))}
-function reg(){try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}
+function reg(){try{if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(had&&!sessionStorage.getItem('amanot_sw_reloaded')){sessionStorage.setItem('amanot_sw_reloaded','1');location.reload()}}catch(e){}});navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{})}}catch(e){}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(bt){clearTimeout(bt);tgBackup()}}else autoSync()});setInterval(()=>{if(!document.hidden)autoSync()},45000)}
 
 function persist(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
@@ -1172,7 +1206,7 @@ function hangDays(d){if(!d)return 'লেনদেন নেই';const n=Math.ro
  return n<=0?'আজই':n===1?'১ দিন আগে':bn(n)+' দিন আগে'}
 function hangRender(ps){const el=document.getElementById('hang');if(!el)return;
  el.innerHTML=ps.map((p,i)=>{const l=p.tx[p.tx.length-1],o=oweP(p);
-  return '<div class="hwrap" style="--i:'+i+';--amp:'+(2.8+((i*37)%10)/5.3).toFixed(2)+'deg;--dur:'+(3.4+((i*53)%10)/5).toFixed(2)+'s;--del:-'+(((i*29)%10)/2.2).toFixed(2)+'s;--tx:'+(5+((i*43)%5)*0.5).toFixed(1)+'px;--str:'+(72+((i*41)%9)*3)+'px;--fdur:'+(2.6+((i*31)%10)/6).toFixed(2)+'s;--fdel:-'+(((i*17)%10)/3.1).toFixed(2)+'s">'+'<span class="hpin"></span><span class="hstring"></span>'
+  return '<div class="hwrap" style="--i:'+i+';--amp:'+(4+((i*37)%10)/5).toFixed(2)+'deg;--dur:'+(3.2+((i*53)%10)/5.5).toFixed(2)+'s;--del:-'+(((i*29)%10)/2.2).toFixed(2)+'s;--tx:'+(6+((i*43)%7)*0.5).toFixed(1)+'px;--str:'+(76+((i*41)%9)*3)+'px;--fdur:'+(2.4+((i*31)%10)/6).toFixed(2)+'s;--fdel:-'+(((i*17)%10)/3.1).toFixed(2)+'s">'+'<span class="hpin"></span><span class="hstring"></span>'
   +'<div class="hcard" data-pid="'+p.id+'" style="--tilt:'+(i%2?1.1:-1.1)+'deg">'
   +'<div class="htop"><span class="av" style="--h:'+((p.id*47)%360)+'">'+esc((p.name||'?').trim().charAt(0))+'</span>'
   +(o>0?'<span class="hbadge peach">ফেরত বাকি</span>':'<span class="hbadge mint">আমানত</span>')+'</div>'
@@ -1180,7 +1214,7 @@ function hangRender(ps){const el=document.getElementById('hang');if(!el)return;
   +'<div class="hdays">'+hangDays(l&&l.d)+(l?' · '+fd(l.d):'')+'</div>'
   +'<span class="amt hamt">'+tk(bal(p))+'</span>'
   +(o>0?'<div class="howe">ঋণ বাইরে '+tk(o)+'</div>':'')
-  +'</div></div>'}).join('')||'<p style="color:var(--mu);text-align:center;width:100%;padding:18px 0">কাউকে পাওয়া যায়নি</p>'}
+  +'</div></div>'}).join('')||'<p style="color:var(--mu);text-align:center;width:100%;padding:18px 0">কাউকে পাওয়া যায়নি</p>';swayStart()}
 function settleHit(x,y,r){return x>=r.left&&x<=r.right&&y>=r.top-24&&y<=r.bottom+24}
 function settleDrop(id){const p=S.people.find(q=>q.id===id);if(!p)return;
  const loans=p.tx.filter(x=>x.t==='l'&&x.k!=='f'&&outs(p,x)>0);
@@ -1197,36 +1231,62 @@ function settleDrop(id){const p=S.people.find(q=>q.id===id);if(!p)return;
   +'<div class="tabs"><button class="g" onclick="closeS()">বাতিল</button></div>')}
 /* drag: নিচে টানলে কার্ড ওঠে, zone-এ ফেললে confirmation; ছোট ট্যাপে ব্যক্তির পেজ */
 let _hd=null,_hSuppressClick=false;
+/* v14: টানলে সুতো ইলাস্টিক লম্বা হয় — কখনো ছিঁড়ে/কাটে না */
+function elasticGeom(dx,dy,base){const len=Math.hypot(dx,base+dy);
+ return {len:Math.max(14,len),ang:Math.atan2(dx,base+dy)*180/Math.PI}}
+function _hDamp(v,lim){const a=Math.abs(v);return a<=lim?v:Math.sign(v)*(lim+(a-lim)*.45)}
+function _hApply(d,dx,dy){const g=elasticGeom(dx,dy,d.base);
+ if(d.str){d.str.style.height=g.len+'px';
+  d.str.style.transform='rotate('+g.ang+'deg)'}
+ d.c.style.transform='translate('+dx+'px,'+(dy-(g.len-d.base))+'px) rotate('+(dx/16)+'deg) scale(1.03)';
+ return g}
+function _hClear(d){if(d.str){d.str.style.height='';d.str.style.transform=''}
+ d.c.style.transform='';d.c.style.transition='';
+ if(d.w)d.w.style.transform=''}
+function _hSpring(d,dx,dy){let vx=0,vy=0,last=performance.now();
+ const step=t=>{const dt=Math.min(32,t-last)/16.7;last=t;
+  vx+=(0-dx)*.16*dt;vy+=(0-dy)*.16*dt;vx*=.78;vy*=.78;dx+=vx*dt;dy+=vy*dt;
+  _hApply(d,dx,dy);
+  if(Math.abs(dx)>.6||Math.abs(dy)>.6||Math.abs(vx)>.6||Math.abs(vy)>.6)
+   requestAnimationFrame(step);
+  else{_hClear(d);swayStart()}};
+ requestAnimationFrame(step)}
 document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.hcard');if(!c)return;
- _hd={c,id:+c.dataset.pid,x:e.clientX,y:e.clientY,dx:0,dy:0,on:false}},true);
-document.addEventListener('pointermove',e=>{if(!_hd)return;_hd.dx=e.clientX-_hd.x;_hd.dy=e.clientY-_hd.y;
- if(!_hd.on&&_hd.dy>10&&_hd.dy>Math.abs(_hd.dx)){_hd.on=true;_hd.c.classList.add('dragging');
-  _hd.c.closest('.hwrap').style.animation='none'}
+ const w=c.closest('.hwrap'),str=w?w.querySelector('.hstring'):null;
+ const base=str?parseFloat(getComputedStyle(w).getPropertyValue('--str'))||84:84;
+ _hd={c,w,str,base,id:+c.dataset.pid,x:e.clientX,y:e.clientY,dx:0,dy:0,on:false}},true);
+document.addEventListener('pointermove',e=>{if(!_hd)return;
+ _hd.dx=e.clientX-_hd.x;_hd.dy=e.clientY-_hd.y;
+ if(!_hd.on&&_hd.dy>10&&_hd.dy>Math.abs(_hd.dx)*.7){_hd.on=true;
+  _hd.c.classList.add('dragging');if(_hd.w)_hd.w.style.transform='none'}
  if(_hd.on){e.preventDefault();
-  _hd.c.style.transform='translate('+_hd.dx+'px,'+_hd.dy+'px) rotate('+(_hd.dx/14)+'deg) scale(1.04)';
+  _hApply(_hd,_hDamp(_hd.dx,130),_hDamp(_hd.dy,170));
   const z=document.getElementById('settle');
   if(z)z.classList.toggle('hot',settleHit(e.clientX,e.clientY,z.getBoundingClientRect()))}},true);
 function _hEnd(e){if(!_hd)return;const d=_hd;_hd=null;const z=document.getElementById('settle');
  const hot=z&&z.classList.contains('hot');if(z)z.classList.remove('hot');
  if(d.on){_hSuppressClick=true;setTimeout(()=>_hSuppressClick=false,350);
   d.c.classList.remove('dragging');
-  if(hot&&e){const w=d.c.closest('.hwrap');w.classList.add('cut');
-   setTimeout(()=>{settleDrop(d.id);render()},480)}
-  else{d.c.style.transition='transform .28s cubic-bezier(.2,1.4,.4,1)';d.c.style.transform='';
-   setTimeout(()=>{d.c.style.transition='';const w=d.c.closest('.hwrap');if(w){w.classList.add('gusted');w.style.animation=''}},300)}}
+  const dx=_hDamp(d.dx,130),dy=_hDamp(d.dy,170);
+  if(hot&&e){const r=d.c.getBoundingClientRect(),zr=z.getBoundingClientRect();
+   const tx=dx+(zr.left+zr.width/2-(r.left+r.width/2));
+   const ty=dy+(zr.top+zr.height/2-(r.top+r.height/2));
+   const t0=performance.now(),g0=elasticGeom(dx,dy,d.base);
+   const step=t=>{const p=Math.min(1,(t-t0)/420),q=1-Math.pow(1-p,3);
+    const cx=dx+(tx-dx)*q,cy=dy+(ty-dy)*q;
+    const sl=Math.max(6,g0.len*(1-q));
+    d.c.style.transform='translate('+cx+'px,'+(cy-(sl-d.base))+'px) rotate('+(cx/20)+'deg) scale('+(1.03-.08*q)+')';
+    if(d.str){d.str.style.height=sl+'px';
+     d.str.style.transform='rotate('+(g0.ang*(1-q))+'deg)'}
+    if(p<1)requestAnimationFrame(step);
+    else{settleDrop(d.id);render()}};
+   requestAnimationFrame(step)}
+  else _hSpring(d,dx,dy)}
  else if(e&&Math.abs(d.dx)<7&&Math.abs(d.dy)<7){openP(d.id)}}
 document.addEventListener('pointerup',_hEnd,true);
 document.addEventListener('pointercancel',()=>_hEnd(null),true);
 document.addEventListener('click',e=>{if(_hSuppressClick&&e.target.closest&&e.target.closest('.hcard')){
  e.stopPropagation();e.preventDefault()}},true);
-/* ===== v3: বাতাসের ঝাপটা + 🏪 দোকান বাকি (আমি যাদের কাছে বাকি আছি) ===== */
-setInterval(()=>{try{if(document.hidden)return;
- if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- if(_hd&&_hd.on)return;
- const ws=[...document.querySelectorAll('.hwrap')];if(!ws.length)return;
- const w=ws[Math.floor(Math.random()*ws.length)];
- if(w.classList.contains('gust')||w.classList.contains('cut'))return;
- w.classList.add('gust');setTimeout(()=>{w.classList.add('gusted');w.classList.remove('gust')},2750)}catch(e){}},6500);
 function goSb(){if(S.mods&&!S.mods.includes('sb')){S.mods=['dep','bk','sp','sb','hp','wf'].filter(k=>S.mods.includes(k)||k==='sb');save();buildTabs()}tab('sb');sbR()}
 const sbRem=s=>(s.tx||[]).reduce((a,x)=>a+(x.t==='p'?-x.a:x.a),0);
 const sbTot=()=>(S.shopBaki||[]).reduce((a,s)=>a+Math.max(sbRem(s),0),0);
@@ -1991,7 +2051,205 @@ function secCanvas(rep,pageIdx,cv){
    540,1270);
  x.textAlign='left';
  return cv;}
-boot();persist();lbShow();reg();
+
+/* ===== v14: লাইভ দোলা (requestAnimationFrame) =====
+   CSS animation নয়, তাই ফোনের animation-off/reduced-motion-এও দুলবে —
+   Mojahid নিজে লাইভ দোলা চেয়েছেন। */
+let _sway={raf:0,items:[],inView:true,io:null};
+function swayTransform(it,t){const per=it.per*1000,ph=it.phase;
+ const gust=.78+.34*Math.sin(t/4600+ph*1.3)+.12*Math.sin(t/1730+ph);
+ const a=Math.sin(2*Math.PI*t/per+ph),b=Math.sin(2*Math.PI*t/per+ph-.65);
+ return {ang:it.amp*gust*a,drift:it.tx*gust*b,
+  flut:.8*Math.sin(2*Math.PI*t/(it.fper*1000)+ph*2.1),
+  lift:1.6*Math.sin(2*Math.PI*t/(it.fper*1000)+ph*2.1+1.2)}}
+function swayCollect(){const ws=document.querySelectorAll?
+ [...document.querySelectorAll('.hwrap')]:[];
+ _sway.items=ws.map((w,i)=>{const cs=getComputedStyle(w);
+  const gv=(n,d)=>{const v=parseFloat(cs.getPropertyValue(n));return isFinite(v)?v:d};
+  return {w,c:w.querySelector('.hcard'),amp:gv('--amp',5),per:gv('--dur',4),
+   tx:gv('--tx',7),fper:gv('--fdur',3),phase:i*1.73,
+   tilt:(i%2?1.1:-1.1)}}).filter(x=>x.c);
+ return _sway.items}
+function swayFrame(t){_sway.raf=0;
+ if(document.hidden||!_sway.inView||!_sway.items.length)return;
+ for(const it of _sway.items){
+  if(_hd&&_hd.on&&_hd.c===it.c)continue;
+  if(!it.w.isConnected)continue;
+  const s=swayTransform(it,t);
+  it.w.style.transform='rotate('+s.ang.toFixed(2)+'deg) translateX('+s.drift.toFixed(1)+'px)';
+  it.c.style.transform='rotate('+(it.tilt+s.flut).toFixed(2)+'deg) translateY('+s.lift.toFixed(1)+'px)'}
+ _sway.raf=requestAnimationFrame(swayFrame)}
+function swayStart(){try{
+ if(typeof requestAnimationFrame!=='function')return;
+ swayCollect();if(!_sway.items.length)return;
+ const hang=document.getElementById('hang');
+ if(hang&&typeof IntersectionObserver==='function'&&!_sway.io){
+  _sway.io=new IntersectionObserver(es=>{_sway.inView=es.some(e=>e.isIntersecting);
+   if(_sway.inView&&!_sway.raf)_sway.raf=requestAnimationFrame(swayFrame)});
+  _sway.io.observe(hang)}
+ if(!_sway.raf&&!document.hidden)_sway.raf=requestAnimationFrame(swayFrame);
+}catch(e){}}
+try{document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden)swayStart()})}catch(e){}
+
+/* ===== v14: 🧮 পদভিত্তিক ক্যালকুলেটর ===== */
+const CALC_NOTES={ta:'tn',wfee:'wnote',pa:'pnote',ra:'rnote',hf:'hfnote',
+ ha:'hn2',ba:'bn2',jr:'jn',jx:'jn',jd:'jn',spa:'jn',sba:'sbnote',
+ amtshv:'amtshn'};
+let _calc={target:null,note:null,rows:[],expr:'',used:false};
+function calcNorm(s){return String(s==null?'':s)
+ .replace(/[০-৯]/g,d=>'0123456789'['০১২৩৪৫৬৭৮৯'.indexOf(d)])
+ .replace(/,/g,'').replace(/×/g,'*').replace(/÷/g,'/')
+ .replace(/−/g,'-').replace(/\s+/g,'')}
+function calcEval(expr){const s=calcNorm(expr);if(!s)throw new Error('empty');
+ let i=0;const peek=()=>s[i];
+ function num(){const m=/^\d*\.?\d+/.exec(s.slice(i));if(!m)throw new Error('bad');
+  i+=m[0].length;let v=parseFloat(m[0]);
+  while(peek()==='%'){i++;v/=100}return v}
+ function factor(){if(peek()==='('){i++;const v=expr_();
+   if(peek()!==')')throw new Error('bad');i++;
+   let r=v;while(peek()==='%'){i++;r/=100}return r}
+  if(peek()==='-'){i++;return -factor()}
+  if(peek()==='+'){i++;return factor()}return num()}
+ function term(){let v=factor();
+  while(peek()==='*'||peek()==='/'){const op=s[i++];const r=factor();
+   if(op==='/'&&r===0)throw new Error('zero');v=op==='*'?v*r:v/r}return v}
+ function expr_(){let v=term();
+  while(peek()==='+'||peek()==='-'){const op=s[i++];const r=term();
+   v=op==='+'?v+r:v-r}return v}
+ const v=expr_();if(i!==s.length||!isFinite(v))throw new Error('bad');
+ return Math.round(v*100)/100}
+function calcRowsTotal(rows){let tot=0,valid=0,bad=false;
+ for(const r of rows){if(!String(r.expr||'').trim())continue;
+  try{tot+=calcEval(r.expr);valid++}catch(e){bad=true}}
+ return {tot:Math.round(tot*100)/100,valid,bad}}
+function calcBreakdown(rows){const parts=[];
+ rows.forEach((r,i)=>{if(!String(r.expr||'').trim())return;
+  let v;try{v=calcEval(r.expr)}catch(e){return}
+  parts.push((String(r.name||'').trim()||('পদ '+(i+1)))+' '+bn(v))});
+ if(!parts.length)return '';
+ const t=calcRowsTotal(rows).tot;
+ return parts.join(' + ')+' = '+bn(t)}
+function calcEnsure(){let sh=document.getElementById('calcsh');
+ if(sh)return sh;sh=document.createElement('div');sh.id='calcsh';
+ sh.innerHTML='<div id="calcpn"></div>';
+ sh.addEventListener('click',e=>{if(e.target===sh)calcClose()});
+ document.body.appendChild(sh);return sh}
+function calcOpen(targetId,noteId){
+ const _sh=document.getElementById('calcsh'),_pn=document.getElementById('calcpn');
+ if(_sh&&_sh.classList.contains('on')&&_pn&&document.getElementById('amtshv')){
+  _calc.prevHtml=_pn.innerHTML;_calc.prevVals={};
+  _pn.querySelectorAll('input,select').forEach(el=>{if(el.id)_calc.prevVals[el.id]=el.value})}
+ _calc.target=targetId;
+ _calc.note=noteId||CALC_NOTES[targetId]||null;_calc.expr='';
+ const demo=document.title&&document.title.includes('ডেমো');
+ if(demo&&!_calc.used){_calc.rows=[{name:'চাল',expr:'500'},
+   {name:'তেল',expr:'300'},{name:'ডিম',expr:'120'}]}
+ else if(!_calc.rows.length)_calc.rows=[{name:'',expr:''},{name:'',expr:''}];
+ _calc.used=true;calcEnsure().classList.add('on');calcDraw()}
+function calcClose(){const sh=document.getElementById('calcsh');
+ if(_calc.prevHtml){const pn=document.getElementById('calcpn');
+  pn.innerHTML=_calc.prevHtml;
+  Object.keys(_calc.prevVals||{}).forEach(id=>{const el=document.getElementById(id);
+   if(el)el.value=_calc.prevVals[id]});
+  _calc.prevHtml=null;_calc.prevVals=null;calcEnhance(pn);return}
+ if(sh)sh.classList.remove('on')}
+function calcDraw(){const pn=document.getElementById('calcpn');if(!pn)return;
+ pn.innerHTML='<h1>🧮 ক্যালকুলেটর</h1>'
+ +'<p class="l">পদের নাম আর টাকা লিখুন — মোট নিজে থেকে হবে। টাকার ঘরে '
+ +'৫০০+৩০০ বা ২×১৫০-এর মতো হিসাবও লেখা যাবে।</p>'
+ +'<div id="calcrows">'+_calc.rows.map((r,i)=>
+  '<div class="calcrow"><input class="cname" placeholder="পদের নাম (যেমন: চাল)" value="'
+  +esc(r.name)+'" oninput="calcRow('+i+',\'name\',this.value)">'
+  +'<input class="camt" inputmode="decimal" placeholder="টাকা" value="'
+  +esc(r.expr)+'" oninput="calcRow('+i+',\'expr\',this.value)">'
+  +'<button type="button" class="cdel" aria-label="পদ মুছুন" onclick="calcDel('+i+')">✕</button></div>').join('')
+ +'</div><button type="button" class="g" style="width:100%;margin-top:10px" onclick="calcAdd()">＋ আরও পদ যোগ করুন</button>'
+ +'<input id="calcexpr" placeholder="আলাদা হিসাব: ৫০০+৩০০×২" value="'+esc(_calc.expr)
+ +'" oninput="_calc.expr=this.value;calcRecalc()">'
+ +'<div class="calckeys">'+['7','8','9','÷','⌫','4','5','6','×','(',
+   '1','2','3','−',')','0','.','%','+','='].map(k=>
+  '<button type="button" class="'+(k==='='?'eq':'')+'" onclick="calcKey(\''+k+'\')">'+k+'</button>').join('')
+ +'</div><div id="calcmsg"></div><div id="calctot"><span>মোট</span><b id="calctotv">৳০</b></div>'
+ +'<div class="tabs"><button type="button" class="g" onclick="calcClose()">বাতিল</button>'
+ +'<button type="button" onclick="calcApply()">মোট টাকা বসাও</button></div>';
+ calcRecalc()}
+function calcRow(i,k,v){if(_calc.rows[i])_calc.rows[i][k]=v;calcRecalc()}
+function calcAdd(){_calc.rows.push({name:'',expr:''});calcDraw();
+ const ns=document.querySelectorAll('#calcrows .cname');
+ if(ns.length)ns[ns.length-1].focus()}
+function calcDel(i){_calc.rows.splice(i,1);
+ if(!_calc.rows.length)_calc.rows=[{name:'',expr:''}];calcDraw()}
+function calcKey(k){const e=document.getElementById('calcexpr');if(!e)return;
+ if(k==='⌫')_calc.expr=_calc.expr.slice(0,-1);
+ else if(k==='='){try{const v=calcEval(_calc.expr);
+   _calc.rows.push({name:'',expr:String(v)});_calc.expr='';calcDraw();return}
+  catch(err){calcMsg('⚠ হিসাবটা ঠিকমতো লিখুন');return}}
+ else _calc.expr+=k;
+ e.value=_calc.expr;calcRecalc()}
+function calcMsg(t){const m=document.getElementById('calcmsg');if(m)m.textContent=t}
+function calcTotal(){const r=calcRowsTotal(_calc.rows);
+ let tot=r.tot,valid=r.valid,bad=r.bad;
+ if(String(_calc.expr||'').trim()){try{tot+=calcEval(_calc.expr);valid++}
+  catch(e){bad=true}}
+ return {tot:Math.round(tot*100)/100,valid,bad}}
+function calcRecalc(){const t=calcTotal(),el=document.getElementById('calctotv');
+ if(el)el.textContent=tk(t.tot);
+ calcMsg(t.bad?'⚠ কোনো ঘরে হিসাব ভুল আছে, ঠিক করুন':'');return t}
+function calcApply(){const t=calcRecalc();
+ if(t.bad){calcMsg('⚠ হিসাব ভুল আছে, আগে ঠিক করুন');return false}
+ if(!t.valid){calcMsg('⚠ আগে টাকা লিখুন');return false}
+ if(t.tot<0){calcMsg('⚠ মোট টাকা মাইনাস হতে পারবে না');return false}
+ const inp=document.getElementById(_calc.target);if(!inp){calcClose();return false}
+ inp.value=String(t.tot);
+ try{inp.dispatchEvent(new Event('input',{bubbles:true}));
+  inp.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}
+ const bd=calcBreakdown(_calc.rows);
+ const nt=_calc.note?document.getElementById(_calc.note):null;
+ if(bd&&nt&&!nt.value.includes(bd))
+  nt.value=nt.value.trim()?nt.value.trim()+' · '+bd:bd;
+ calcClose();toast('🧮 মোট '+tk(t.tot)+' বসানো হয়েছে');return true}
+function calcEnhance(root){try{
+ const scope=root&&root.querySelectorAll?root:document;
+ scope.querySelectorAll('input[id]').forEach(inp=>{
+  if(!(inp.id in CALC_NOTES)||inp.dataset.calc)return;
+  inp.dataset.calc='1';
+  const wrap=document.createElement('span');wrap.className='amtrow';
+  inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+  const b=document.createElement('button');b.type='button';b.className='calcbtn';
+  b.textContent='🧮';b.setAttribute('aria-label','ক্যালকুলেটর');
+  b.onclick=()=>calcOpen(inp.id,CALC_NOTES[inp.id]);wrap.appendChild(b)});
+}catch(e){}}
+function calcInit(){calcEnhance(document);
+ try{new MutationObserver(()=>calcEnhance(document))
+  .observe(document.body,{childList:true,subtree:true})}catch(e){}}
+/* prompt-এর বদলে শিট: ফি/মাসিক টাকা/চার্জ — ক্যালকুলেটরসহ */
+let _amtCb=null;
+function amtSheet(title,val,cb,extra){_amtCb=cb;const sh=calcEnsure();
+ sh.classList.add('on');
+ document.getElementById('calcpn').innerHTML='<h1>'+esc(title)+'</h1>'
+ +'<input id="amtshv" type="number" inputmode="decimal" value="'+esc(val==null?'':val)+'">'
+ +(extra||'')+'<input id="amtshn" placeholder="নোট (ঐচ্ছিক)">'
+ +'<div class="tabs"><button type="button" class="g" onclick="calcClose()">বাতিল</button>'
+ +'<button type="button" onclick="amtSheetSave()">সেভ করুন</button></div>';
+ calcEnhance(document.getElementById('calcpn'))}
+function amtSheetSave(){const v=+$('amtshv').value,n=$('amtshn').value.trim();
+ _calc.prevHtml=null;calcClose();if(_amtCb)_amtCb(v,n)}
+function editFee(){amtSheet('নতুন মাসিক বিল (টাকা)',cw.fee,(v,n)=>{
+ if(v>0){cw.fee=Math.round(v);
+  if(n)cw.note=cw.note?cw.note+' · '+n:n;save();wr();wd()}})}
+function hpEdit(){amtSheet('প্রতি মাসে কত টাকা (নিয়মিত না হলে 0)',ch.fee||0,(v,n)=>{
+ const d=+$('amtshday').value;ch.fee=Math.round(v)||0;ch.day=Math.round(d)||0;
+ if(n)ch.note=ch.note?ch.note+' · '+n:n;save();hpR();hpDraw()},
+ '<input id="amtshday" type="number" inputmode="numeric" placeholder="মাসের কত তারিখে (না থাকলে 0)" value="'+(ch.day||0)+'">')}
+function chgSet(){const c=CH();
+ amtSheet('বিকাশ চার্জ কত টাকা?',c.r,(v)=>{
+  const m=$('amtshmode').value;S.set={m:m,r:v||c.r};save();fee()},
+ '<select id="amtshmode"><option value="k"'+(c.m==='k'?' selected':'')
+ +'>প্রতি ১,০০০ টাকায় এই চার্জ</option><option value="f"'
+ +(c.m==='f'?' selected':'')+'>প্রতিবার একবারে (ফ্ল্যাট)</option></select>')}
+
+boot();persist();lbShow();reg();calcInit();swayStart();
 </script>
 </body>
 </html>
