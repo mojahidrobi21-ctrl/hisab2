@@ -195,7 +195,7 @@ body{background:radial-gradient(640px 340px at 108% -4%,rgba(255,190,140,.35),tr
 :root[data-hisab-theme="govir"] .settle.hot,:root[data-hisab-theme="royal"] .settle.hot{background:rgba(37,201,141,.16)}
 :root[data-hisab-theme="govir"] .settle.hot span,:root[data-hisab-theme="royal"] .settle.hot span{color:#5eeab4}}
 
-/* ===== v3: বাতাসে দোলা + আরও প্রিমিয়াম + দোকান বাকি ===== */
+/* ===== v3: বাতাসে দোলা + আরও প্রিমিয়াম + দেনা-পাওনা ===== */
 body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(50px)}
 body::before{width:340px;height:340px;top:-110px;right:-90px;background:radial-gradient(circle,rgba(255,183,120,.5),transparent 68%);animation:blob 17s ease-in-out infinite alternate}
 body::after{width:380px;height:380px;bottom:-150px;left:-130px;background:radial-gradient(circle,rgba(64,205,160,.42),transparent 68%);animation:blob 21s ease-in-out infinite alternate-reverse}
@@ -226,11 +226,11 @@ body::after{width:380px;height:380px;bottom:-150px;left:-130px;background:radial
  100%{transform:rotate(calc(var(--amp,1.4deg)*-.4))}}
 /* ট্যাব বদলালে হালকা ওঠা */
 .tabin{animation:fadeUp .32s ease both}
-/* আমানত হোমে দোকান বাকি সারি */
+/* আমানত হোমে দেনা-পাওনা সারি */
 .shoprow{cursor:pointer;background:#fdf0e4!important;border-color:rgba(194,84,10,.22)!important;color:var(--mu)}
 .shoprow b{color:var(--out)!important}
 .shoprow:active{transform:scale(.99)}
-/* দোকান বাকি সেকশন */
+/* দেনা-পাওনা সেকশন */
 .sbhd{margin:2px 2px 10px}
 .sbhd h2{margin:0;font-size:23px;font-weight:850;letter-spacing:-.4px}
 .sbhd p{margin:2px 0 0;font-size:13.5px;color:var(--mu);font-weight:600}
@@ -597,6 +597,27 @@ label>.amtrow{margin-top:6px}
 .calckeys button.eq{background:#171713;color:#fff}
 #calcexpr{margin-top:10px;background:#fff;text-align:right;font-size:18px}
 #calcmsg{color:#c0392b;font-size:13.5px;min-height:19px;margin-top:6px}
+
+/* ===== v16: দেনা-পাওনা দুই দিক ===== */
+.shoprow{background:#f4f2ec!important;border-color:var(--bd)!important;color:var(--tx)}
+.shoprow b{color:var(--tx)!important;font-size:14px}
+.sbboxes{display:flex;gap:8px;margin-top:10px}
+.sbbox{flex:1;border-radius:16px;padding:12px 14px;min-width:0}
+.sbbox small{display:block;font-size:13px;font-weight:700;color:var(--tx)}
+.sbbox b{display:block;font-size:23px;font-weight:850;margin-top:2px;overflow-wrap:anywhere}
+.sbbox.dena{background:var(--peachbg)} .sbbox.dena b{color:var(--out)}
+.sbbox.paona{background:var(--mintbg)} .sbbox.paona b{color:var(--minttx)}
+.sbnet{margin-top:9px;font-weight:750;color:var(--tx)}
+.sbfilter{display:flex;gap:6px;margin-top:12px}
+.sbfilter button{flex:1;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:none;padding:10px 6px;border-radius:999px;font-weight:700}
+.sbfilter button.on{background:var(--pr);color:#ffffff;border-color:var(--pr)}
+.sbgroup{margin:16px 2px 8px;font-weight:850;font-size:15.5px}
+.sbamt.paona{color:var(--minttx)}
+.sbrem.paona{background:var(--mintbg);border-color:color-mix(in srgb,var(--minttx) 30%,transparent)}
+.sbrem.paona .amt{color:var(--minttx)}
+.sbchoice{display:block;width:100%;text-align:left;margin-top:12px;padding:18px;border-radius:18px;background:var(--card);color:var(--tx);border:1.5px solid var(--bd);box-shadow:none;font-size:19px;font-weight:800}
+.sbchoice small{display:block;color:var(--mu);font-size:13.5px;font-weight:600;margin-top:4px;line-height:1.5}
+.sbchoice.dena{background:var(--peachbg)} .sbchoice.paona{background:var(--mintbg)}
 </style>
 </head>
 <body>
@@ -604,7 +625,7 @@ label>.amtrow{margin-top:6px}
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
-<div class="row"><div>ব্যক্তি<b id="cnt">০</b></div><div>আজ জমা<b id="tin">৳০</b></div><div>আজ উত্তোলন<b id="tout">৳০</b></div></div><div class="row"><div>ফেরত বাকি (ঋণ ও আমার নেওয়া)<b id="tloan">৳০</b></div></div><div class="row"><div class="shoprow" onclick="goSb()">🏪 দোকানে বাকি (আমি দেনা আছি) ›<b id="tshop">৳০</b></div></div><button class="wshare" onclick="shareSummary()">📤 মোট হিসাবের PNG শেয়ার</button></div>
+<div class="row"><div>ব্যক্তি<b id="cnt">০</b></div><div>আজ জমা<b id="tin">৳০</b></div><div>আজ উত্তোলন<b id="tout">৳০</b></div></div><div class="row"><div>ফেরত বাকি (ঋণ ও আমার নেওয়া)<b id="tloan">৳০</b></div></div><div class="row"><div class="shoprow" onclick="goSb()">🤝 দেনা-পাওনা ›<b id="tshop">আমি দেব ৳০ · আমি পাব ৳০</b></div></div><button class="wshare" onclick="shareSummary()">📤 মোট হিসাবের PNG শেয়ার</button></div>
 <button class="secshare" onclick="secShareOpen('dep')">📤 আমানত — ৭ দিনের হিসাব শেয়ার</button>
 <div id="hang" class="hang"></div>
 <div id="settle" class="settle"><b>✅ শোধ হয়েছে</b><span>কার্ড টেনে এখানে ফেলুন — ফেললেই হিসাবের পেজ খুলবে, নিজে থেকে কিছু মুছবে না</span></div>
@@ -616,7 +637,7 @@ label>.amtrow{margin-top:6px}
 <button class="secshare" onclick="secShareOpen('wf')">📤 মাসিক বিল — ৭ দিনের হিসাব শেয়ার</button><div id="wwarn"></div><div class="chips" id="wch"></div><div id="wl"></div></div>
 <div id="bk" style="display:none"><div class="hero" id="bkh"></div><button class="secshare" onclick="secShareOpen('bk')">📤 জমা-খরচ — ৭ দিনের হিসাব শেয়ার</button><div id="bkl"></div></div>
 <div id="sp" style="display:none"><div class="hero" id="sph"></div><button class="secshare" onclick="secShareOpen('sp')">📤 দোকান — ৭ দিনের হিসাব শেয়ার</button><input id="spq" placeholder="🔍 কাস্টমার খুঁজুন" oninput="spR()"><div id="spl"></div></div>
-<div id="sb" style="display:none"><div class="sbhd"><h2>🏪 দোকান বাকি</h2><p>আমি যাদের কাছে বাকি আছি — দোকান বা মানুষ</p></div><div class="hero" id="sbhero"></div><button class="secshare" onclick="secShareOpen('sb')">📤 দোকান বাকি — ৭ দিনের হিসাব শেয়ার</button><input id="sbq" placeholder="🔍 দোকান / নাম দিয়ে খুঁজুন" oninput="sbR()"><div id="sbl"></div></div>
+<div id="sb" style="display:none"><div class="sbhd"><h2>🤝 দেনা-পাওনা</h2><p>আমি যাদের দেব, আর যাদের কাছে পাব — দোকান বা মানুষ</p></div><div class="hero" id="sbhero"></div><button class="secshare" onclick="secShareOpen('sb')">📤 দেনা-পাওনা — ৭ দিনের হিসাব শেয়ার</button><input id="sbq" placeholder="🔍 দোকান / মানুষের নাম দিয়ে খুঁজুন" oninput="sbR()"><div id="sbl"></div></div>
 <div id="hp" style="display:none"><div class="mn"><button class="g" onclick="hpMv(-1)">‹</button><b id="hpm"></b><button class="g" onclick="hpMv(1)">›</button></div><div class="hero" id="hph"></div><button class="secshare" onclick="secShareOpen('hp')">📤 সহযোগিতা — ৭ দিনের হিসাব শেয়ার</button><div id="hpl"></div></div>
 <div id="toast" class="toast"></div>
 <button class="g fam" id="famchip" style="display:none" onclick="famOpen()">📤 পরিবারকে জানান</button>
@@ -645,7 +666,7 @@ function render(){
  document.getElementById('tot').textContent=tk(S.people.reduce((s,p)=>s+bal(p),0));
  document.getElementById('cnt').textContent=bn(S.people.length);$('tloan').textContent=tk(S.people.reduce((a,p)=>a+oweP(p),0));
  document.getElementById('tin').textContent=tk(tin);document.getElementById('tout').textContent=tk(tout);
- document.getElementById('depsub').innerHTML='<b>'+tk(S.people.reduce((s,p)=>s+bal(p),0))+'</b> আমানত · <b>'+tk(S.people.reduce((a,p)=>a+oweP(p),0))+'</b> ফেরত বাকি · <b>'+bn(S.people.length)+'</b> জন';$('tshop').textContent=tk(sbTot());hangRender(ps);
+ document.getElementById('depsub').innerHTML='<b>'+tk(S.people.reduce((s,p)=>s+bal(p),0))+'</b> আমানত · <b>'+tk(S.people.reduce((a,p)=>a+oweP(p),0))+'</b> ফেরত বাকি · <b>'+bn(S.people.length)+'</b> জন';$('tshop').textContent='আমি দেব '+tk(sbTotD())+' · আমি পাব '+tk(sbTotP());hangRender(ps);
  
  document.getElementById('list').innerHTML=ps.map(p=>{const l=p.tx[p.tx.length-1];
  return `<div class="card" onclick="openP(${p.id})"><span class="av" style="--h:${(p.id*47)%360}">${esc((p.name||'?').trim().charAt(0))}</span><div class="cm"><div class="n">${esc(p.name)}</div><div class="s">${l?'সর্বশেষ: '+fd(l.d):'লেনদেন নেই'}${oweP(p)?' · ঋণ বাইরে '+tk(oweP(p)):''}</div></div><div class="amt">${tk(bal(p))}</div><button class="g shr" aria-label="PNG শেয়ার" onclick="event.stopPropagation();sharePerson(${p.id})">📤</button></div>`}).join('')||'<p style="color:var(--mu);text-align:center;margin-top:30px">কাউকে পাওয়া যায়নি</p>';
@@ -915,7 +936,7 @@ function flat(){const m=new Map(),T1={d:'জমা',w:'উত্তোলন',l:
  S.people.forEach(p=>{A(p.id,'ব্যক্তি: '+p.name);(p.tx||[]).forEach(x=>A(x.id,'💰 '+p.name+' · '+(T1[x.t]||x.t)+(x.who?' '+x.who:'')+' '+tk(x.a),x.d))});
  S.wifi.forEach(c=>{A(c.id,'গ্রাহক: '+c.name);(c.pays||[]).forEach(x=>A(x.id,'📶 '+c.name+' · বিল '+tk(x.a),x.d))});
  S.bk.forEach(b=>{A(b.id,'খাতা: '+b.name);(b.tx||[]).forEach(x=>A(x.id,'📒 '+b.name+' · '+(T2[x.t]||x.t)+(x.why?' '+x.why:'')+' '+tk(x.a),x.d))});
- S.sp.forEach(c=>{A(c.id,'কাস্টমার: '+c.name);(c.jobs||[]).forEach(x=>A(x.id,'🖨 '+c.name+' · '+x.item+' '+tk(x.a),x.d));(c.pays||[]).forEach(x=>A(x.id,'🖨 '+c.name+' · টাকা পেলাম '+tk(x.a),x.d))});S.hp.forEach(c=>{A(c.id,'ব্যক্তি: '+c.name);(c.gives||[]).forEach(x=>A(x.id,'🤲 '+c.name+' · দিলাম '+tk(x.a),x.d))});(S.shopBaki||[]).forEach(s=>{A(s.id,'🏪 দোকান বাকি: '+s.name);(s.tx||[]).forEach(x=>A(x.id,'🏪 '+s.name+' · '+(x.t==='p'?'পরিশোধ দিলাম':'বাকি নিলাম')+' '+tk(x.a),x.d))});return m}
+ S.sp.forEach(c=>{A(c.id,'কাস্টমার: '+c.name);(c.jobs||[]).forEach(x=>A(x.id,'🖨 '+c.name+' · '+x.item+' '+tk(x.a),x.d));(c.pays||[]).forEach(x=>A(x.id,'🖨 '+c.name+' · টাকা পেলাম '+tk(x.a),x.d))});S.hp.forEach(c=>{A(c.id,'ব্যক্তি: '+c.name);(c.gives||[]).forEach(x=>A(x.id,'🤲 '+c.name+' · দিলাম '+tk(x.a),x.d))});(S.shopBaki||[]).forEach(s=>{A(s.id,'🤝 দেনা-পাওনা ('+(sbIsP(s)?'আমি পাব':'আমি দেব')+'): '+s.name);(s.tx||[]).forEach(x=>A(x.id,'🤝 '+s.name+' · '+sbTxLbl(s,x.t)+' '+tk(x.a),x.d))});return m}
 function noteAdded(bf){const af=flat(),L=[];af.forEach((v,id)=>{if(!bf.has(id))L.push({id,t:v.t,d:v.d})});if(L.length){window.lastAdded=L;$('addedb').style.display=''}}
 function applyDels(){const D=new Set(S.dels||[]),F=a=>(a||[]).filter(x=>!D.has(x.id));S.people=F(S.people);S.people.forEach(p=>p.tx=F(p.tx));S.wifi=F(S.wifi);S.wifi.forEach(c=>c.pays=F(c.pays));S.bk=F(S.bk);S.bk.forEach(b=>b.tx=F(b.tx));S.sp=F(S.sp);S.sp.forEach(c=>{c.jobs=F(c.jobs);c.pays=F(c.pays)});S.hp=F(S.hp);S.hp.forEach(c=>c.gives=F(c.gives));S.shopBaki=F(S.shopBaki||[]);S.shopBaki.forEach(s=>s.tx=F(s.tx))}
 function showAdded(){const L=window.lastAdded||[];if(!L.length){toast('সিঙ্কে নতুন কিছু যুক্ত হয়নি');return}
@@ -1022,7 +1043,7 @@ function bkCopy(){const m=$('bm');try{navigator.clipboard.writeText(bjson()).the
 function rsFile(i){const f=i.files[0];if(f)f.text().then(rsText)}
 function mergeInto(d){S.keep=[...new Set([...(S.keep||[]),...(d.keep||[])])];const D=new Set([...(S.dels||[]),...(d.dels||[])]);S.dels=[...D].slice(-4000);const U=(a,b,f)=>{a=a||[];(b||[]).forEach(x=>{const y=a.find(z=>z.id===x.id);if(!y)a.push(x);else if(f)f(y,x)});return a},T=(a,b)=>U(a,b).sort((p,q)=>(p.d||'').localeCompare(q.d||'')||p.id-q.id);
  S.people=U(S.people,d.people,(y,x)=>{y.tx=T(y.tx,x.tx)});S.wifi=U(S.wifi,d.wifi,(y,x)=>{y.pays=U(y.pays,x.pays)});
- S.bk=U(S.bk,d.bk,(y,x)=>{y.tx=T(y.tx,x.tx)});S.sp=U(S.sp,d.sp,(y,x)=>{y.jobs=T(y.jobs,x.jobs);y.pays=T(y.pays,x.pays)});S.hp=U(S.hp,d.hp,(y,x)=>{y.gives=T(y.gives,x.gives)});S.shopBaki=U(S.shopBaki,d.shopBaki,(y,x)=>{y.tx=T(y.tx,x.tx)});
+ S.bk=U(S.bk,d.bk,(y,x)=>{y.tx=T(y.tx,x.tx)});S.sp=U(S.sp,d.sp,(y,x)=>{y.jobs=T(y.jobs,x.jobs);y.pays=T(y.pays,x.pays)});S.hp=U(S.hp,d.hp,(y,x)=>{y.gives=T(y.gives,x.gives)});S.shopBaki=U(S.shopBaki,d.shopBaki,(y,x)=>{y.tx=T(y.tx,x.tx);if(x.dir)y.dir=x.dir});
  S.rates=Object.assign({},d.rates||{},S.rates||{});if(d.mods)S.mods=['dep','bk','sp','sb','hp','wf'].filter(k=>(S.mods||[]).includes(k)||d.mods.includes(k));
  const F=a=>(a||[]).filter(x=>!D.has(x.id));S.people=F(S.people);S.people.forEach(p=>p.tx=F(p.tx));S.wifi=F(S.wifi);S.wifi.forEach(c=>c.pays=F(c.pays));S.bk=F(S.bk);S.bk.forEach(b=>b.tx=F(b.tx));S.sp=F(S.sp);S.sp.forEach(c=>{c.jobs=F(c.jobs);c.pays=F(c.pays)});S.hp=F(S.hp);S.hp.forEach(c=>c.gives=F(c.gives));S.shopBaki=F(S.shopBaki||[]);S.shopBaki.forEach(s=>s.tx=F(s.tx))}
 function rsText(t,mg){try{const d=JSON.parse(t);if(!d||!Array.isArray(d.people))throw 0;if(mg===undefined)mg=!!(($('bmg')&&$('bmg').checked)||($('tmg')&&$('tmg').checked));const tg=d._tg;delete d._tg;if(!confirm((mg?'দুই হিসাব মিলিয়ে নেওয়া হবে, কিছু মুছবে না।':'বর্তমান তথ্য মুছে ব্যাকআপের তথ্য বসবে।')+(tg&&tg.token?' টেলিগ্রামও নিজে যুক্ত হবে।':'')+' ঠিক আছে?'))return;if(tg&&tg.token&&tg.chat){localStorage.setItem('amanot_tg',JSON.stringify(Object.assign({},TG(),{token:tg.token,chat:tg.chat,off:tg.off})));cs('🤖 টেলিগ্রাম যুক্ত হয়েছে')}if(mg){normS();mergeInto(d)}else{d.wifi=d.wifi||[];S=d}normS();save();closeS();buildTabs();renderAll()}catch(e){($('bm')||$('tm')||{}).textContent='⚠ ব্যাকআপটি ঠিক নেই'}}
@@ -1031,12 +1052,12 @@ function rsText(t,mg){try{const d=JSON.parse(t);if(!d||!Array.isArray(d.people))
 const MODS={dep:{i:'💰',n:'আমানত',d:'অন্যের টাকা জমা রাখা, ঋণ, বিকাশ চার্জ',f:'＋ নতুন ব্যক্তি'},
  bk:{i:'📒',n:'জমা-খরচ',d:'নিজের বা সংসারের হিসাব। কিসের জন্য খরচ, ছবিসহ',f:'＋ নতুন খাতা'},
  sp:{i:'🖨',n:'দোকান',d:'প্রেস বা দোকানের বিল: মাপ × রেট, বাকি-পাওনা',f:'＋ নতুন কাস্টমার'},
- sb:{i:'🏪',n:'দোকান বাকি',d:'দোকান/মানুষের কাছে আমার বাকি — কত দেনা আছি, পরিশোধের হিসাব',f:'＋ নতুন বাকি'},
+ sb:{i:'🤝',n:'দেনা-পাওনা',d:'আমি যাদের দেব আর যাদের কাছে পাব — দেনা ও পাওনার হিসাব',f:'＋ নতুন দেনা-পাওনা'},
  wf:{i:'📶',n:'মাসিক বিল',d:'ওয়াইফাই বা ভাড়ার মাসিক আদায়',f:'＋ নতুন গ্রাহক'},
  hp:{i:'🤲',n:'সহযোগিতা',d:'ফুপু বা আত্মীয়কে মাসিক টাকা দেওয়া ও অন্য সাহায্যের হিসাব',f:'＋ নতুন ব্যক্তি'}};
 const ym0=()=>today().slice(0,7);
 function tomb(...ids){S.dels=S.dels||[];ids.forEach(i=>{if(!S.dels.includes(i))S.dels.push(i)})}
-function normS(){S.dels=S.dels||[];S.keep=S.keep||[];S.people=S.people||[];S.wifi=S.wifi||[];S.bk=S.bk||[];S.sp=S.sp||[];S.hp=S.hp||[];S.shopBaki=S.shopBaki||[];S.shopBaki.forEach(s=>s.tx=s.tx||[]);if(!S.seenSb){S.seenSb=1;if(S.mods&&!S.mods.includes('sb'))S.mods=['dep','bk','sp','sb','hp','wf'].filter(k=>S.mods.includes(k)||k==='sb')}S.rates=S.rates||{};if(!S.mods&&(S.people.length||S.wifi.length))S.mods=['dep','wf'];if(!S.seenHp){S.seenHp=1;if(S.mods&&!S.mods.includes('hp'))S.mods=['dep','bk','sp','sb','hp','wf'].filter(k=>S.mods.includes(k)||k==='hp')}}
+function normS(){S.dels=S.dels||[];S.keep=S.keep||[];S.people=S.people||[];S.wifi=S.wifi||[];S.bk=S.bk||[];S.sp=S.sp||[];S.hp=S.hp||[];S.shopBaki=S.shopBaki||[];S.shopBaki.forEach(s=>{s.tx=s.tx||[];if(s.dir&&s.dir!=='paona')delete s.dir});if(!S.seenSb){S.seenSb=1;if(S.mods&&!S.mods.includes('sb'))S.mods=['dep','bk','sp','sb','hp','wf'].filter(k=>S.mods.includes(k)||k==='sb')}S.rates=S.rates||{};if(!S.mods&&(S.people.length||S.wifi.length))S.mods=['dep','wf'];if(!S.seenHp){S.seenHp=1;if(S.mods&&!S.mods.includes('hp'))S.mods=['dep','bk','sp','sb','hp','wf'].filter(k=>S.mods.includes(k)||k==='hp')}}
 function buildTabs(){const m=S.mods||['bk'];if(!m.includes(tb))tb=m[0];
  $('seg').innerHTML=m.map(k=>`<button class="${k===tb?'on':''}" onclick="tab('${k}')">${MODS[k].i} ${MODS[k].n}</button>`).join('');
  ['dep','wf','bk','sp','sb','hp'].forEach(k=>$(k).style.display=(k===tb&&m.includes(k))?'':'none');$('fab').textContent=MODS[tb].f}
@@ -1289,104 +1310,152 @@ document.addEventListener('click',e=>{if(_hSuppressClick&&e.target.closest&&e.ta
  e.stopPropagation();e.preventDefault()}},true);
 function goSb(){if(S.mods&&!S.mods.includes('sb')){S.mods=['dep','bk','sp','sb','hp','wf'].filter(k=>S.mods.includes(k)||k==='sb');save();buildTabs()}tab('sb');sbR()}
 const sbRem=s=>(s.tx||[]).reduce((a,x)=>a+(x.t==='p'?-x.a:x.a),0);
-const sbTot=()=>(S.shopBaki||[]).reduce((a,s)=>a+Math.max(sbRem(s),0),0);
+const sbDir=s=>s&&s.dir==='paona'?'paona':'dena';
+const sbIsP=s=>sbDir(s)==='paona';
+const sbTotD=()=>(S.shopBaki||[]).filter(s=>!sbIsP(s)).reduce((a,s)=>a+Math.max(sbRem(s),0),0);
+const sbTotP=()=>(S.shopBaki||[]).filter(s=>sbIsP(s)).reduce((a,s)=>a+Math.max(sbRem(s),0),0);
+const sbTot=()=>sbTotD();
+const sbNet=()=>sbTotP()-sbTotD();
+let _sbFilter='all',_sbNewDir='dena';
+function sbFilter(f){_sbFilter=f;sbR()}
+const sbTxLbl=(s,t)=>sbIsP(s)?(t==='p'?'টাকা ফেরত পেলাম':'ধার দিলাম'):(t==='p'?'পরিশোধ দিলাম':'বাকি নিলাম');
 const sbFind=id=>(S.shopBaki||[]).find(s=>s.id===id);
 let _sbLast=0;
 const sbUid=()=>{let id=Math.max(Date.now(),_sbLast+1);const used=new Set();(S.shopBaki||[]).forEach(s=>{used.add(s.id);(s.tx||[]).forEach(x=>used.add(x.id))});while(used.has(id))id++;_sbLast=id;return id};
-function sbCard(s){const r=sbRem(s),l=(s.tx||[])[s.tx.length-1];
+function sbCard(s){const r=sbRem(s),l=(s.tx||[])[s.tx.length-1],p=sbIsP(s);
  return `<div class="card" onclick="sbOpen(${s.id})"><span class="av" style="--h:${(s.id*47)%360}">${esc((s.name||'?').trim().charAt(0))}</span>`
- +`<div class="cm"><div class="n">${esc(s.name)}</div><div class="s">${l?'সর্বশেষ: '+fd(l.d)+(l.note?' · '+esc(l.note):''):'লেনদেন নেই'}</div></div>`
- +(r>0?`<div class="amt sbamt">${tk(r)}</div>`:`<span class="hbadge mint">✅ শোধ</span>`)+`<button class="g shr" aria-label="PNG শেয়ার" onclick="event.stopPropagation();shareShop(${s.id})">📤</button></div>`}
+ +`<div class="cm"><div class="n">${esc(s.name)} <span class="hbadge ${p?'mint':'peach'}">${p?'আমি পাব':'আমি দেব'}</span></div><div class="s">${l?'সর্বশেষ: '+fd(l.d)+(l.note?' · '+esc(l.note):''):'লেনদেন নেই'}</div></div>`
+ +(r>0?`<div class="amt sbamt${p?' paona':''}">${tk(r)}</div>`:`<span class="hbadge mint">✅ শোধ</span>`)+`<button class="g shr" aria-label="PNG শেয়ার" onclick="event.stopPropagation();shareShop(${s.id})">📤</button></div>`}
 function sbR(){const el=$('sbl');if(!el)return;S.shopBaki=S.shopBaki||[];
- const act=S.shopBaki.filter(s=>sbRem(s)>0),done=S.shopBaki.filter(s=>sbRem(s)<=0);
- const mp=S.shopBaki.reduce((a,s)=>a+(s.tx||[]).filter(x=>x.t==='p'&&x.d&&x.d.slice(0,7)===today().slice(0,7)).reduce((b,x)=>b+x.a,0),0);
- $('sbhero').innerHTML='<small>🏪 মোট দোকান বাকি (আমি দেনা আছি)</small><b>'+tk(sbTot())+'</b>'
-  +'<div class="row"><div>বাকি আছে<b>'+bn(act.length)+' জায়গায়</b></div>'
-  +'<div>এই মাসে পরিশোধ<b>'+tk(mp)+'</b></div><div>শোধ হয়েছে<b>'+bn(done.length)+'</b></div></div>';
+ const all=S.shopBaki,act=all.filter(s=>sbRem(s)>0),done=all.filter(s=>sbRem(s)<=0);
+ const nd=act.filter(s=>!sbIsP(s)).length,np=act.filter(s=>sbIsP(s)).length,net=sbNet();
+ $('sbhero').innerHTML='<small>🤝 দেনা-পাওনা</small>'
+  +'<div class="sbboxes"><div class="sbbox dena"><small>আমি দেব (দেনা)</small><b>'+tk(sbTotD())+'</b></div>'
+  +'<div class="sbbox paona"><small>আমি পাব (পাওনা)</small><b>'+tk(sbTotP())+'</b></div></div>'
+  +'<div class="sbnet">সব মিলিয়ে '+(net>=0?'আমি পাব '+tk(net):'আমি দেব '+tk(-net))+'</div>'
+  +'<div class="row"><div>দেনা আছে<b>'+bn(nd)+' জায়গায়</b></div>'
+  +'<div>পাওনা আছে<b>'+bn(np)+' জায়গায়</b></div><div>শোধ হয়েছে<b>'+bn(done.length)+'</b></div></div>'
+  +'<div class="sbfilter">'
+  +[['all','সব'],['dena','আমি দেব'],['paona','আমি পাব']].map(([k,t])=>
+    '<button class="'+(_sbFilter===k?'on':'')+'" onclick="sbFilter(\''+k+'\')">'+t+'</button>').join('')
+  +'</div>';
  const q=($('sbq').value||'').trim();
- if(!S.shopBaki.length){el.innerHTML='<div class="sbempty"><span class="big-ic">🏪</span>'
-  +'<b>এখনো কোনো দোকান বাকি লেখা নেই</b><br>দোকান বা কারো কাছ থেকে বাকি নিলে এখানে লিখে রাখুন —<br>কত বাকি, কবে পরিশোধ দিলেন, সব মনে থাকবে।'
-  +'<br><button onclick="sbNew()">＋ নতুন বাকি লিখুন</button></div>';return}
- const f=a=>a.filter(s=>s.name.includes(q));
+ if(!all.length){el.innerHTML='<div class="sbempty"><span class="big-ic">🤝</span>'
+  +'<b>এখনো কোনো দেনা-পাওনা লেখা নেই</b><br>কারো কাছে বাকি থাকলে বা কাউকে ধার দিলে এখানে লিখে রাখুন —<br>আমি দেব আর আমি পাব, দুটোই মনে থাকবে।'
+  +'<br><button onclick="sbNew()">＋ নতুন দেনা-পাওনা লিখুন</button></div>';return}
+ const f=a=>a.filter(s=>s.name.includes(q)&&(_sbFilter==='all'||sbDir(s)===_sbFilter));
  const fa=f(act).sort((x,y)=>sbRem(y)-sbRem(x)),fdn=f(done);
- el.innerHTML=(fa.map(sbCard).join('')
+ const grp=(t,a)=>a.length?'<div class="sbgroup">'+t+'</div>'+a.map(sbCard).join(''):'';
+ const body=_sbFilter==='all'
+   ?grp('🔴 আমি দেব (দেনা)',fa.filter(s=>!sbIsP(s)))+grp('🟢 আমি পাব (পাওনা)',fa.filter(s=>sbIsP(s)))
+   :fa.map(sbCard).join('');
+ el.innerHTML=(body
   +(fdn.length?'<details class="sm sbset"><summary>✅ শোধ হয়েছে ('+bn(fdn.length)+')</summary>'
     +fdn.map(sbCard).join('')+'</details>':''))
   ||'<p style="color:var(--mu);text-align:center;margin-top:30px">কিছু পাওয়া যায়নি</p>'}
 function sbForm(title,inner,saveFn,saveLbl){show('<h1>'+title+'</h1>'+inner
  +'<div class="tabs"><button class="g" onclick="closeS()">বাতিল</button>'
  +'<button onclick="'+saveFn+'">'+saveLbl+'</button></div>')}
-function sbNew(){sbForm('🏪 নতুন দোকান বাকি',
- '<label>দোকান / মানুষের নাম<input id="sbn" placeholder="যেমন: মুদি দোকান, ফার্মেসি, করিম ভাই"></label>'
- +'<label>কত টাকা বাকি নিলাম<input id="sba" type="number" inputmode="decimal" placeholder="টাকার পরিমাণ"></label>'
+function sbNew(dir){
+ if(!dir){show('<h1>🤝 নতুন দেনা-পাওনা</h1><p class="l">কোনটা লিখবেন?</p>'
+  +'<button class="sbchoice dena" onclick="sbNew(\'dena\')">🔴 আমি দেব<small>আমি কারো কাছ থেকে বাকি/ধার নিয়েছি — টাকা আমাকে দিতে হবে</small></button>'
+  +'<button class="sbchoice paona" onclick="sbNew(\'paona\')">🟢 আমি পাব<small>আমি কাউকে ধার দিয়েছি — টাকা আমি ফেরত পাব</small></button>'
+  +'<div class="tabs"><button class="g" onclick="closeS()">বাতিল</button></div>');return}
+ _sbNewDir=dir;const p=dir==='paona';
+ sbForm(p?'🟢 আমি পাব — নতুন পাওনা':'🔴 আমি দেব — নতুন দেনা',
+ '<label>'+(p?'কার কাছে পাব — নাম':'কাকে দেব — দোকান / মানুষের নাম')
+ +'<input id="sbn" placeholder="যেমন: মুদি দোকান, ফার্মেসি, করিম ভাই"></label>'
+ +'<label>'+(p?'কত টাকা ধার দিলাম':'কত টাকা বাকি নিলাম')
+ +'<input id="sba" type="number" inputmode="decimal" placeholder="টাকার পরিমাণ"></label>'
  +'<label>তারিখ<input id="sbd" type="date" value="'+today()+'"></label>'
- +'<label>কী কিনলাম / কিসের বাকি (ঐচ্ছিক)<input id="sbnote" placeholder="যেমন: চাল-ডাল, ওষুধ"></label>'
- +'<p class="l">একই নাম আগে থাকলে নতুন খাতা হবে না — আগের খাতাতেই যোগ হবে।</p>',
+ +'<label>'+(p?'কিসের জন্য দিলাম (ঐচ্ছিক)':'কী কিনলাম / কিসের বাকি (ঐচ্ছিক)')
+ +'<input id="sbnote" placeholder="'+(p?'যেমন: ধার, জরুরি দরকার':'যেমন: চাল-ডাল, ওষুধ')+'"></label>'
+ +'<p class="l">একই নামে একই দিকে হিসাব আগে থাকলে আগের খাতাতেই যোগ হবে। '
+ +'উল্টো দিকে থাকলে আলাদা খাতা হবে।</p>',
  'sbAddNew()','যোগ করুন')}
 function sbAddNew(){const n=$('sbn').value.trim(),a=Math.round(+$('sba').value);
+ const dir=_sbNewDir==='paona'?'paona':'dena',p=dir==='paona';
  if(!n){toast('⚠ দোকান / মানুষের নাম লিখুন');return}
- if(!(a>0)){toast('⚠ কত টাকা বাকি, সেটা লিখুন');return}
+ if(!(a>0)){toast(p?'⚠ কত টাকা ধার দিলেন, সেটা লিখুন':'⚠ কত টাকা বাকি, সেটা লিখুন');return}
  S.shopBaki=S.shopBaki||[];
- let s=S.shopBaki.find(x=>x.name.trim().toLowerCase()===n.toLowerCase());
+ let s=S.shopBaki.find(x=>sbDir(x)===dir&&x.name.trim().toLowerCase()===n.toLowerCase());
  const tx={id:sbUid(),t:'b',a,d:$('sbd').value||today(),note:$('sbnote').value.trim()};
  if(s){s.tx.push(tx);toast('✅ '+s.name+'-এর আগের খাতায় যোগ হলো')}
- else{s={id:sbUid(),name:n,tx:[tx]};S.shopBaki.push(s);toast('✅ দোকান বাকি যোগ হলো')}
- note('🏪 দোকান বাকি নিলাম: '+s.name+' · '+tk(a)+(tx.note?' · '+tx.note:'')+' · মোট বাকি '+tk(sbRem(s)));
+ else{s={id:sbUid(),name:n,dir,tx:[tx]};S.shopBaki.push(s);
+  toast(p?'✅ পাওনা যোগ হলো':'✅ দেনা যোগ হলো')}
+ note(p?'🤝 পাওনা — ধার দিলাম: '+s.name+' · '+tk(a)+(tx.note?' · '+tx.note:'')+' · মোট পাওনা '+tk(sbRem(s))
+       :'🤝 দেনা নিলাম: '+s.name+' · '+tk(a)+(tx.note?' · '+tx.note:'')+' · মোট দেনা '+tk(sbRem(s)));
  save();closeS();sbR();render()}
-function sbOpen(id){const s=sbFind(id);if(!s)return;const r=sbRem(s);
+function sbOpen(id){const s=sbFind(id);if(!s)return;const r=sbRem(s),p=sbIsP(s);
  const sorted=[...(s.tx||[])].sort((x,y)=>(x.d||'').localeCompare(y.d||'')||x.id-y.id);
  let run=0;const rows=sorted.map(x=>{run+=x.t==='p'?-x.a:x.a;return{x,run}}).reverse();
- show('<div class="ph"><h1>🏪 '+esc(s.name)+'</h1><span style="white-space:nowrap">'
+ show('<div class="ph"><h1>🤝 '+esc(s.name)+' <span class="hbadge '+(p?'mint':'peach')+'">'+(p?'আমি পাব':'আমি দেব')+'</span></h1><span style="white-space:nowrap">'
   +'<button class="g" onclick="sbRename('+s.id+')">✏️</button> <button class="g" onclick="closeS()">✕</button></span></div>'
-  +'<div class="sbrem'+(r>0?'':' done')+'"><div><small>'+(r>0?'এখনো বাকি আছে (আমি দেব)':'সব শোধ হয়ে গেছে')+'</small>'
+  +'<div class="sbrem'+(r>0?(p?' paona':''):' done')+'"><div><small>'
+  +(r>0?(p?'এখনো পাওনা আছে (আমি পাব)':'এখনো দেনা আছে (আমি দেব)'):'সব শোধ হয়ে গেছে')+'</small>'
   +'<span class="amt">'+tk(Math.max(r,0))+'</span></div>'+(r>0?'':'<span style="font-size:26px">✅</span>')+'</div>'
-  +'<button class="pshare" onclick="shareShop('+s.id+')">📤 এই হিসাব PNG শেয়ার করুন</button>'+'<div class="tabs"><button class="g" onclick="sbTxForm('+s.id+',\'b\')">＋ আরও বাকি নিলাম</button>'
-  +(r>0?'<button onclick="sbTxForm('+s.id+',\'p\')">💸 পরিশোধ দিলাম</button>':'')+'</div>'
+  +'<button class="pshare" onclick="shareShop('+s.id+')">📤 এই হিসাব PNG শেয়ার করুন</button>'
+  +'<div class="tabs"><button class="g" onclick="sbTxForm('+s.id+',\'b\')">'
+  +(p?'＋ আরও টাকা দিলাম':'＋ আরও বাকি নিলাম')+'</button>'
+  +(r>0?'<button onclick="sbTxForm('+s.id+',\'p\')">'+(p?'💰 টাকা ফেরত পেলাম':'💸 পরিশোধ দিলাম')+'</button>':'')+'</div>'
   +'<h3>হিসাবের খাতা</h3>'
-  +(rows.length?rows.map(({x,run})=>'<div class="tx"><span class="sbic'+(x.t==='p'?' pay':'')+'">'+(x.t==='p'?'💸':'🧾')+'</span>'
-    +'<div style="flex:1;min-width:0">'+(x.t==='p'?'পরিশোধ দিলাম':'বাকি নিলাম')+(x.note?' · '+esc(x.note):'')
-    +'<span>'+fd(x.d)+' · এরপর বাকি রইল <b class="amt" style="font-size:12.5px">'+tk(Math.max(run,0))+'</b></span></div>'
+  +(rows.length?rows.map(({x,run})=>'<div class="tx"><span class="sbic'+(x.t==='p'?' pay':'')+'">'
+    +(x.t==='p'?(p?'💰':'💸'):(p?'🤝':'🧾'))+'</span>'
+    +'<div style="flex:1;min-width:0">'+sbTxLbl(s,x.t)+(x.note?' · '+esc(x.note):'')
+    +'<span>'+fd(x.d)+' · এরপর '+(p?'পাওনা':'দেনা')+' রইল <b class="amt" style="font-size:12.5px">'+tk(Math.max(run,0))+'</b></span></div>'
     +'<b class="'+(x.t==='p'?'in':'out')+'">'+(x.t==='p'?'−':'+')+tk(x.a)+'</b>'
     +'<span class="sbbtns"><button class="g" onclick="sbTxEdit('+s.id+','+x.id+')">✏️</button>'
     +'<button class="g" onclick="sbTxDel('+s.id+','+x.id+')">🗑</button></span></div>').join('')
     :'<p class="l">এখনো কোনো লেনদেন নেই।</p>')
   +'<button class="g" style="width:100%;margin-top:16px;color:var(--out)" onclick="sbDelShop('+s.id+')">🗑 এই খাতা মুছে ফেলুন</button>')}
-function sbTxForm(id,t){const s=sbFind(id);if(!s)return;const r=sbRem(s);
- sbForm((t==='p'?'💸 পরিশোধ দিলাম — ':'🧾 আরও বাকি নিলাম — ')+esc(s.name),
- (t==='p'?'<p class="l">এখন বাকি আছে <b>'+tk(r)+'</b>। পুরোটা শোধ দিলে নিচের বোতামে চাপ দিন।</p>'
-   +'<button class="g" style="width:100%" onclick="document.getElementById(\'sba\').value='+r+'">পুরোটা শোধ — '+tk(r)+'</button>':'')
+function sbTxForm(id,t){const s=sbFind(id);if(!s)return;const r=sbRem(s),p=sbIsP(s);
+ sbForm((t==='p'?(p?'💰 টাকা ফেরত পেলাম — ':'💸 পরিশোধ দিলাম — ')
+               :(p?'🤝 আরও টাকা দিলাম — ':'🧾 আরও বাকি নিলাম — '))+esc(s.name),
+ (t==='p'?'<p class="l">এখন '+(p?'পাওনা':'দেনা')+' আছে <b>'+tk(r)+'</b>। '
+   +(p?'পুরোটা ফেরত পেলে':'পুরোটা শোধ দিলে')+' নিচের বোতামে চাপ দিন।</p>'
+   +'<button class="g" style="width:100%" onclick="document.getElementById(\'sba\').value='+r+'">'
+   +(p?'পুরোটা ফেরত পেলাম':'পুরোটা শোধ')+' — '+tk(r)+'</button>':'')
  +'<label>টাকার পরিমাণ<input id="sba" type="number" inputmode="decimal" placeholder="টাকা"></label>'
  +'<label>তারিখ<input id="sbd" type="date" value="'+today()+'"></label>'
- +'<label>'+(t==='p'?'নোট (ঐচ্ছিক)':'কী কিনলাম / কিসের বাকি (ঐচ্ছিক)')
- +'<input id="sbnote" placeholder="'+(t==='p'?'যেমন: বিকাশে দিলাম':'যেমন: তেল, চিনি')+'"></label>'
- +(t==='p'?sbExpChk(null):''),
- "sbTxSave("+id+",'"+t+"')",t==='p'?'পরিশোধ লিখুন':'বাকি লিখুন')}
-function sbTxSave(id,t){const s=sbFind(id);if(!s)return;const a=Math.round(+$('sba').value);
+ +'<label>'+(t==='p'?'নোট (ঐচ্ছিক)':(p?'কিসের জন্য দিলাম (ঐচ্ছিক)':'কী কিনলাম / কিসের বাকি (ঐচ্ছিক)'))
+ +'<input id="sbnote" placeholder="'+(t==='p'?(p?'যেমন: বিকাশে ফেরত দিল':'যেমন: বিকাশে দিলাম'):(p?'যেমন: ধার':'যেমন: তেল, চিনি'))+'"></label>'
+ +(t==='p'?sbExpChk(null,s):''),
+ "sbTxSave("+id+",'"+t+"')",t==='p'?(p?'ফেরত পেলাম লিখুন':'পরিশোধ লিখুন'):(p?'ধার দিলাম লিখুন':'বাকি লিখুন'))}
+function sbTxSave(id,t){const s=sbFind(id);if(!s)return;const a=Math.round(+$('sba').value),p=sbIsP(s);
  if(!(a>0)){toast('⚠ টাকার পরিমাণ লিখুন');return}
- if(t==='p'&&a>sbRem(s)){toast('⚠ বাকি আছে '+tk(sbRem(s))+' — এর বেশি পরিশোধ লেখা যাবে না');return}
+ if(t==='p'&&a>sbRem(s)){toast('⚠ '+(p?'পাওনা':'দেনা')+' আছে '+tk(sbRem(s))
+   +' — এর বেশি '+(p?'ফেরত পাওয়া':'পরিশোধ')+' লেখা যাবে না');return}
  const tx={id:sbUid(),t,a,d:$('sbd').value||today(),note:$('sbnote').value.trim()};
  s.tx.push(tx);
  if(t==='p'&&sbExpOn())sbExpLink(s,tx);
- note(t==='p'?'💸 দোকান বাকি পরিশোধ: '+s.name+' · '+tk(a)+' · বাকি রইল '+tk(sbRem(s))
-              +(tx.expId?'\n🧾 জমা-খরচে নিজের খরচ হিসেবেও যোগ হয়েছে':'')
-            :'🏪 দোকান বাকি নিলাম: '+s.name+' · '+tk(a)+(tx.note?' · '+tx.note:'')+' · মোট বাকি '+tk(sbRem(s)));
+ note(t==='p'
+   ?(p?'💰 পাওনা ফেরত পেলাম: ':'💸 দেনা পরিশোধ: ')+s.name+' · '+tk(a)
+     +' · '+(p?'পাওনা':'দেনা')+' রইল '+tk(sbRem(s))
+     +(tx.expId?'\n🧾 জমা-খরচে '+(p?'জমা':'নিজের খরচ')+' হিসেবেও যোগ হয়েছে':'')
+   :(p?'🤝 পাওনা — ধার দিলাম: ':'🤝 দেনা নিলাম: ')+s.name+' · '+tk(a)
+     +(tx.note?' · '+tx.note:'')+' · মোট '+(p?'পাওনা':'দেনা')+' '+tk(sbRem(s)));
  save();sbR();bkR();render();sbOpen(id);
- toast(t==='p'?(sbRem(s)<=0?'🎉 '+s.name+'-এর বাকি পুরো শোধ!':'✅ পরিশোধ লেখা হলো'):'✅ বাকি লেখা হলো')}
+ toast(t==='p'?(sbRem(s)<=0?'🎉 '+s.name+'-এর '+(p?'পাওনা পুরো ফেরত এসেছে!':'দেনা পুরো শোধ!')
+                          :(p?'✅ ফেরত পাওয়া লেখা হলো':'✅ পরিশোধ লেখা হলো'))
+              :(p?'✅ ধার দেওয়া লেখা হলো':'✅ বাকি লেখা হলো'))}
 function sbTxEdit(id,xid){const s=sbFind(id);if(!s)return;const x=s.tx.find(z=>z.id===xid);if(!x)return;
- sbForm('✏️ ঠিক করুন — '+(x.t==='p'?'পরিশোধ':'বাকি')+' · '+esc(s.name),
+ sbForm('✏️ ঠিক করুন — '+sbTxLbl(s,x.t)+' · '+esc(s.name),
  '<label>টাকার পরিমাণ<input id="sba" type="number" inputmode="decimal" value="'+x.a+'"></label>'
  +'<label>তারিখ<input id="sbd" type="date" value="'+x.d+'"></label>'
  +'<label>নোট<input id="sbnote" value="'+esc(x.note||'')+'"></label>'
- +(x.t==='p'?sbExpChk(x):''),
+ +(x.t==='p'?sbExpChk(x,s):''),
  'sbTxEditSave('+id+','+xid+')','সেভ করুন')}
 function sbTxEditSave(id,xid){const s=sbFind(id);if(!s)return;const x=s.tx.find(z=>z.id===xid);if(!x)return;
  const a=Math.round(+$('sba').value);if(!(a>0)){toast('⚠ টাকার পরিমাণ লিখুন');return}
+ const others=(s.tx||[]).filter(z=>z.id!==xid).reduce((v,z)=>v+(z.t==='p'?-z.a:z.a),0);
+ if(others+(x.t==='p'?-a:a)<0){toast('⚠ এত বদলালে '+(sbIsP(s)?'পাওনা':'দেনা')
+   +' মাইনাস হয়ে যাবে — পরিমাণ ঠিক করুন');return}
  x.a=a;x.d=$('sbd').value||x.d;x.note=$('sbnote').value.trim();
  if(x.t==='p'){if(sbExpOn())sbExpLink(s,x);else sbExpUnlink(x)}
  save();sbR();bkR();render();sbOpen(id);toast('✅ ঠিক করা হলো')}
 function sbTxDel(id,xid){const s=sbFind(id);if(!s)return;const x=s.tx.find(z=>z.id===xid);if(!x)return;
- if(!confirm((x.t==='p'?'পরিশোধ':'বাকি')+' '+tk(x.a)+' ('+fd(x.d)+') মুছে ফেলবেন?'
-   +(x.expId?' জমা-খরচের খরচটাও মুছে যাবে।':'')))return;
+ if(!confirm(sbTxLbl(s,x.t)+' '+tk(x.a)+' ('+fd(x.d)+') মুছে ফেলবেন?'
+   +(x.expId?' জমা-খরচের '+(sbIsP(s)?'জমাটাও':'খরচটাও')+' মুছে যাবে।':'')))return;
  sbExpUnlink(x);
  tomb(xid);s.tx=s.tx.filter(z=>z.id!==xid);
  save();sbR();bkR();render();sbOpen(id);toast('🗑 মুছে ফেলা হলো')}
@@ -1394,9 +1463,13 @@ function sbRename(id){const s=sbFind(id);if(!s)return;
  sbForm('✏️ নাম বদলান','<label>দোকান / মানুষের নাম<input id="sbn" value="'+esc(s.name)+'"></label>',
  'sbRenameSave('+id+')','সেভ করুন')}
 function sbRenameSave(id){const s=sbFind(id);if(!s)return;const n=$('sbn').value.trim();
- if(!n){toast('⚠ নাম লিখুন');return}s.name=n;(s.tx||[]).forEach(x=>{const e=sbExpFind(x);if(e)e.why='দোকান বাকি পরিশোধ — '+n});save();sbR();bkR();sbOpen(id);toast('✅ নাম বদলানো হলো')}
+ if(!n){toast('⚠ নাম লিখুন');return}s.name=n;
+ (s.tx||[]).forEach(x=>{const e=sbExpFind(x);
+   if(e)e.why=(sbIsP(s)?'পাওনা ফেরত — ':'দেনা পরিশোধ — ')+n});
+ save();sbR();bkR();sbOpen(id);toast('✅ নাম বদলানো হলো')}
 function sbDelShop(id){const s=sbFind(id);if(!s)return;
- if(!confirm(s.name+'-এর পুরো খাতা মুছে ফেলবেন? বাকি আছে '+tk(Math.max(sbRem(s),0))+'।'))return;
+ if(!confirm(s.name+'-এর পুরো খাতা মুছে ফেলবেন? '+(sbIsP(s)?'পাওনা':'দেনা')
+   +' আছে '+tk(Math.max(sbRem(s),0))+'।'))return;
  (s.tx||[]).forEach(x=>sbExpUnlink(x));
  tomb(s.id,...(s.tx||[]).map(x=>x.id));
  S.shopBaki=S.shopBaki.filter(x=>x.id!==id);
@@ -1454,18 +1527,21 @@ function sharePersonData(p){
     amt:(isIn(x)?'+':'−')+shareTk(x.a),cls:isIn(x)?'in':'out',run:'জমা '+shareTk(run)})),
   more:Math.max(tx.length-8,0),empty:'এখনো কোনো লেনদেন নেই',back:'drawP()'};}
 function shareShopData(s){
- const tx=shareSort(s.tx);let run=0;
+ const tx=shareSort(s.tx);let run=0;const p=sbIsP(s);
  const all=tx.map(x=>{run+=x.t==='p'?-x.a:x.a;return{x,run}});
  const tot=tx.filter(x=>x.t!=='p').reduce((a,x)=>a+x.a,0);
  const paid=tx.filter(x=>x.t==='p').reduce((a,x)=>a+x.a,0);
  const rem=sbRem(s);
- return{kind:'shop',name:s.name||'দোকান',subtitle:'দোকান বাকি · আমি দেনা আছি',hue:(s.id*47)%360,
-  badge:rem>0?'দোকান বাকি':'শোধ',badgeKind:rem>0?'peach':'mint',
-  balanceLabel:rem>0?'এখনো বাকি আছে':'সব শোধ হয়ে গেছে',amount:Math.max(rem,0),
-  boxes:[['মোট বাকি',shareTk(tot)],['পরিশোধ',shareTk(paid)],['বাকি আছে',shareTk(Math.max(rem,0))]],
-  rows:all.slice(-8).reverse().map(({x,run})=>({title:(x.t==='p'?'পরিশোধ দিলাম':'বাকি নিলাম')+(x.note?' · '+x.note:''),
+ return{kind:'shop',name:s.name||'দোকান',
+  subtitle:'দেনা-পাওনা · '+(p?'আমি পাব':'আমি দেব'),hue:(s.id*47)%360,
+  badge:rem>0?(p?'পাওনা আছে':'দেনা আছে'):'শোধ',badgeKind:(rem>0&&!p)?'peach':'mint',
+  balanceLabel:rem>0?(p?'এখনো পাওনা আছে':'এখনো দেনা আছে'):'সব শোধ হয়ে গেছে',
+  amount:Math.max(rem,0),
+  boxes:p?[['মোট ধার দিলাম',shareTk(tot)],['ফেরত পেলাম',shareTk(paid)],['পাওনা আছে',shareTk(Math.max(rem,0))]]
+         :[['মোট বাকি',shareTk(tot)],['পরিশোধ',shareTk(paid)],['দেনা আছে',shareTk(Math.max(rem,0))]],
+  rows:all.slice(-8).reverse().map(({x,run})=>({title:sbTxLbl(s,x.t)+(x.note?' · '+x.note:''),
     sub:fd(x.d),amt:(x.t==='p'?'−':'+')+shareTk(x.a),cls:x.t==='p'?'in':'out',
-    run:'বাকি '+shareTk(Math.max(run,0))})),
+    run:(p?'পাওনা ':'দেনা ')+shareTk(Math.max(run,0))})),
   more:Math.max(tx.length-8,0),empty:'এখনো কোনো লেনদেন নেই',back:'sbOpen('+s.id+')'};}
 function shareSummaryData(){
  const tot=S.people.reduce((a,p)=>a+bal(p),0);
@@ -1475,12 +1551,12 @@ function shareSummaryData(){
    title:p.name+' · '+(x.t==='d'?'জমা':x.t==='w'?'উত্তোলন':x.t==='r'?'ফেরত এসেছে':'অন্যে নিল'),
    amt:(isIn(x)?'+':'−')+shareTk(x.a),cls:isIn(x)?'in':'out'})));
  (S.shopBaki||[]).forEach(s=>(s.tx||[]).forEach(x=>ev.push({d:x.d,id:x.id,
-   title:s.name+' · '+(x.t==='p'?'বাকি পরিশোধ':'দোকান বাকি'),
+   title:s.name+' · '+(sbIsP(s)?(x.t==='p'?'পাওনা ফেরত পেলাম':'পাওনা ধার দিলাম'):(x.t==='p'?'দেনা পরিশোধ':'দেনা নিলাম')),
    amt:(x.t==='p'?'−':'+')+shareTk(x.a),cls:x.t==='p'?'in':'out'})));
  ev.sort((a,b)=>String(b.d||'').localeCompare(String(a.d||''))||b.id-a.id);
  return{kind:'summary',name:'মোট হিসাব সারাংশ',subtitle:'সব হিসাব একসাথে',hue:160,
   badge:'সারাংশ',badgeKind:'mint',balanceLabel:'মোট আমানত (আমার কাছে জমা)',amount:tot,
-  boxes:[['ফেরত বাকি',shareTk(owe)],['দোকানে বাকি',shareTk(sbTot())],['ব্যক্তি',bn(S.people.length)+' জন']],
+  boxes:[['আমি দেব (দেনা)',shareTk(sbTotD())],['আমি পাব (পাওনা)',shareTk(sbTotP())],['ব্যক্তি',bn(S.people.length)+' জন']],
   rows:ev.slice(0,8).map(e=>({title:e.title,sub:fd(e.d),amt:e.amt,cls:e.cls,run:''})),
   more:Math.max(ev.length-8,0),empty:'এখনো কোনো লেনদেন নেই',back:''};}
 /* থিমের রং পড়ো; না পেলে সোনালি-সবুজ ডিফল্ট */
@@ -1656,17 +1732,18 @@ function sharePerson(id){const p=S.people.find(q=>q.id===id);if(p)shareOpen(shar
 function shareShop(id){const s=sbFind(id);if(s)shareOpen(shareShopData(s))}
 function shareSummary(){shareOpen(shareSummaryData())}
 
-/* ===== v6: দোকান বাকি পরিশোধ → জমা-খরচে নিজের খরচ (id-linked) ===== */
+/* ===== v6: দেনা-পাওনা পরিশোধ → জমা-খরচে নিজের খরচ (id-linked) ===== */
 function sbExpBooks(){return S.bk||[]}
-function sbExpChk(x){
- const books=sbExpBooks(),cur=x&&x.expBk;
- const on=!x||!!x.expId;
+function sbExpChk(x,s){
+ const books=sbExpBooks(),cur=x&&x.expBk,p=s&&sbIsP(s);
+ const on=x?!!x.expId:!p;
  return '<label class="expchk"><input type="checkbox" id="sbexp" '+(on?'checked':'')+'>'
-  +'<span><b>জমা-খরচে নিজের খরচ হিসেবে যোগ করুন</b>'
-  +'<small>টিক থাকলে এই পরিশোধটা আপনার নিজের খরচের হিসাবেও লেখা হবে। '
-  +'পরে টাকা/তারিখ বদলালে বা মুছলে খরচটাও নিজে মিলে যাবে — ডাবল হবে না।</small></span></label>'
+  +'<span><b>'+(p?'জমা-খরচে জমা হিসেবে যোগ করুন':'জমা-খরচে নিজের খরচ হিসেবে যোগ করুন')+'</b>'
+  +'<small>'+(p?'টিক দিলে এই ফেরত পাওয়া টাকাটা জমা-খরচে জমা হিসেবেও লেখা হবে। ধার ফেরত আয় নয় বলে টিকটা বন্ধ রাখা আছে — চাইলে দিন।'
+               :'টিক থাকলে এই পরিশোধটা আপনার নিজের খরচের হিসাবেও লেখা হবে।')
+  +' পরে টাকা/তারিখ বদলালে বা মুছলে ওটাও নিজে মিলে যাবে — ডাবল হবে না।</small></span></label>'
   +(books.length
-    ?'<label>কোন খাতায় খরচ যাবে<select id="sbexpbk">'
+    ?'<label>কোন খাতায় '+(p?'জমা':'খরচ')+' যাবে<select id="sbexpbk">'
       +books.map(b=>'<option value="'+b.id+'"'+(b.id===cur?' selected':'')+'>'+esc(b.name)+'</option>').join('')
       +'</select></label>'
     :'<p class="l">জমা-খরচে এখনো খাতা নেই — টিক থাকলে "নিজের খরচ" নামে খাতা তৈরি হয়ে যাবে।</p>');}
@@ -1688,14 +1765,14 @@ function sbExpLink(s,x){
   const old=(S.bk||[]).find(b=>(b.tx||[]).includes(e));
   if(old&&old!==book){old.tx=old.tx.filter(z=>z!==e);book.tx.push(e)}
  }else{
-  e={id:Date.now()+Math.floor(Math.random()*997),t:'o',a:x.a,d:x.d,
-     why:'দোকান বাকি পরিশোধ — '+s.name,acc:'',m:'',s:0,n:x.note||'',sbLink:x.id};
+  e={id:Date.now()+Math.floor(Math.random()*997),t:sbIsP(s)?'i':'o',a:x.a,d:x.d,
+     why:(sbIsP(s)?'পাওনা ফেরত — ':'দেনা পরিশোধ — ')+s.name,acc:'',m:'',s:0,n:x.note||'',sbLink:x.id};
   /* id যেন কোনো খাতার লেনদেনের সঙ্গে না মেলে */
   const used=new Set();(S.bk||[]).forEach(b=>(b.tx||[]).forEach(z=>used.add(z.id)));
   while(used.has(e.id))e.id++;
   book.tx.push(e);
  }
- e.a=x.a;e.d=x.d;e.why='দোকান বাকি পরিশোধ — '+s.name;e.n=x.note||'';e.sbLink=x.id;
+ e.a=x.a;e.d=x.d;e.t=sbIsP(s)?'i':'o';e.why=(sbIsP(s)?'পাওনা ফেরত — ':'দেনা পরিশোধ — ')+s.name;e.n=x.note||'';e.sbLink=x.id;
  x.expId=e.id;x.expBk=book.id;
  return e;}
 function sbExpUnlink(x){
@@ -1711,8 +1788,8 @@ const SECMETA={
       openLbl:'শুরুর জমা',closeLbl:'শেষ জমা'},
  sp:{icon:'🖨',title:'দোকান',balLbl:'বাকি (পাওনা)',colIn:'বিল (+)',colOut:'আদায় (−)',
       openLbl:'শুরুর বাকি',closeLbl:'শেষ বাকি'},
- sb:{icon:'🏪',title:'দোকান বাকি',balLbl:'বাকি আছে',colIn:'বাকি নিলাম (+)',colOut:'পরিশোধ (−)',
-      openLbl:'শুরুর বাকি',closeLbl:'শেষ বাকি'},
+ sb:{icon:'🤝',title:'দেনা-পাওনা',balLbl:'দেনা-পাওনা',colIn:'যোগ হলো (+)',colOut:'কমলো (−)',
+      openLbl:'শুরুর হিসাব',closeLbl:'শেষ হিসাব'},
  wf:{icon:'📶',title:'মাসিক বিল (WiFi)',balLbl:'বাকি আছে',colIn:'বিল যোগ (+)',colOut:'পরিশোধ (−)',
       openLbl:'শুরুর বাকি',closeLbl:'শেষ বাকি'},
  hp:{icon:'🤲',title:'সহযোগিতা',balLbl:'মোট দিয়েছি',colIn:'দিয়েছি (+)',colOut:'—',
@@ -1756,12 +1833,13 @@ function secItems(sec){
         title:'টাকা পেলাম',sub:(p.m||'')+(p.n?' · '+p.n:'')}))]),
    badge:due>0?'⚠️ বাকি '+shareTk(due):'✅ পরিশোধ',badgeKind:due>0?'peach':'mint',
    note:due>0?'⚠️ বাকি আছে '+shareTk(due):''}});
- if(sec==='sb')return (S.shopBaki||[]).map(s=>{const r=sbRem(s);return{
-   id:s.id,name:s.name,hue:(s.id*47)%360,
+ if(sec==='sb')return (S.shopBaki||[]).map(s=>{const r=sbRem(s),p=sbIsP(s);return{
+   id:s.id,name:s.name,hue:(s.id*47)%360,dir:sbDir(s),dirLbl:p?'আমি পাব (পাওনা)':'আমি দেব (দেনা)',
    txs:shareSort(s.tx).map(x=>({d:x.d,id:x.id,amt:x.t==='p'?-x.a:x.a,
-     title:(x.t==='p'?'পরিশোধ দিলাম':'বাকি নিলাম')+(x.note?' · '+x.note:''),sub:''})),
-   badge:r>0?'⚠️ বাকি '+shareTk(r):'✅ শোধ',badgeKind:r>0?'peach':'mint',
-   note:r>0?'⚠️ এখনো বাকি '+shareTk(r):''}});
+     title:sbTxLbl(s,x.t)+(x.note?' · '+x.note:''),sub:''})),
+   badge:r>0?(p?'পাওনা ':'দেনা ')+shareTk(r):'✅ শোধ',
+   badgeKind:(r>0&&!p)?'peach':'mint',
+   note:r>0?'⚠️ এখনো '+(p?'পাওনা':'দেনা')+' '+shareTk(r):''}});
  if(sec==='wf')return (S.wifi||[]).map(c=>{
    const ev=[];
    wfMonths(c,ym0()).forEach(k=>ev.push({d:k+'-01',id:'fee'+k,amt:c.fee||0,
@@ -1800,6 +1878,8 @@ function secReportData(sec,ids,period,custom){
             opening:items.reduce((s,i)=>s+i.opening,0),
             closing:items.reduce((s,i)=>s+i.closing,0)};
  const rep={kind:'section',sec,meta,period,range,items,tot,
+  totDena:items.filter(i=>i.dir==='dena').reduce((s,i)=>s+Math.max(i.closing,0),0),
+  totPaona:items.filter(i=>i.dir==='paona').reduce((s,i)=>s+Math.max(i.closing,0),0),
   rin:items.length>0&&items.every(i=>i.rin),
   name:meta.icon+' '+meta.title+' — '+range.label,
   title:meta.title,subtitle:range.label};
@@ -1892,7 +1972,8 @@ function secSheet(){
       +'<input type="checkbox" '+(_sec.sel.has(it.id)?'checked':'')
       +' onchange="secToggle('+it.id+',this.checked);this.closest(\'.selrow\').classList.toggle(\'on\',this.checked)">'
       +'<span class="av" style="--h:'+it.hue+'">'+esc((it.name||'?').trim().charAt(0))+'</span>'
-      +'<span class="cm"><span class="n">'+esc(it.name)+'</span>'
+      +'<span class="cm"><span class="n">'+esc(it.name)
+      +(it.dirLbl?' <span class="hbadge '+(it.dir==='paona'?'mint':'peach')+'">'+it.dirLbl+'</span>':'')+'</span>'
       +'<span class="s" style="display:block">'+act
       +(it.note?' · '+esc(it.note):'')+'</span></span>'
       +'<span class="amt'+(it.rin&&it.closing<0?' rin':'')+'">'+(it.rin&&it.closing<0?'ঋণ ৳'+bn(-it.closing):shareTk(it.closing))+'</span></label>';}).join('')
@@ -1974,10 +2055,11 @@ function secCanvas(rep,pageIdx,cv){
   x.fillStyle=tint;x.fillRect(64,y,952,HH);
   const warn=it.badgeKind==='peach'
     ?(String(it.badge).startsWith('⚠️')?it.badge:'⚠️ '+it.badge):'';
+  const sub=warn||(it.dirLbl?it.dirLbl+' · '+it.badge:'');
   x.fillStyle=ink;shareFitFont(x,it.name,480,800,33);
-  x.fillText(shareFit(x,it.name+(chunk.cont?' (চলমান)':''),480),88,y+(warn?30:43));
-  if(warn){x.fillStyle=OUT;x.font=shareFont(700,25);
-   x.fillText(shareFit(x,warn,480),88,y+58);}
+  x.fillText(shareFit(x,it.name+(chunk.cont?' (চলমান)':''),480),88,y+(sub?30:43));
+  if(sub){x.fillStyle=warn?OUT:IN;x.font=shareFont(700,25);
+   x.fillText(shareFit(x,sub,480),88,y+58);}
   if(chunk.first){x.textAlign='right';
    x.fillStyle=it.rin&&it.opening<0?OUT:mu;x.font=shareFont(650,27);
    x.fillText(shareFit(x,meta.openLbl+' '+balTk(it.rin,it.opening),420),RBAL,y+43);
@@ -2034,9 +2116,15 @@ function secCanvas(rep,pageIdx,cv){
   const sy=y+28,sh=104;
   shareRR(x,64,sy,952,sh,16);x.fillStyle=tint2;x.fill();
   x.strokeStyle=accent;x.lineWidth=2;x.stroke();
-  const cells=[['মোট '+colIn,'+'+shareTk(rep.tot.in),IN],
-               ['মোট '+(colOut==='—'?'বেরিয়েছে':colOut),'−'+shareTk(rep.tot.out),OUT],
-               [meta.closeLbl,balTk(rep.rin,rep.tot.closing),rep.rin&&rep.tot.closing<0?OUT:ink]];
+  const sbNetV=(rep.totPaona||0)-(rep.totDena||0);
+  const cells=rep.sec==='sb'
+    ?[['আমি দেব (দেনা)',shareTk(rep.totDena||0),OUT],
+      ['আমি পাব (পাওনা)',shareTk(rep.totPaona||0),IN],
+      [sbNetV>=0?'সব মিলিয়ে আমি পাব':'সব মিলিয়ে আমি দেব',
+       shareTk(Math.abs(sbNetV)),sbNetV>=0?IN:OUT]]
+    :[['মোট '+colIn,'+'+shareTk(rep.tot.in),IN],
+      ['মোট '+(colOut==='—'?'বেরিয়েছে':colOut),'−'+shareTk(rep.tot.out),OUT],
+      [meta.closeLbl,balTk(rep.rin,rep.tot.closing),rep.rin&&rep.tot.closing<0?OUT:ink]];
   cells.forEach((c,i)=>{const cx=96+i*312;
    x.fillStyle=mu;x.font=shareFont(600,25);
    x.fillText(shareFit(x,c[0],280),cx,sy+40);
