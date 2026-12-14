@@ -671,12 +671,12 @@ label>.amtrow{margin-top:6px}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v25</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
+<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v26</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
-<div class="row"><div>ব্যক্তি<b id="cnt">০</b></div><div>আজ জমা<b id="tin">৳০</b></div><div>আজ উত্তোলন<b id="tout">৳০</b></div></div><div class="row"><div>ফেরত বাকি (ঋণ ও আমার নেওয়া)<b id="tloan">৳০</b></div></div><div class="row"><div class="shoprow" onclick="goSb()">🤝 দেনা-পাওনা ›<b id="tshop">আমি দেব ৳০ · আমি পাব ৳০</b></div></div><button class="wshare" onclick="shareSummary()">📤 মোট হিসাবের PNG শেয়ার</button></div>
-<button class="secshare" onclick="secShareOpen('dep')">📤 আমানত — ৭ দিনের হিসাব শেয়ার</button>
+<div class="row"><div>ব্যক্তি<b id="cnt">০</b></div><div>আজ জমা<b id="tin">৳০</b></div><div>আজ উত্তোলন<b id="tout">৳০</b></div></div><div class="row"><div>ফেরত বাকি (ঋণ ও আমার নেওয়া)<b id="tloan">৳০</b></div></div><div class="row"><div class="shoprow" onclick="goSb()">🤝 দেনা-পাওনা ›<b id="tshop">আমি দেব ৳০ · আমি পাব ৳০</b></div></div></div>
+
 <div id="hang" class="hang"></div>
 <div id="settle" class="settle"><b>✅ শোধ হয়েছে</b><span>কার্ড টেনে এখানে ফেলুন — ফেললেই হিসাবের পেজ খুলবে, নিজে থেকে কিছু মুছবে না</span></div>
 <div class="listhd">সবাই</div>
@@ -684,11 +684,11 @@ label>.amtrow{margin-top:6px}
 <div id="list"></div></div>
 <div id="wf" style="display:none"><div class="mn"><button class="g" onclick="mv(-1)">‹</button><b id="mlb"></b><button class="g" onclick="mv(1)">›</button></div>
 <div class="hero"><small>এই মাসে আদায়</small><b id="wc">৳০</b><div class="row"><div>বাকি<b id="wd">৳০</b></div><div>মোট বিল<b id="we">৳০</b></div><div>গ্রাহক<b id="wn2">০</b></div></div></div>
-<button class="secshare" onclick="secShareOpen('wf')">📤 মাসিক বিল — ৭ দিনের হিসাব শেয়ার</button><div id="wwarn"></div><div class="chips" id="wch"></div><div id="wl"></div></div>
-<div id="bk" style="display:none"><div class="hero" id="bkh"></div><button class="secshare" onclick="secShareOpen('bk')">📤 জমা-খরচ — ৭ দিনের হিসাব শেয়ার</button><div id="bkl"></div></div>
-<div id="sp" style="display:none"><div class="hero" id="sph"></div><button class="secshare" onclick="secShareOpen('sp')">📤 দোকান — ৭ দিনের হিসাব শেয়ার</button><input id="spq" placeholder="🔍 কাস্টমার খুঁজুন" oninput="spR()"><div id="spl"></div></div>
-<div id="sb" style="display:none"><div class="sbhd"><h2>🤝 দেনা-পাওনা</h2><p>আমি যাদের দেব, আর যাদের কাছে পাব — দোকান বা মানুষ</p></div><div class="hero" id="sbhero"></div><button class="secshare" onclick="secShareOpen('sb')">📤 দেনা-পাওনা — ৭ দিনের হিসাব শেয়ার</button><input id="sbq" placeholder="🔍 দোকান / মানুষের নাম দিয়ে খুঁজুন" oninput="sbR()"><div id="sbl"></div></div>
-<div id="hp" style="display:none"><div class="mn"><button class="g" onclick="hpMv(-1)">‹</button><b id="hpm"></b><button class="g" onclick="hpMv(1)">›</button></div><div class="hero" id="hph"></div><button class="secshare" onclick="secShareOpen('hp')">📤 সহযোগিতা — ৭ দিনের হিসাব শেয়ার</button><div id="hpl"></div></div>
+<div id="wwarn"></div><div class="chips" id="wch"></div><div id="wl"></div></div>
+<div id="bk" style="display:none"><div class="hero" id="bkh"></div><div id="bkl"></div></div>
+<div id="sp" style="display:none"><div class="hero" id="sph"></div><input id="spq" placeholder="🔍 কাস্টমার খুঁজুন" oninput="spR()"><div id="spl"></div></div>
+<div id="sb" style="display:none"><div class="sbhd"><h2>🤝 দেনা-পাওনা</h2><p>আমি যাদের দেব, আর যাদের কাছে পাব — দোকান বা মানুষ</p></div><div class="hero" id="sbhero"></div><input id="sbq" placeholder="🔍 দোকান / মানুষের নাম দিয়ে খুঁজুন" oninput="sbR()"><div id="sbl"></div></div>
+<div id="hp" style="display:none"><div class="mn"><button class="g" onclick="hpMv(-1)">‹</button><b id="hpm"></b><button class="g" onclick="hpMv(1)">›</button></div><div class="hero" id="hph"></div><div id="hpl"></div></div>
 <div id="toast" class="toast"></div>
 <button class="g fam" id="famchip" style="display:none" onclick="famOpen()">📤 পরিবারকে জানান</button>
 <button class="fab" id="fab" onclick="fabGo()">＋ নতুন ব্যক্তি</button>
@@ -697,7 +697,7 @@ label>.amtrow{margin-top:6px}
 <div class="sheet" id="sh" onclick="if(event.target===this)closeS()"><div class="pn" id="pn"></div></div>
 
 <script>
-const APP_VERSION='v25';
+const APP_VERSION='v26';
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>'৳'+bn(n);
 const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -720,7 +720,7 @@ function render(){
  document.getElementById('depsub').innerHTML='<b>'+tk(S.people.reduce((s,p)=>s+bal(p),0))+'</b> আমানত · <b>'+tk(S.people.reduce((a,p)=>a+oweP(p),0))+'</b> ফেরত বাকি · <b>'+bn(S.people.length)+'</b> জন';$('tshop').textContent='আমি দেব '+tk(sbTotD())+' · আমি পাব '+tk(sbTotP());hangRender(ps);
  
  document.getElementById('list').innerHTML=ps.map(p=>{const l=p.tx[p.tx.length-1];
- return `<div class="card" onclick="openP(${p.id})"><span class="av" style="--h:${(p.id*47)%360}">${esc((p.name||'?').trim().charAt(0))}</span><div class="cm"><div class="n">${esc(p.name)}</div><div class="s">${l?'সর্বশেষ: '+fd(l.d):'লেনদেন নেই'}${oweP(p)?' · ঋণ বাইরে '+tk(oweP(p)):''}</div></div><div class="amt">${tk(bal(p))}</div><button class="g shr" aria-label="PNG শেয়ার" onclick="event.stopPropagation();sharePerson(${p.id})">📤</button></div>`}).join('')||'<p style="color:var(--mu);text-align:center;margin-top:30px">কাউকে পাওয়া যায়নি</p>';
+ return `<div class="card" onclick="openP(${p.id})"><span class="av" style="--h:${(p.id*47)%360}">${esc((p.name||'?').trim().charAt(0))}</span><div class="cm"><div class="n">${esc(p.name)}</div><div class="s">${l?'সর্বশেষ: '+fd(l.d):'লেনদেন নেই'}${oweP(p)?' · ঋণ বাইরে '+tk(oweP(p)):''}</div></div><div class="amt">${tk(bal(p))}</div></div>`}).join('')||'<p style="color:var(--mu);text-align:center;margin-top:30px">কাউকে পাওয়া যায়নি</p>';
 }
 function closeS(){try{if(mr&&mr.state==='recording')mr.stop()}catch(e){}window.recs=[];document.getElementById('sh').classList.remove('on')}
 function show(h){document.getElementById('pn').innerHTML=h;document.getElementById('sh').classList.add('on')}
@@ -739,7 +739,7 @@ function drawP(){const p=cur;
  <h3 style="margin:16px 0 0">লেনদেনের ইতিহাস</h3>
  ${p.tx.slice().reverse().map(x=>`<div class="tx"><div>${lab(x)}<span>${fd(x.d)}${x.m?' · '+x.m:''}${x.c?(x.t==='w'?' · চার্জ '+tk(x.c)+(x.ex?' (বাড়তি)':'')+' · হাতে '+tk(x.h):' · টোটাল '+tk(x.g)+' − চার্জ '+tk(x.c)):''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('t${x.id}',${x.s},'drawP()')" style="cursor:pointer">📎</a> `:''}<b class="${isIn(x)?'in':'out'}">${isIn(x)?'+':'−'}${tk(x.a)}</b> <a onclick="delT(${x.id})" style="cursor:pointer">🗑</a></div></div>`).join('')||'<p style="color:var(--mu)">এখনো কোনো লেনদেন নেই</p>'}
  ${sumSmall(p)}
- <button class="pshare" onclick="sharePerson(${p.id})">📤 এই হিসাব PNG শেয়ার করুন</button><div class="tabs"><button class="g" onclick="copyS()">📋 হিসাব কপি</button><button class="g" onclick="delP()">ব্যক্তি মুছুন</button></div>`)}
+<div class="tabs"><button class="g" onclick="copyS()">📋 হিসাব কপি</button><button class="g" onclick="delP()">ব্যক্তি মুছুন</button></div>`)}
 async function addT(){const g=+$('ta').value;if(!(g>0))return;const w=$('wn'),m=$('tmd').value;let a=g,c=0,who='',k='';
  if(mode==='d'&&m==='বিকাশ'&&$('tbk').checked){c=calcFee(g);a=Math.round((g-c)*100)/100}
  let hh=g;if(mode==='w'&&m==='বিকাশ'&&$('twb').checked){c=calcFee(g);if($('twm').value==='ex'){a=Math.round((g+c)*100)/100;hh=g}else{a=g;hh=Math.round((g-c)*100)/100}}
@@ -1546,7 +1546,7 @@ const sbUid=()=>{let id=Math.max(Date.now(),_sbLast+1);const used=new Set();(S.s
 function sbCard(s){const r=sbRem(s),l=(s.tx||[])[s.tx.length-1],p=sbIsP(s);
  return `<div class="card" onclick="sbOpen(${s.id})"><span class="av" style="--h:${(s.id*47)%360}">${esc((s.name||'?').trim().charAt(0))}</span>`
  +`<div class="cm"><div class="n">${esc(s.name)} <span class="hbadge ${p?'mint':'peach'}">${p?'আমি পাব':'আমি দেব'}</span></div><div class="s">${l?'সর্বশেষ: '+fd(l.d)+(l.note?' · '+esc(l.note):''):'লেনদেন নেই'}</div></div>`
- +(r>0?`<div class="amt sbamt${p?' paona':''}">${tk(r)}</div>`:`<span class="hbadge mint">✅ শোধ</span>`)+`<button class="g shr" aria-label="PNG শেয়ার" onclick="event.stopPropagation();shareShop(${s.id})">📤</button></div>`}
+ +(r>0?`<div class="amt sbamt${p?' paona':''}">${tk(r)}</div>`:`<span class="hbadge mint">✅ শোধ</span>`)+`</div>`}
 function sbR(){const el=$('sbl');if(!el)return;S.shopBaki=S.shopBaki||[];
  const all=S.shopBaki,act=all.filter(s=>sbRem(s)>0),done=all.filter(s=>sbRem(s)<=0);
  const nd=act.filter(s=>!sbIsP(s)).length,np=act.filter(s=>sbIsP(s)).length,net=sbNet();
@@ -1615,7 +1615,6 @@ function sbOpen(id){const s=sbFind(id);if(!s)return;const r=sbRem(s),p=sbIsP(s);
   +'<div class="sbrem'+(r>0?(p?' paona':''):' done')+'"><div><small>'
   +(r>0?(p?'এখনো পাওনা আছে (আমি পাব)':'এখনো দেনা আছে (আমি দেব)'):'সব শোধ হয়ে গেছে')+'</small>'
   +'<span class="amt">'+tk(Math.max(r,0))+'</span></div>'+(r>0?'':'<span style="font-size:26px">✅</span>')+'</div>'
-  +'<button class="pshare" onclick="shareShop('+s.id+')">📤 এই হিসাব PNG শেয়ার করুন</button>'
   +'<div class="tabs"><button class="g" onclick="sbTxForm('+s.id+',\'b\')">'
   +(p?'＋ আরও টাকা দিলাম':'＋ আরও বাকি নিলাম')+'</button>'
   +(r>0?'<button onclick="sbTxForm('+s.id+',\'p\')">'+(p?'💰 টাকা ফেরত পেলাম':'💸 পরিশোধ দিলাম')+'</button>':'')+'</div>'
