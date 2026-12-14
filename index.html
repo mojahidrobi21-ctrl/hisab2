@@ -671,7 +671,7 @@ label>.amtrow{margin-top:6px}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v24</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
+<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v25</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
@@ -697,7 +697,7 @@ label>.amtrow{margin-top:6px}
 <div class="sheet" id="sh" onclick="if(event.target===this)closeS()"><div class="pn" id="pn"></div></div>
 
 <script>
-const APP_VERSION='v24';
+const APP_VERSION='v25';
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>'৳'+bn(n);
 const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1344,7 +1344,8 @@ const bkOwe=b=>{const m={};b.tx.forEach(x=>{if(x.t!=='b'&&x.t!=='p')return;const
 const bkOwed=b=>bkOwe(b).reduce((s,o)=>s+Math.max(o.b-o.p,0),0);
 /* v22: ঋণ আলাদা সেট; মোট খরচ = জমা দিয়ে মেটানো খরচই */
 const bkRinNow=b=>isSongsar(b)?Math.max(-bkB(b),0):0;
-const bkCoveredOut=b=>{const out=b.tx.filter(x=>!isUp(x)).reduce((s,x)=>s+x.a,0);return isSongsar(b)?out-bkRinNow(b):out};
+/* v25: মোট খরচ পুরোটাই, ঋণের অংশসহ */
+const bkCoveredOut=b=>b.tx.filter(x=>!isUp(x)).reduce((s,x)=>s+x.a,0);
 /* v23: FIFO বাকি ঋণ অংশ (আসল লেনদেনসহ) — summary-তে ঋণ বাদ দিতে */
 const bkRinSet=b=>{if(!isSongsar(b))return[];let run=0;const q=[];
  [...(b.tx||[])].sort((a,c)=>String(a.d||'').localeCompare(String(c.d||''))||a.id-c.id)
@@ -1354,26 +1355,25 @@ const bkRinSet=b=>{if(!isSongsar(b))return[];let run=0;const q=[];
   while(rd>0&&q.length){const t=Math.min(q[0].left,rd);q[0].left-=t;rd-=t;if(q[0].left<=0)q.shift()}});
  return q};
 /* এই মাসের খরচ: বাকি ঋণের অংশ বাদ, শোধ হয়ে যাওয়া ঋণ খরচেই থাকে */
-const bkMonthOut=(b,ym)=>{const tot=b.tx.filter(x=>x.t==='o'&&x.d.slice(0,7)===ym).reduce((s,x)=>s+x.a,0);
- return tot-bkRinSet(b).filter(q=>String(q.d).slice(0,7)===ym).reduce((s,q)=>s+q.left,0)};
-const bkHeroJoma=L=>L.reduce((s,b)=>s+(isSongsar(b)?Math.max(bkB(b),0):bkB(b)),0);
+const bkMonthOut=(b,ym)=>b.tx.filter(x=>x.t==='o'&&x.d.slice(0,7)===ym).reduce((s,x)=>s+x.a,0);
+const bkHeroJoma=L=>L.reduce((s,b)=>s+bkB(b),0);
 const LND=()=>[...new Set(S.bk.flatMap(b=>b.tx.filter(x=>x.t==='b').map(x=>x.why)))];
 const bkLbl=x=>x.t==='b'?'🤝 '+x.why+' থেকে ঋণ নিলাম':x.t==='p'?'↩ '+x.why+' কে ঋণ শোধ':(x.why||(x.t==='i'?'জমা':'খরচ'));
 const bkAcc=b=>{const m={};b.tx.forEach(x=>{const k=x.acc||'নির্ধারিত নয়',o=m[k]||(m[k]={n:k,b:0,ld:''});o.b+=isUp(x)?x.a:-x.a;if(isUp(x)&&x.d>o.ld)o.ld=x.d;if(x.t==='b')o.ln=1});return Object.values(m).sort((a,c)=>c.b-a.b)};
 const ACCS=()=>[...new Set(S.bk.flatMap(b=>b.tx.map(x=>x.acc)).filter(Boolean))];
 let cb=null,bmo='o';
 function bkR(){const L=S.bk,mo=L.reduce((s,b)=>s+bkMonthOut(b,ym0()),0),rin=L.reduce((s,b)=>s+bkRinNow(b),0),owed=L.reduce((s,b)=>s+bkOwed(b),0);
- $('bkh').innerHTML=`<small>সব খাতায় বর্তমান জমা</small><b>${tk(bkHeroJoma(L))}</b><div class="row"><div>খাতা<b>${bn(L.length)}</b></div><div>এই মাসে খরচ<b>${tk(mo)}</b></div><div>ঋণ<b>${tk(rin)}</b></div></div>${owed?`<div style="font-size:13px;margin-top:8px">🤝 কারো কাছ থেকে নেওয়া ঋণ বাকি ${tk(owed)}</div>`:''}`;
+ $('bkh').innerHTML=`<small>সব খাতায় বর্তমান জমা</small><b>${bkHeroJoma(L)<0?'ঋণ '+tk(-bkHeroJoma(L)):tk(bkHeroJoma(L))}</b><div class="row"><div>খাতা<b>${bn(L.length)}</b></div><div>এই মাসে খরচ<b>${tk(mo)}</b></div><div>ঋণ<b>${tk(rin)}</b></div></div>${owed?`<div style="font-size:13px;margin-top:8px">🤝 কারো কাছ থেকে নেওয়া ঋণ বাকি ${tk(owed)}</div>`:''}`;
  $('bkl').innerHTML=L.map(b=>`<div class="card" onclick="bkO(${b.id})"><span class="av" style="--h:${(b.id*47)%360}">${esc((b.name||'?').trim().charAt(0))}</span><div class="cm"><div class="n">${esc(b.name)}</div><div class="s">${b.tx.length?'সর্বশেষ: '+fd(b.tx[b.tx.length-1].d):'কোনো লেনদেন নেই'}${bkOwed(b)?' · কারো কাছ থেকে নেওয়া ঋণ বাকি '+tk(bkOwed(b)):''}</div></div><div class="amt${bkRin(b,bkB(b))?' rin':''}">${bkTk(b,bkB(b))}</div></div>`).join('')||'<div class="empty">📒<br>"＋ নতুন খাতা" চেপে শুরু করুন<br><small>যেমন: সংসার খরচ, বিদেশের টাকা, ব্যবসা</small></div>'}
 function bkNew(){show(`<h1>নতুন খাতা</h1><input id="bn1" placeholder="খাতার নাম (যেমন: সংসার খরচ)"><div class="chips">${['সংসার খরচ','বিদেশের টাকা','ব্যবসা','ব্যক্তিগত'].map(n=>`<button class="g" onclick="$('bn1').value='${n}'">${n}</button>`).join('')}</div><div class="tabs"><button class="g" onclick="closeS()">বাতিল</button><button onclick="bkAdd()">তৈরি করুন</button></div>`)}
 function bkAdd(){const n=$('bn1').value.trim();if(!n)return;S.bk.push({id:Date.now(),name:n,tx:[]});save();closeS();bkR()}
 function bkO(id){cb=S.bk.find(b=>b.id===id);bmo='o';bkD()}
 const WHY=()=>[...new Set(S.bk.flatMap(b=>b.tx.map(x=>x.why)).filter(Boolean))];
-function bkD(){const b=cb,mon=b.tx.filter(x=>x.t==='o'&&x.d.slice(0,7)===ym0()),C={},_rq={};bkRinSet(b).forEach(q=>_rq[q.id]=(_rq[q.id]||0)+q.left);mon.forEach(x=>{const k=x.why||'অন্যান্য',v=x.a-(_rq[x.id]||0);if(v>0)C[k]=(C[k]||0)+v});
+function bkD(){const b=cb,mon=b.tx.filter(x=>x.t==='o'&&x.d.slice(0,7)===ym0()),C={},_rq={};bkRinSet(b).forEach(q=>_rq[q.id]=(_rq[q.id]||0)+q.left);mon.forEach(x=>{const k=x.why||'অন্যান্য',v=x.a;if(v>0)C[k]=(C[k]||0)+v});
  const cs_=Object.entries(C).sort((a,c)=>c[1]-a[1]),mx=cs_.length?cs_[0][1]:1,mt=bkMonthOut(b,ym0()),W=WHY();
  show(`<div class="ph"><h1>${esc(b.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('bkD')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
- <div class="hero"><small>বর্তমান জমা</small><b>${isSongsar(b)?tk(Math.max(bkB(b),0)):bkTk(b,bkB(b))}</b><div class="row"><div>মোট জমা<b>${tk(b.tx.filter(x=>x.t==='i').reduce((s,x)=>s+x.a,0))}</b></div><div>${isSongsar(b)?'মোট খরচ':'এই মাসে খরচ'}<b>${tk(isSongsar(b)?bkCoveredOut(b):mt)}</b></div><div>${isSongsar(b)?'ঋণ':'নেওয়া ঋণ বাকি'}<b>${tk(isSongsar(b)?bkRinNow(b):bkOwed(b))}</b></div></div></div>
- ${b.tx.length?`<h3>টাকা কোথায় আছে</h3>`+bkAcc(b).map(o=>`<div class="tx"><div>${o.ln?'🤝 ঋণ — ':'🏦 '}${esc(o.n)}<span>${o.ld?(o.ln?'ঋণ নেওয়া: ':'সর্বশেষ জমা: ')+fd(o.ld):''}</span></div><div><b class="${o.b<0?'out':'in'}">${isSongsar(b)&&o.b<0?tk(0):bkTk(b,o.b)}</b></div></div>`).join(''):''}
+ <div class="hero"><small>বর্তমান জমা</small><b>${bkTk(b,bkB(b))}</b><div class="row"><div>মোট জমা<b>${tk(b.tx.filter(x=>x.t==='i').reduce((s,x)=>s+x.a,0))}</b></div><div>${isSongsar(b)?'মোট খরচ':'এই মাসে খরচ'}<b>${tk(isSongsar(b)?bkCoveredOut(b):mt)}</b></div><div>${isSongsar(b)?'ঋণ':'নেওয়া ঋণ বাকি'}<b>${tk(isSongsar(b)?bkRinNow(b):bkOwed(b))}</b></div></div></div>
+ ${b.tx.length?`<h3>টাকা কোথায় আছে</h3>`+bkAcc(b).map(o=>`<div class="tx"><div>${o.ln?'🤝 ঋণ — ':'🏦 '}${esc(o.n)}<span>${o.ld?(o.ln?'ঋণ নেওয়া: ':'সর্বশেষ জমা: ')+fd(o.ld):''}</span></div><div><b class="${o.b<0?'out':'in'}">${bkTk(b,o.b)}</b></div></div>`).join(''):''}
  ${bkOwe(b).length?`<h3>কারো কাছ থেকে নেওয়া ঋণ — আমি যাদের কাছে ঋণী</h3>`+bkOwe(b).map(o=>`<div class="tx"><div>🤝 ${esc(o.n)}<span>নিয়েছি ${tk(o.b)} · শোধ ${tk(o.p)}</span></div><div><b class="${o.b-o.p>0?'out':'in'}">${o.b-o.p>0?'বাকি '+tk(o.b-o.p):'শোধ ✓'}</b></div></div>`).join(''):''}
  ${cs_.length?`<h3>এই মাসের খরচ, কিসে কত</h3>`+cs_.map(([k,v])=>`<div class="bar"><div class="bt"><span>${esc(k)}</span><b>${tk(v)}</b></div><div class="bf"><i style="width:${Math.max(4,v/mx*100)}%"></i></div></div>`).join(''):''}
  <div class="tabs"><button class="${bmo==='i'?'':'g'}" onclick="bmo='i';bkD()">＋ জমা / আয়</button><button class="${bmo==='o'?'':'g'}" onclick="bmo='o';bkD()">− খরচ</button></div>
@@ -1395,10 +1395,10 @@ async function bkTx(){const a=+$('ba').value,w=$('bwn');if(!(a>0)){w.textContent
  if(bmo==='p'){const O=bkOwe(cb).find(o=>o.n===why0),ow=O?O.b-O.p:0;if(a>ow&&!w.dataset.ok2){w.textContent='⚠ '+why0+'-এর ঋণ বাকি '+tk(ow)+', এর চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok2=1;return}}
  const id=Date.now(),why=$('bw').value.trim(),d=$('bd').value||today(),m=$('bmd').value,n=$('bn2').value.trim(),bl=await savePhotos('k'+id,$('bs').files);
  cb.tx.push({id,t:bmo,a,d,why,acc,m,s:bl.length,n});
- noteN(({o:'🧾 খরচ: ',i:'💵 জমা: ',b:'🤝 ঋণ নিলাম: ',p:'↩ ঋণ শোধ: '}[bmo])+cb.name+' · '+tk(a)+(why?'\n'+(bmo==='b'||bmo==='p'?'👤 ':'📝 ')+why:'')+(acc&&bmo!=='b'?'\n🏦 '+acc:'')+'\n📅 '+fd(d)+' · 💳 '+m+(n?'\n'+n:'')+'\nএখন মোট জমা: '+(isSongsar(cb)?tk(Math.max(bkB(cb),0)):bkTk(cb,bkB(cb)))+(bkRinNow(cb)?'\nঋণ: '+tk(bkRinNow(cb)):'')+(bkOwed(cb)?'\n🤝 কারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(cb)):''),bl);save();bkR();bkD()}
+ noteN(({o:'🧾 খরচ: ',i:'💵 জমা: ',b:'🤝 ঋণ নিলাম: ',p:'↩ ঋণ শোধ: '}[bmo])+cb.name+' · '+tk(a)+(why?'\n'+(bmo==='b'||bmo==='p'?'👤 ':'📝 ')+why:'')+(acc&&bmo!=='b'?'\n🏦 '+acc:'')+'\n📅 '+fd(d)+' · 💳 '+m+(n?'\n'+n:'')+'\nবর্তমান জমা: '+bkTk(cb,bkB(cb))+(bkOwed(cb)?'\n🤝 কারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(cb)):''),bl);save();bkR();bkD()}
 function bkDel(id){if(!confirm('এই লেনদেন মুছবেন?'))return;const x=cb.tx.find(t=>t.id===id);delImgs('k'+id,x.s||0);note('🗑 মুছেছেন: '+cb.name+' · '+(x.why||'')+' '+tk(x.a));tomb(id);cb.tx=cb.tx.filter(t=>t.id!==id);(S.shopBaki||[]).forEach(s=>(s.tx||[]).forEach(z=>{if(z.expId===id){delete z.expId;delete z.expBk}}));save();bkR();bkD()}
 function bkRm(){if(!confirm(cb.name+' খাতা পুরো মুছবেন?'))return;note('🗑 খাতা মুছেছেন: '+cb.name);tomb(cb.id);S.bk=S.bk.filter(b=>b!==cb);save();closeS();bkR()}
-function bkStmt(){const b=cb,t=b.name+' এর হিসাব\n'+b.tx.map(x=>fd(x.d)+': '+({i:'জমা +',o:'খরচ −',b:'ঋণ নিলাম +',p:'ঋণ শোধ −'}[x.t])+tk(x.a)+(x.why?' ('+x.why+')':'')).join('\n')+'\n'+(isSongsar(b)?'বর্তমান জমা: '+tk(Math.max(bkB(b),0))+'\nমোট খরচ: '+tk(bkCoveredOut(b))+(bkRinNow(b)?'\nঋণ: '+tk(bkRinNow(b)):''):'বর্তমান জমা: '+bkTk(b,bkB(b)))+(bkOwed(b)?'\nকারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(b)):'');
+function bkStmt(){const b=cb,t=b.name+' এর হিসাব\n'+b.tx.map(x=>fd(x.d)+': '+({i:'জমা +',o:'খরচ −',b:'ঋণ নিলাম +',p:'ঋণ শোধ −'}[x.t])+tk(x.a)+(x.why?' ('+x.why+')':'')).join('\n')+'\n'+'মোট জমা: '+tk(b.tx.filter(x=>x.t==='i').reduce((s,x)=>s+x.a,0))+'\nমোট খরচ: '+tk(bkCoveredOut(b))+'\nবর্তমান জমা: '+bkTk(b,bkB(b))+(bkOwed(b)?'\nকারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(b)):'');
  try{navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে'))}catch(e){prompt('কপি করুন',t)}}
 
 /* ===== দোকান / প্রেস ===== */
@@ -2114,7 +2114,7 @@ function secReportData(sec,ids,period,custom){
   const rinOpen=it.rin?Math.max(-opening,0):0;
   const rinNow=it.rin?Math.max(-closing,0):0;
   /* মোট খরচ = জমা দিয়ে মেটানো খরচই; বাকি ঋণ এতে ঢুকবে না */
-  const coveredOut=it.rin?outTot-(rinNow-rinOpen):outTot;
+  const coveredOut=outTot; /* v25: মোট খরচ পুরোটাই */
   /* v24: মোট জমা শুরুর জমাসহ — মোট জমা − মোট খরচ = ব্যালান্স */
   const inWithOpening=(it.rin?Math.max(opening,0):opening)+inTot;
   const badge=it.rin?(it.owed>0?'কারো কাছ থেকে নেওয়া ঋণ বাকি '+shareTk(it.owed):'খাতা')
@@ -2158,9 +2158,7 @@ function secReportData(sec,ids,period,custom){
  rep.rinNames=items.filter(i=>i.rin).length;
  rep.pages=secPaginate(rep);
  rep.rinPages=[];
- for(let i=0;i<rep.rinSet.length;i+=11)
-  rep.rinPages.push(rep.rinSet.slice(i,i+11));
- rep.totalPages=rep.pages.length+rep.rinPages.length;
+ rep.totalPages=rep.pages.length;
  return rep;}
 /* পেজ ভাগ: নাম-রো 68px, রো 60px, মোট-রো 60px; content জায়গা ~820px */
 function secPaginate(rep){
@@ -2254,7 +2252,7 @@ function secSheet(){
       +(it.dirLbl?' <span class="hbadge '+(it.dir==='paona'?'mint':'peach')+'">'+it.dirLbl+'</span>':'')+'</span>'
       +'<span class="s" style="display:block">'+act
       +(it.note?' · '+esc(it.note):'')+'</span></span>'
-      +'<span class="amt">'+(it.rin?shareTk(it.closingFloor):shareTk(it.closing))+'</span></label>';}).join('')
+      +'<span class="amt">'+(it.rin&&it.closing<0?'ঋণ '+shareTk(-it.closing):shareTk(it.closing))+'</span></label>';}).join('')
     :'<p class="l" style="text-align:center;margin-top:24px">এই সেকশনে এখনো কোনো হিসাব নেই</p>')
   +'<div class="secfoot"><div class="in"><p id="secfootp"></p>'
   +'<button id="secconfirm" onclick="secConfirm()">✅ এগুলোই পাঠাবো</button></div></div>');
@@ -2293,19 +2291,18 @@ function secCanvas(rep,pageIdx,cv){
  const ink='#1f2937',mu='#667085',grid='#dbe1e7',IN='#0a7a4b',OUT='#c0392b';
  const pages=rep.pages,page=pages[pageIdx]||[];
  const totalPages=rep.totalPages||pages.length;
- const rinPage=pageIdx>=pages.length;
+ const rinPage=false;
  const colIn=meta.colIn.replace(' (+)',''),colOut=meta.colOut.replace(' (−)','');
- const balTk=(rin,v)=>rin?shareTk(Math.max(v,0)):shareTk(v);
+ const balTk=(rin,v)=>rin&&v<0?'ঋণ '+shareTk(-v):shareTk(v);
  x.fillStyle='#ffffff';x.fillRect(0,0,1080,1350);
  /* পাতলা হেডার ব্যান্ড: সেকশন + সময় + পেজ */
  shareRR(x,64,56,952,104,20);x.fillStyle=accent;x.fill();
  x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle='#ffffff';
- const headTitle=rinPage?'ঋণ বিবরণ':meta.title+' হিসাব';
+ const headTitle=meta.title+' হিসাব';
  shareFitFont(x,headTitle,620,800,42);
  x.fillText(headTitle,96,108);
  x.font=shareFont(600,27);x.fillStyle='rgba(255,255,255,.92)';
- const per=rinPage?'কোন তারিখ থেকে ঋণ শুরু হইছে'
-   :rep.range.label+(rep.range.from
+ const per=rep.range.label+(rep.range.from
    ?': '+fd(rep.range.from)+' – '+fd(rep.range.to):': শুরু থেকে আজ');
  x.fillText(shareFit(x,per,620),96,146);
  x.textAlign='right';x.fillStyle='#ffffff';x.font=shareFont(700,28);
@@ -2313,57 +2310,6 @@ function secCanvas(rep,pageIdx,cv){
  x.font=shareFont(600,26);x.fillStyle='rgba(255,255,255,.92)';
  x.fillText('পেজ '+bn(pageIdx+1)+'/'+bn(totalPages),984,146);
  x.textAlign='left';
- if(rinPage){
-  /* v22 ঋণ বিবরণ সরল: তারিখ | বিবরণ | টাকা — মোট ঋণ। আর কিছু নয় */
-  const evs=(rep.rinPages||[])[pageIdx-pages.length]||[];
-  const lastRin=pageIdx===totalPages-1;
-  const e2=[64,208,864,1016];
-  let ry=184;const RCH=58,RRH=60;
-  x.fillStyle='#fde8dd';x.fillRect(64,ry,952,RCH);
-  x.fillStyle='#b03a2e';x.font=shareFont(700,27);
-  x.fillText('তারিখ',88,ry+38);x.fillText('বিবরণ',232,ry+38);
-  x.textAlign='right';x.fillText('টাকা',992,ry+38);x.textAlign='left';
-  x.strokeStyle=grid;x.lineWidth=2;
-  e2.forEach(ex=>{x.beginPath();x.moveTo(ex,ry);x.lineTo(ex,ry+RCH);x.stroke();});
-  x.strokeStyle='#b03a2e';x.lineWidth=3;
-  x.beginPath();x.moveTo(64,ry+RCH);x.lineTo(1016,ry+RCH);x.stroke();
-  ry+=RCH;
-  evs.forEach((r,i)=>{
-   if(i%2===1){x.fillStyle='#f7f9fa';x.fillRect(64,ry,952,RRH);}
-   x.fillStyle='#fdf0ee';x.fillRect(64,ry,952,RRH);
-   x.fillStyle='#c0392b';x.fillRect(64,ry,7,RRH);
-   x.fillStyle=mu;x.font=shareFont(600,26);
-   x.fillText(shareFit(x,shareShortDate(r.d),116),88,ry+39);
-   const desc=((rep.rinNames>1?r.name+': ':'')+r.title).replace(/ · /g,', ');
-   x.fillStyle=ink;x.font=shareFont(650,28);
-   x.save();x.beginPath();x.rect(210,ry+2,650,RRH-4);x.clip();
-   x.fillText(shareFit(x,desc,608),232,ry+39);
-   x.restore();
-   x.textAlign='right';x.fillStyle=OUT;
-   shareFitFont(x,shareTk(r.amt),128,800,30);
-   x.fillText(shareTk(r.amt),992,ry+39);x.textAlign='left';
-   x.strokeStyle=grid;x.lineWidth=2;
-   e2.forEach(ex=>{x.beginPath();x.moveTo(ex,ry);x.lineTo(ex,ry+RRH);x.stroke();});
-   x.beginPath();x.moveTo(64,ry+RRH);x.lineTo(1016,ry+RRH);x.stroke();
-   ry+=RRH;});
-  x.strokeStyle=grid;x.lineWidth=2;x.strokeRect(64,184,952,ry-184);
-  if(lastRin){
-   const sy2=ry+28;
-   shareRR(x,64,sy2,952,104,16);x.fillStyle='#fdf0ee';x.fill();
-   x.strokeStyle='#b03a2e';x.lineWidth=2;x.stroke();
-   x.fillStyle=mu;x.font=shareFont(600,25);
-   x.fillText('সব মিলিয়ে',96,sy2+40);
-   x.fillStyle=OUT;
-   shareFitFont(x,'মোট ঋণ '+shareTk(rep.rinOverall),888,850,40);
-   x.fillText('মোট ঋণ '+shareTk(rep.rinOverall),96,sy2+88);
-  }else{
-   x.fillStyle=mu;x.font=shareFont(600,26);x.textAlign='center';
-   x.fillText('পরের পেজে আছে →',540,ry+56);x.textAlign='left';}
-  x.fillStyle=mu;x.font=shareFont(600,24);x.textAlign='center';
-  x.fillText('হিসাব খাতা, '+fd(today())+', পেজ '+bn(pageIdx+1)+'/'+bn(totalPages),
-    540,1270);
-  x.textAlign='left';
-  return cv;}
  /* কলামের জায়গা: তারিখ | বিবরণ | জমা | খরচ | ঋণ | ব্যালান্স
     (ঋণ কলাম শুধু জমা-খরচে সংসার খরচ থাকলে; নইলে আগের ৫ কলাম) */
  const rinCol=!!rep.hasRinCol;
@@ -2462,11 +2408,11 @@ function secCanvas(rep,pageIdx,cv){
    x.fillStyle=it.inWithOpening?IN:mu;
    shareFitFont(x,it.inWithOpening?'+'+shareTk(it.inWithOpening):'—',fitW,800,30);
    x.fillText(it.inWithOpening?'+'+shareTk(it.inWithOpening):'—',RIN,y+39);
-   const itOut=it.rin?it.coveredOut:it.outTot;
+   const itOut=it.outTot;
    x.fillStyle=itOut?OUT:mu;
    shareFitFont(x,itOut?'−'+shareTk(itOut):'—',fitW,800,30);
    x.fillText(itOut?'−'+shareTk(itOut):'—',ROUT,y+39);
-   if(rinCol){const rn=it.rinNow||0;
+   if(rinCol){const rn=(it.rinNow||0)-(it.rinOpen||0);
     x.fillStyle=rn>0?'#b03a2e':mu;
     const rnTxt=rn>0?shareTk(rn):'—';
     shareFitFont(x,rnTxt,fitW,850,30);
@@ -2491,21 +2437,18 @@ function secCanvas(rep,pageIdx,cv){
       [sbNetV>=0?'সব মিলিয়ে আমি পাব':'সব মিলিয়ে আমি দেব',
        shareTk(Math.abs(sbNetV)),sbNetV>=0?IN:OUT]]
     :rinCol
-     ?[['মোট '+colIn+(rep.tot.openingPos>0?' (শুরুরসহ)':''),'+'+shareTk(rep.tot.inWithOpening),IN],
-       ['মোট '+colOut,'−'+shareTk(rep.tot.covered),OUT],
-       ['ব্যালান্স',shareTk(rep.tot.closingFloor),ink]]
-     :[['মোট '+colIn+(rep.tot.openingPos>0?' (শুরুরসহ)':''),'+'+shareTk(rep.tot.inWithOpening),IN],
+     ?[['মোট '+colIn,'+'+shareTk(rep.tot.inWithOpening),IN],
+       ['মোট '+colOut,'−'+shareTk(rep.tot.out),OUT],
+       ['ব্যালান্স',balTk(true,rep.tot.closing),rep.tot.closing<0?OUT:ink]]
+     :[['মোট '+colIn,'+'+shareTk(rep.tot.inWithOpening),IN],
        ['মোট '+(colOut==='—'?'বেরিয়েছে':colOut),'−'+shareTk(rep.tot.out),OUT],
-       [rep.rin&&rep.tot.closing<0?'ঋণ (জমার বেশি খরচ)':meta.closeLbl,balTk(rep.rin,rep.tot.closing),rep.rin&&rep.tot.closing<0?OUT:ink]];
+       [meta.closeLbl,balTk(rep.rin,rep.tot.closing),rep.rin&&rep.tot.closing<0?OUT:ink]];
   const cw=cells.length>3?232:312;
   cells.forEach((c,i)=>{const cx=96+i*cw;
    x.fillStyle=mu;shareFitFont(x,c[0],cw-24,600,25);
    x.fillText(shareFit(x,c[0],cw-24),cx,sy+40);
    x.fillStyle=c[2];shareFitFont(x,c[1],cw-24,850,38);
    x.fillText(shareFit(x,c[1],cw-24),cx,sy+86);});
-  if(pageIdx<totalPages-1){
-   x.fillStyle=mu;x.font=shareFont(600,26);x.textAlign='center';
-   x.fillText('পরের পেজে ঋণ বিবরণ আছে →',540,sy+sh+52);x.textAlign='left';}
  }else{
   x.fillStyle=mu;x.font=shareFont(600,26);x.textAlign='center';
   x.fillText('পরের পেজে আছে →',540,y+56);x.textAlign='left';
