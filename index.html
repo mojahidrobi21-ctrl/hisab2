@@ -632,6 +632,10 @@ label>.amtrow{margin-top:6px}
 .statsrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px solid var(--bd);font-size:15px}
 .statsrow b{font-weight:850;white-space:nowrap}
 .statsrow .peach{color:var(--out)} .statsrow .mint{color:var(--minttx)}
+
+.statscard .st-users{display:block;font-size:17px;font-weight:800;margin-bottom:2px}
+.statscard .st-users b{font-size:27px;font-weight:850}
+.statscard .st-sep{display:block;border-top:1px solid var(--bd);margin:12px 0}
 </style>
 </head>
 <body>
@@ -1079,6 +1083,34 @@ function tab(k){tb=k;buildTabs();const e=$(k);if(e&&e.classList){e.classList.rem
 function fabGo(){({dep:openAdd,wf:openW,bk:bkNew,sp:spNew,sb:sbNew,hp:hpNew})[tb]()}
 function renderAll(){render();wr();bkR();spR();sbR();hpR()}
 let obOpen=false;
+const UC_KEY='hisabkhata_mojahidrobi21_users_v1';
+const UC_BASE='https://countapi.mileshilliard.com/api/v1';
+const UC_FLAG='amanot_user_counted_v1',UC_CACHE='amanot_user_total_v1';
+const UC_DEMO=false;
+let _ucTotal=null,_ucStale=false;
+function ucCached(){try{const v=parseInt(localStorage.getItem(UC_CACHE),10);
+ return isFinite(v)?v:null}catch(e){return null}}
+function ucText(){if(UC_DEMO)return '—';
+ const v=_ucTotal!==null?_ucTotal:ucCached();return v===null?'…':bn(v)}
+function ucHint(){if(UC_DEMO)return 'ডেমোতে আসল ব্যবহারকারী গোনা হয় না';
+ return 'আজ থেকে গোনা হচ্ছে · এক ফোনে একবারই গোনা হয়'
+  +(_ucStale&&ucCached()!==null?' · শেষ জানা সংখ্যা দেখাচ্ছে':'')}
+function ucPaint(){const n=$('ucnum'),t=$('uchint');
+ if(n)n.textContent=ucText();if(t)t.textContent=ucHint()}
+async function userCountInit(){
+ if(UC_DEMO)return null;
+ let counted=false;
+ try{counted=!!localStorage.getItem(UC_FLAG)}catch(e){}
+ try{
+  const r=await fetch(UC_BASE+'/'+(counted?'get':'hit')+'/'+UC_KEY);
+  if(!r.ok)throw new Error('countapi '+r.status);
+  const d=await r.json(),v=Number(d&&d.value);
+  if(!isFinite(v))throw new Error('countapi value');
+  _ucTotal=v;_ucStale=false;
+  try{localStorage.setItem(UC_CACHE,String(v));
+      if(!counted)localStorage.setItem(UC_FLAG,'1')}catch(e){}
+ }catch(e){_ucStale=true}
+ ucPaint();return _ucTotal}
 function statsCounts(){
  const nm=a=>(a||[]).map(x=>(x.name||'').trim().toLowerCase()).filter(Boolean);
  const uniq=new Set([...nm(S.people),...nm(S.sp),...nm(S.shopBaki),...nm(S.wifi),...nm(S.hp)]);
@@ -1095,6 +1127,9 @@ function statsToggle(){const c=$('statscard'),d=$('statsdetail');if(!c||!d)retur
 function statsCard(){const c=statsCounts();
  const row=(t,v,cls)=>'<div class="statsrow"><span>'+t+'</span><b class="'+(cls||'')+'">'+bn(v)+'</b></div>';
  return '<button class="statscard" id="statscard" onclick="statsToggle()">'
+  +'<span class="st-users">👥 অ্যাপ ব্যবহারকারী মোট: <b id="ucnum">'+ucText()+'</b> জন</span>'
+  +'<span class="st-hint" id="uchint">'+ucHint()+'</span>'
+  +'<span class="st-sep"></span>'
   +'<span class="st-top"><span><span class="st-lbl">👥 মোট ব্যক্তি/খাতা</span>'
   +'<span class="st-num" style="display:block">'+bn(c.total)+' জন/টি</span>'
   +'<span class="st-hint">আপনার হিসাবের মোট মানুষ আর খাতা — বিস্তারিত দেখতে চাপ দিন</span></span>'
@@ -1107,11 +1142,11 @@ function statsCard(){const c=statsCounts();
   +row('📶 মাসিক বিল গ্রাহক',c.wf)+row('🤲 সহযোগিতা ব্যক্তি',c.hp)
   +row('🧾 মোট লেনদেন',c.tx)
   +'</span></button>'}
-function openMods(first){obOpen=!!first;const m=S.mods||[];show(`<h1>${first?'স্বাগতম! 👋':'⚙ খাতা বাছুন'}</h1>${statsCard()}<p class="l">কী ধরনের হিসাব রাখবেন? এক বা একাধিক বাছুন। পরে যখন খুশি বদলানো যাবে।</p>${Object.keys(MODS).map(k=>`<label class="mod"><input type="checkbox" value="${k}" ${m.includes(k)?'checked':''}><span class="mi">${MODS[k].i}</span><span><b>${MODS[k].n}</b><small>${MODS[k].d}</small></span></label>`).join('')}<button style="width:100%;margin-top:16px" onclick="saveMods()">${first?'শুরু করুন':'সেভ করুন'}</button>`)}
+function openMods(first){obOpen=!!first;const m=S.mods||[];userCountInit();show(`<h1>${first?'স্বাগতম! 👋':'⚙ খাতা বাছুন'}</h1>${statsCard()}<p class="l">কী ধরনের হিসাব রাখবেন? এক বা একাধিক বাছুন। পরে যখন খুশি বদলানো যাবে।</p>${Object.keys(MODS).map(k=>`<label class="mod"><input type="checkbox" value="${k}" ${m.includes(k)?'checked':''}><span class="mi">${MODS[k].i}</span><span><b>${MODS[k].n}</b><small>${MODS[k].d}</small></span></label>`).join('')}<button style="width:100%;margin-top:16px" onclick="saveMods()">${first?'শুরু করুন':'সেভ করুন'}</button>`)}
 function saveMods(){obOpen=false;const v=[...document.querySelectorAll('.mod input:checked')].map(i=>i.value);if(!v.length)return;S.mods=['dep','bk','sp','sb','hp','wf'].filter(k=>v.includes(k));save();closeS();buildTabs();renderAll()}
 function togPriv(){const on=!document.body.classList.contains('priv');document.body.classList.toggle('priv',on);try{localStorage.setItem('amanot_priv',on?'1':'0')}catch(e){}document.querySelectorAll('.rv').forEach(e=>e.classList.remove('rv'));toast(on?'👁 টাকার অঙ্ক ঝাপসা। অঙ্কে ট্যাপ করলে দেখাবে':'👁 টাকার অঙ্ক সবসময় দেখাবে')}
 document.addEventListener('click',e=>{if(!document.body.classList.contains('priv'))return;const t=e.target.closest('.amt,.hero>b,.row b,.bv,.tx b,.bar .bt b,.sm b,.hn span');if(t&&!t.classList.contains('rv')){e.stopPropagation();e.preventDefault();t.classList.add('rv');const bx=t.closest('.hero,.sm');if(bx)bx.querySelectorAll('.amt,.hero>b,.row b,.bv,.tx b,.bar .bt b,.sm b,.hn span').forEach(z=>z.classList.add('rv'))}},true);
-function boot(){try{if(localStorage.getItem('amanot_priv')!=='0')document.body.classList.add('priv')}catch(e){document.body.classList.add('priv')}load();normS();try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}buildTabs();renderAll();syncLbl();if(!S.mods)openMods(true);autoSync()}
+function boot(){try{if(localStorage.getItem('amanot_priv')!=='0')document.body.classList.add('priv')}catch(e){document.body.classList.add('priv')}load();normS();try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}buildTabs();renderAll();syncLbl();userCountInit();if(!S.mods)openMods(true);autoSync()}
 
 /* ===== ছবি (একাধিক) ===== */
 const MAXV=1.5e9;
