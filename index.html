@@ -2028,11 +2028,20 @@ function secReportData(sec,ids,period,custom){
   const inTot=rows.filter(r=>r.amt>0).reduce((s,r)=>s+r.amt,0);
   const outTot=rows.filter(r=>r.amt<0).reduce((s,r)=>s-r.amt,0);
   const rinTot=rows.reduce((s,r)=>s+(r.rinPart||0),0);
-  return{...it,rows,opening,inTot,outTot,rinTot,outNormal:outTot-rinTot,
-         closing:opening+inTot-outTot};});
+  const rinReduced=rows.reduce((s,r)=>s+(r.rinReduce||0),0);
+  const closing=opening+inTot-outTot;
+  return{...it,rows,opening,inTot,outTot,rinTot,rinGross:rinTot,rinReduced,
+         rinNet:rinTot-rinReduced,outNormal:outTot-rinTot,closing,
+         rinOpen:it.rin?Math.max(-opening,0):0,
+         rinNow:it.rin?Math.max(-closing,0):0};});
  const tot={in:items.reduce((s,i)=>s+i.inTot,0),
             out:items.reduce((s,i)=>s+i.outTot,0),
             rin:items.reduce((s,i)=>s+(i.rinTot||0),0),
+            rinGross:items.reduce((s,i)=>s+(i.rinGross||0),0),
+            rinReduced:items.reduce((s,i)=>s+(i.rinReduced||0),0),
+            rinNet:items.reduce((s,i)=>s+(i.rinNet||0),0),
+            rinOpen:items.reduce((s,i)=>s+(i.rinOpen||0),0),
+            rinNow:items.reduce((s,i)=>s+(i.rinNow||0),0),
             outNormal:items.reduce((s,i)=>s+(i.outNormal||0),0),
             opening:items.reduce((s,i)=>s+i.opening,0),
             closing:items.reduce((s,i)=>s+i.closing,0)};
@@ -2127,7 +2136,7 @@ function secSheet(){
      const act=it.rows.length
        ?bn(it.rows.length)+'টি লেনদেন · '+meta.colIn.split(' ')[0]+' '+shareTk(it.inTot)
         +' · '+meta.colOut.split(' ')[0]+' '+shareTk(it.outNormal)
-        +(it.rinTot?' · ঋণ '+shareTk(it.rinTot):'')
+        +(it.rinNow?' · এখন ঋণ '+shareTk(it.rinNow):'')
        :'এই সময়ে লেনদেন নেই';
      return '<label class="selrow'+(_sec.sel.has(it.id)?' on':'')+'">'
       +'<input type="checkbox" '+(_sec.sel.has(it.id)?'checked':'')
@@ -2254,12 +2263,14 @@ function secCanvas(rep,pageIdx,cv){
       :(r.rinReduce>0?'ঋণ কমল '+shareTk(r.rinReduce):'');
     const descFull=(rinLbl?r.title+' · '+rinLbl
       :r.title+(r.sub?', '+r.sub:'')).replace(/ · /g,', ');
-    const desc=rinLbl?descFull
-      :(x.measureText(descFull).width<=descW?descFull
-        :shareFit(x,r.title.replace(/ · /g,', '),descW));
     if(rinLbl){x.fillStyle=r.rinPart>0?'#b03a2e':'#137a4a';
-     shareFitFont(x,desc,descW,700,28);}
-    x.fillText(desc,descX,y+39);
+     x.font=shareFont(700,28);}
+    const desc=rinLbl
+      ?shareFit(x,r.title.replace(/ · /g,', '),
+          Math.max(60,descW-x.measureText(', '+rinLbl).width))+', '+rinLbl
+      :shareFit(x,descFull,descW);
+    x.save();x.beginPath();x.rect(edges[1]+2,y+2,edges[2]-edges[1]-4,RH-4);x.clip();
+    x.fillText(desc,descX,y+39);x.restore();
     x.textAlign='right';
     if(r.amt>0){x.fillStyle=IN;
      shareFitFont(x,'+'+shareTk(r.amt),fitW,750,30);
@@ -2281,7 +2292,7 @@ function secCanvas(rep,pageIdx,cv){
   /* মোট-রো (শেষ chunk-এ): মোট জমা | মোট বেরিয়েছে | শেষ জমা */
   if(chunk.last){
    x.fillStyle=tint2;x.fillRect(64,y,952,TH);
-   if(rinCol){x.fillStyle=it.rinTot?'#fde8dd':'#fff8f5';
+   if(rinCol){x.fillStyle=it.rinNow?'#fde8dd':'#fff8f5';
     x.fillRect(728,y,136,TH);}
    x.fillStyle=ink;x.font=shareFont(800,29);x.fillText('মোট',88,y+39);
    x.textAlign='right';
@@ -2292,9 +2303,9 @@ function secCanvas(rep,pageIdx,cv){
    x.fillStyle=itOut?OUT:mu;
    shareFitFont(x,itOut?'−'+shareTk(itOut):'—',fitW,800,30);
    x.fillText(itOut?'−'+shareTk(itOut):'—',ROUT,y+39);
-   if(rinCol){x.fillStyle=it.rinTot?'#b03a2e':mu;
-    shareFitFont(x,it.rinTot?shareTk(it.rinTot):'—',fitW,850,30);
-    x.fillText(it.rinTot?shareTk(it.rinTot):'—',RRIN,y+39);}
+   if(rinCol){x.fillStyle=it.rinNow?'#b03a2e':mu;
+    shareFitFont(x,it.rinNow?shareTk(it.rinNow):'—',fitW,850,30);
+    x.fillText(it.rinNow?shareTk(it.rinNow):'—',RRIN,y+39);}
    x.fillStyle=it.rin&&it.closing<0?OUT:ink;
    shareFitFont(x,balTk(it.rin,it.closing),140,850,32);
    x.fillText(balTk(it.rin,it.closing),RBAL,y+39);x.textAlign='left';
@@ -2305,7 +2316,7 @@ function secCanvas(rep,pageIdx,cv){
  x.strokeStyle=grid;x.lineWidth=2;x.strokeRect(64,184,952,y-184);
  /* নিচে সহজ মোট-বাক্স (শেষ পেজে) */
  if(pageIdx===pages.length-1){
-  const sy=y+28,sh=104;
+  const sy=y+28,sh=rinCol?150:104;
   shareRR(x,64,sy,952,sh,16);x.fillStyle=tint2;x.fill();
   x.strokeStyle=accent;x.lineWidth=2;x.stroke();
   const sbNetV=(rep.totPaona||0)-(rep.totDena||0);
@@ -2317,7 +2328,7 @@ function secCanvas(rep,pageIdx,cv){
     :rinCol
      ?[['মোট '+colIn,'+'+shareTk(rep.tot.in),IN],
        ['মোট '+colOut,'−'+shareTk(rep.tot.outNormal),OUT],
-       ['মোট ঋণ',shareTk(rep.tot.rin||0),'#b03a2e'],
+       ['এখন ঋণ',shareTk(rep.tot.rinNow||0),'#b03a2e'],
        [rep.rin&&rep.tot.closing<0?'ঋণ (জমার বেশি খরচ)':meta.closeLbl,balTk(rep.rin,rep.tot.closing),rep.rin&&rep.tot.closing<0?OUT:ink]]
      :[['মোট '+colIn,'+'+shareTk(rep.tot.in),IN],
        ['মোট '+(colOut==='—'?'বেরিয়েছে':colOut),'−'+shareTk(rep.tot.out),OUT],
@@ -2325,9 +2336,15 @@ function secCanvas(rep,pageIdx,cv){
   const cw=cells.length>3?232:312;
   cells.forEach((c,i)=>{const cx=96+i*cw;
    x.fillStyle=mu;shareFitFont(x,c[0],cw-24,600,25);
-   x.fillText(c[0],cx,sy+40);
+   x.fillText(shareFit(x,c[0],cw-24),cx,sy+40);
    x.fillStyle=c[2];shareFitFont(x,c[1],cw-24,850,38);
-   x.fillText(c[1],cx,sy+86);});
+   x.fillText(shareFit(x,c[1],cw-24),cx,sy+86);});
+  if(rinCol){x.fillStyle=mu;x.font=shareFont(600,24);
+   const rinLine='ঋণ থেকে মোট খরচ '+shareTk(rep.tot.rinGross||0)
+    +' · ঋণ কমেছে '+shareTk(rep.tot.rinReduced||0)
+    +(rep.tot.rinOpen?' · শুরুর ঋণ '+shareTk(rep.tot.rinOpen):'')
+    +' · এখন ঋণ '+shareTk(rep.tot.rinNow||0);
+   x.fillText(shareFit(x,rinLine,888),96,sy+128);}
  }else{
   x.fillStyle=mu;x.font=shareFont(600,26);x.textAlign='center';
   x.fillText('পরের পেজে আছে →',540,y+56);x.textAlign='left';
