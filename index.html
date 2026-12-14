@@ -1147,8 +1147,8 @@ const bkAcc=b=>{const m={};b.tx.forEach(x=>{const k=x.acc||'নির্ধা�
 const ACCS=()=>[...new Set(S.bk.flatMap(b=>b.tx.map(x=>x.acc)).filter(Boolean))];
 let cb=null,bmo='o';
 function bkR(){const L=S.bk;let mo=0;L.forEach(b=>b.tx.forEach(x=>{if(x.t==='o'&&x.d.slice(0,7)===ym0())mo+=x.a}));
- $('bkh').innerHTML=`<small>সব খাতায় বর্তমান জমা</small><b>${tk(L.reduce((s,b)=>s+bkB(b),0))}</b><div class="row"><div>খাতা<b>${bn(L.length)}</b></div><div>এই মাসে খরচ<b>${tk(mo)}</b></div><div>ঋণ বাকি<b>${tk(L.reduce((s,b)=>s+bkOwed(b),0))}</b></div></div>`;
- $('bkl').innerHTML=L.map(b=>`<div class="card" onclick="bkO(${b.id})"><span class="av" style="--h:${(b.id*47)%360}">${esc((b.name||'?').trim().charAt(0))}</span><div class="cm"><div class="n">${esc(b.name)}</div><div class="s">${b.tx.length?'সর্বশেষ: '+fd(b.tx[b.tx.length-1].d):'কোনো লেনদেন নেই'}${bkOwed(b)?' · ঋণ বাকি '+tk(bkOwed(b)):''}</div></div><div class="amt${bkRin(b,bkB(b))?' rin':''}">${bkTk(b,bkB(b))}</div></div>`).join('')||'<div class="empty">📒<br>"＋ নতুন খাতা" চেপে শুরু করুন<br><small>যেমন: সংসার খরচ, বিদেশের টাকা, ব্যবসা</small></div>'}
+ $('bkh').innerHTML=`<small>সব খাতায় বর্তমান জমা</small><b>${tk(L.reduce((s,b)=>s+bkB(b),0))}</b><div class="row"><div>খাতা<b>${bn(L.length)}</b></div><div>এই মাসে খরচ<b>${tk(mo)}</b></div><div>নেওয়া ঋণ বাকি<b>${tk(L.reduce((s,b)=>s+bkOwed(b),0))}</b></div></div>`;
+ $('bkl').innerHTML=L.map(b=>`<div class="card" onclick="bkO(${b.id})"><span class="av" style="--h:${(b.id*47)%360}">${esc((b.name||'?').trim().charAt(0))}</span><div class="cm"><div class="n">${esc(b.name)}</div><div class="s">${b.tx.length?'সর্বশেষ: '+fd(b.tx[b.tx.length-1].d):'কোনো লেনদেন নেই'}${bkOwed(b)?' · কারো কাছ থেকে নেওয়া ঋণ বাকি '+tk(bkOwed(b)):''}</div></div><div class="amt${bkRin(b,bkB(b))?' rin':''}">${bkTk(b,bkB(b))}</div></div>`).join('')||'<div class="empty">📒<br>"＋ নতুন খাতা" চেপে শুরু করুন<br><small>যেমন: সংসার খরচ, বিদেশের টাকা, ব্যবসা</small></div>'}
 function bkNew(){show(`<h1>নতুন খাতা</h1><input id="bn1" placeholder="খাতার নাম (যেমন: সংসার খরচ)"><div class="chips">${['সংসার খরচ','বিদেশের টাকা','ব্যবসা','ব্যক্তিগত'].map(n=>`<button class="g" onclick="$('bn1').value='${n}'">${n}</button>`).join('')}</div><div class="tabs"><button class="g" onclick="closeS()">বাতিল</button><button onclick="bkAdd()">তৈরি করুন</button></div>`)}
 function bkAdd(){const n=$('bn1').value.trim();if(!n)return;S.bk.push({id:Date.now(),name:n,tx:[]});save();closeS();bkR()}
 function bkO(id){cb=S.bk.find(b=>b.id===id);bmo='o';bkD()}
@@ -1156,9 +1156,9 @@ const WHY=()=>[...new Set(S.bk.flatMap(b=>b.tx.map(x=>x.why)).filter(Boolean))];
 function bkD(){const b=cb,mon=b.tx.filter(x=>x.t==='o'&&x.d.slice(0,7)===ym0()),C={};mon.forEach(x=>{const k=x.why||'অন্যান্য';C[k]=(C[k]||0)+x.a});
  const cs_=Object.entries(C).sort((a,c)=>c[1]-a[1]),mx=cs_.length?cs_[0][1]:1,mt=mon.reduce((s,x)=>s+x.a,0),W=WHY();
  show(`<div class="ph"><h1>${esc(b.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('bkD')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
- <div class="hero"><small>বর্তমান জমা</small><b${bkRin(b,bkB(b))?' class="rin"':''}>${bkTk(b,bkB(b))}</b><div class="row"><div>মোট জমা<b>${tk(b.tx.filter(x=>x.t==='i').reduce((s,x)=>s+x.a,0))}</b></div><div>এই মাসে খরচ<b>${tk(mt)}</b></div><div>ঋণ বাকি<b>${tk(bkOwed(b))}</b></div></div></div>
+ <div class="hero"><small>${bkRin(b,bkB(b))?'ঋণ (জমার বেশি খরচ)':'বর্তমান জমা'}</small><b${bkRin(b,bkB(b))?' class="rin"':''}>${bkTk(b,bkB(b))}</b><div class="row"><div>মোট জমা<b>${tk(b.tx.filter(x=>x.t==='i').reduce((s,x)=>s+x.a,0))}</b></div><div>এই মাসে খরচ<b>${tk(mt)}</b></div><div>নেওয়া ঋণ বাকি<b>${tk(bkOwed(b))}</b></div></div></div>
  ${b.tx.length?`<h3>টাকা কোথায় আছে</h3>`+bkAcc(b).map(o=>`<div class="tx"><div>${o.ln?'🤝 ঋণ — ':'🏦 '}${esc(o.n)}<span>${o.ld?(o.ln?'ঋণ নেওয়া: ':'সর্বশেষ জমা: ')+fd(o.ld):''}</span></div><div><b class="${o.b<0?'out':'in'}">${bkTk(b,o.b)}</b></div></div>`).join(''):''}
- ${bkOwe(b).length?`<h3>ঋণ — আমি যাদের কাছে ঋণী</h3>`+bkOwe(b).map(o=>`<div class="tx"><div>🤝 ${esc(o.n)}<span>নিয়েছি ${tk(o.b)} · শোধ ${tk(o.p)}</span></div><div><b class="${o.b-o.p>0?'out':'in'}">${o.b-o.p>0?'বাকি '+tk(o.b-o.p):'শোধ ✓'}</b></div></div>`).join(''):''}
+ ${bkOwe(b).length?`<h3>কারো কাছ থেকে নেওয়া ঋণ — আমি যাদের কাছে ঋণী</h3>`+bkOwe(b).map(o=>`<div class="tx"><div>🤝 ${esc(o.n)}<span>নিয়েছি ${tk(o.b)} · শোধ ${tk(o.p)}</span></div><div><b class="${o.b-o.p>0?'out':'in'}">${o.b-o.p>0?'বাকি '+tk(o.b-o.p):'শোধ ✓'}</b></div></div>`).join(''):''}
  ${cs_.length?`<h3>এই মাসের খরচ, কিসে কত</h3>`+cs_.map(([k,v])=>`<div class="bar"><div class="bt"><span>${esc(k)}</span><b>${tk(v)}</b></div><div class="bf"><i style="width:${Math.max(4,v/mx*100)}%"></i></div></div>`).join(''):''}
  <div class="tabs"><button class="${bmo==='i'?'':'g'}" onclick="bmo='i';bkD()">＋ জমা / আয়</button><button class="${bmo==='o'?'':'g'}" onclick="bmo='o';bkD()">− খরচ</button></div>
  <div class="tabs"><button class="${bmo==='b'?'':'g'}" onclick="bmo='b';bkD()">🤝 ঋণ নিলাম</button><button class="${bmo==='p'?'':'g'}" onclick="bmo='p';bkD()">↩ ঋণ শোধ</button></div>
@@ -1174,10 +1174,10 @@ async function bkTx(){const a=+$('ba').value,w=$('bwn');if(!(a>0)){w.textContent
  if(bmo==='p'){const O=bkOwe(cb).find(o=>o.n===why0),ow=O?O.b-O.p:0;if(a>ow&&!w.dataset.ok2){w.textContent='⚠ '+why0+'-এর ঋণ বাকি '+tk(ow)+', এর চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok2=1;return}}
  const id=Date.now(),why=$('bw').value.trim(),d=$('bd').value||today(),m=$('bmd').value,n=$('bn2').value.trim(),bl=await savePhotos('k'+id,$('bs').files);
  cb.tx.push({id,t:bmo,a,d,why,acc,m,s:bl.length,n});
- noteN(({o:'🧾 খরচ: ',i:'💵 জমা: ',b:'🤝 ঋণ নিলাম: ',p:'↩ ঋণ শোধ: '}[bmo])+cb.name+' · '+tk(a)+(why?'\n'+(bmo==='b'||bmo==='p'?'👤 ':'📝 ')+why:'')+(acc&&bmo!=='b'?'\n🏦 '+acc:'')+'\n📅 '+fd(d)+' · 💳 '+m+(n?'\n'+n:'')+'\nএখন মোট জমা: '+bkTk(cb,bkB(cb))+(bkOwed(cb)?'\n🤝 ঋণ বাকি: '+tk(bkOwed(cb)):''),bl);save();bkR();bkD()}
+ noteN(({o:'🧾 খরচ: ',i:'💵 জমা: ',b:'🤝 ঋণ নিলাম: ',p:'↩ ঋণ শোধ: '}[bmo])+cb.name+' · '+tk(a)+(why?'\n'+(bmo==='b'||bmo==='p'?'👤 ':'📝 ')+why:'')+(acc&&bmo!=='b'?'\n🏦 '+acc:'')+'\n📅 '+fd(d)+' · 💳 '+m+(n?'\n'+n:'')+'\nএখন '+(bkRin(cb,bkB(cb))?'ঋণ (জমার বেশি খরচ): ':'মোট জমা: ')+bkTk(cb,bkB(cb))+(bkOwed(cb)?'\n🤝 কারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(cb)):''),bl);save();bkR();bkD()}
 function bkDel(id){if(!confirm('এই লেনদেন মুছবেন?'))return;const x=cb.tx.find(t=>t.id===id);delImgs('k'+id,x.s||0);note('🗑 মুছেছেন: '+cb.name+' · '+(x.why||'')+' '+tk(x.a));tomb(id);cb.tx=cb.tx.filter(t=>t.id!==id);(S.shopBaki||[]).forEach(s=>(s.tx||[]).forEach(z=>{if(z.expId===id){delete z.expId;delete z.expBk}}));save();bkR();bkD()}
 function bkRm(){if(!confirm(cb.name+' খাতা পুরো মুছবেন?'))return;note('🗑 খাতা মুছেছেন: '+cb.name);tomb(cb.id);S.bk=S.bk.filter(b=>b!==cb);save();closeS();bkR()}
-function bkStmt(){const b=cb,t=b.name+' এর হিসাব\n'+b.tx.map(x=>fd(x.d)+': '+({i:'জমা +',o:'খরচ −',b:'ঋণ নিলাম +',p:'ঋণ শোধ −'}[x.t])+tk(x.a)+(x.why?' ('+x.why+')':'')).join('\n')+'\nবর্তমান জমা: '+bkTk(b,bkB(b));
+function bkStmt(){const b=cb,t=b.name+' এর হিসাব\n'+b.tx.map(x=>fd(x.d)+': '+({i:'জমা +',o:'খরচ −',b:'ঋণ নিলাম +',p:'ঋণ শোধ −'}[x.t])+tk(x.a)+(x.why?' ('+x.why+')':'')).join('\n')+'\n'+(bkRin(b,bkB(b))?'ঋণ (জমার বেশি খরচ): ':'বর্তমান জমা: ')+bkTk(b,bkB(b))+(bkOwed(b)?'\nকারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(b)):'');
  try{navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে'))}catch(e){prompt('কপি করুন',t)}}
 
 /* ===== দোকান / প্রেস ===== */
@@ -1821,9 +1821,11 @@ function secItems(sec){
    id:b.id,name:b.name,hue:(b.id*47)%360,rin:isSongsar(b),
    txs:shareSort(b.tx).map(x=>({d:x.d,id:x.id,amt:isUp(x)?x.a:-x.a,
      title:bkLbl(x),sub:(x.acc?'🏦 '+x.acc:'')+(x.m?' · '+x.m:'')+(x.n?' · '+x.n:'')})),
-   badge:rin?bkTk(b,bl):(owed>0?'ঋণ বাকি '+shareTk(owed):'খাতা'),
+   badge:rin?'বাড়তি ঋণ '+shareTk(-bl)
+        :(owed>0?'কারো কাছ থেকে নেওয়া ঋণ বাকি '+shareTk(owed):'খাতা'),
    badgeKind:(rin||owed>0)?'peach':'mint',
-   note:[rin?'⚠️ '+bkTk(b,bl):'',owed>0?'⚠️ ঋণ বাকি '+shareTk(owed):'']
+   note:[rin?'⚠️ জমার বেশি খরচ — বাড়তি ঋণ '+shareTk(-bl):'',
+         owed>0?'কারো কাছ থেকে নেওয়া ঋণ বাকি '+shareTk(owed):'']
      .filter(Boolean).join(' · ')}});
  if(sec==='sp')return (S.sp||[]).map(c=>{const due=spD(c);return{
    id:c.id,name:c.name,hue:(c.id*47)%360,
@@ -1869,7 +1871,9 @@ function secReportData(sec,ids,period,custom){
                        .reduce((s,x)=>s+x.amt,0);
   let run=opening;
   const rows=it.txs.filter(x=>secInRange(x.d,range)).map(x=>{
-   run+=x.amt;return{d:x.d,title:x.title,sub:x.sub,amt:x.amt,run};});
+   const prev=run;run+=x.amt;
+   return{d:x.d,title:x.title,sub:x.sub,amt:x.amt,run,
+          rinCross:!!it.rin&&prev>=0&&run<0};});
   const inTot=rows.filter(r=>r.amt>0).reduce((s,r)=>s+r.amt,0);
   const outTot=rows.filter(r=>r.amt<0).reduce((s,r)=>s-r.amt,0);
   return{...it,rows,opening,inTot,outTot,closing:opening+inTot-outTot};});
@@ -2075,9 +2079,11 @@ function secCanvas(rep,pageIdx,cv){
     x.fillStyle=mu;x.font=shareFont(600,27);
     x.fillText(shareFit(x,shareShortDate(r.d),140),88,y+39);
     x.fillStyle=ink;x.font=shareFont(650,28);
-    const descFull=(r.title+(r.sub?', '+r.sub:'')).replace(/ · /g,', ');
-    const desc=x.measureText(descFull).width<=264?descFull
-      :shareFit(x,r.title.replace(/ · /g,', '),264);
+    const descFull=(r.rinCross?r.title+' · বাড়তি অংশ ঋণ':r.title+(r.sub?', '+r.sub:'')).replace(/ · /g,', ');
+    const desc=r.rinCross?descFull
+      :(x.measureText(descFull).width<=264?descFull
+        :shareFit(x,r.title.replace(/ · /g,', '),264));
+    if(r.rinCross)shareFitFont(x,desc,264,650,28);
     x.fillText(desc,232,y+39);
     x.textAlign='right';
     if(r.amt>0){x.fillStyle=IN;
@@ -2124,7 +2130,7 @@ function secCanvas(rep,pageIdx,cv){
        shareTk(Math.abs(sbNetV)),sbNetV>=0?IN:OUT]]
     :[['মোট '+colIn,'+'+shareTk(rep.tot.in),IN],
       ['মোট '+(colOut==='—'?'বেরিয়েছে':colOut),'−'+shareTk(rep.tot.out),OUT],
-      [meta.closeLbl,balTk(rep.rin,rep.tot.closing),rep.rin&&rep.tot.closing<0?OUT:ink]];
+      [rep.rin&&rep.tot.closing<0?'ঋণ (জমার বেশি খরচ)':meta.closeLbl,balTk(rep.rin,rep.tot.closing),rep.rin&&rep.tot.closing<0?OUT:ink]];
   cells.forEach((c,i)=>{const cx=96+i*312;
    x.fillStyle=mu;x.font=shareFont(600,25);
    x.fillText(shareFit(x,c[0],280),cx,sy+40);
