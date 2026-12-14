@@ -668,13 +668,22 @@ label>.amtrow{margin-top:6px}
 .updtoast.on{display:flex}
 .updtoast button{margin-left:auto;flex:none;background:none;border:none;color:#137a4a;font-size:16px;font-weight:850;cursor:pointer;padding:2px 6px}
 .st-ver{display:block;font-size:13px;font-weight:750;color:var(--mu);margin-top:3px}
+
+/* ===== v27: সেকশন টেক্সট শেয়ার — WhatsApp / Messenger / imo লোগো বাটন ===== */
+.txtshare{margin:11px 0 4px}
+.txtshare .tslbl{font-size:13.5px;font-weight:800;color:var(--mu);margin:0 2px 7px}
+.txtshare .tsrow{display:flex;gap:8px}
+.txtshare .tsbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px 9px;border-radius:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:13px;font-weight:800;cursor:pointer;box-shadow:var(--sh)}
+.txtshare .tsbtn:active{transform:scale(.97)}
+.txtshare .tsbtn svg{width:30px;height:30px;display:block}
+.txtshare .tsother{width:100%;margin-top:8px;padding:10px;border-radius:14px;border:1px solid var(--bd);background:transparent;color:var(--mu);font-size:13.5px;font-weight:750;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v26</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
+<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v27</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
-<div id="dep"><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
+<div id="dep"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsrow"><button class="tsbtn" onclick="secTextShare('dep','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secTextShare('dep','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secTextShare('dep','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secTextShare('dep','other')">অন্য অ্যাপে শেয়ার</button></div><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
 <div class="row"><div>ব্যক্তি<b id="cnt">০</b></div><div>আজ জমা<b id="tin">৳০</b></div><div>আজ উত্তোলন<b id="tout">৳০</b></div></div><div class="row"><div>ফেরত বাকি (ঋণ ও আমার নেওয়া)<b id="tloan">৳০</b></div></div><div class="row"><div class="shoprow" onclick="goSb()">🤝 দেনা-পাওনা ›<b id="tshop">আমি দেব ৳০ · আমি পাব ৳০</b></div></div></div>
 
 <div id="hang" class="hang"></div>
@@ -682,13 +691,13 @@ label>.amtrow{margin-top:6px}
 <div class="listhd">সবাই</div>
 <input id="q" placeholder="🔍 নাম দিয়ে খুঁজুন" oninput="render()">
 <div id="list"></div></div>
-<div id="wf" style="display:none"><div class="mn"><button class="g" onclick="mv(-1)">‹</button><b id="mlb"></b><button class="g" onclick="mv(1)">›</button></div>
+<div id="wf" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsrow"><button class="tsbtn" onclick="secTextShare('wf','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secTextShare('wf','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secTextShare('wf','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secTextShare('wf','other')">অন্য অ্যাপে শেয়ার</button></div><div class="mn"><button class="g" onclick="mv(-1)">‹</button><b id="mlb"></b><button class="g" onclick="mv(1)">›</button></div>
 <div class="hero"><small>এই মাসে আদায়</small><b id="wc">৳০</b><div class="row"><div>বাকি<b id="wd">৳০</b></div><div>মোট বিল<b id="we">৳০</b></div><div>গ্রাহক<b id="wn2">০</b></div></div></div>
 <div id="wwarn"></div><div class="chips" id="wch"></div><div id="wl"></div></div>
-<div id="bk" style="display:none"><div class="hero" id="bkh"></div><div id="bkl"></div></div>
-<div id="sp" style="display:none"><div class="hero" id="sph"></div><input id="spq" placeholder="🔍 কাস্টমার খুঁজুন" oninput="spR()"><div id="spl"></div></div>
-<div id="sb" style="display:none"><div class="sbhd"><h2>🤝 দেনা-পাওনা</h2><p>আমি যাদের দেব, আর যাদের কাছে পাব — দোকান বা মানুষ</p></div><div class="hero" id="sbhero"></div><input id="sbq" placeholder="🔍 দোকান / মানুষের নাম দিয়ে খুঁজুন" oninput="sbR()"><div id="sbl"></div></div>
-<div id="hp" style="display:none"><div class="mn"><button class="g" onclick="hpMv(-1)">‹</button><b id="hpm"></b><button class="g" onclick="hpMv(1)">›</button></div><div class="hero" id="hph"></div><div id="hpl"></div></div>
+<div id="bk" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsrow"><button class="tsbtn" onclick="secTextShare('bk','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secTextShare('bk','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secTextShare('bk','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secTextShare('bk','other')">অন্য অ্যাপে শেয়ার</button></div><div class="hero" id="bkh"></div><div id="bkl"></div></div>
+<div id="sp" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsrow"><button class="tsbtn" onclick="secTextShare('sp','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secTextShare('sp','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secTextShare('sp','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secTextShare('sp','other')">অন্য অ্যাপে শেয়ার</button></div><div class="hero" id="sph"></div><input id="spq" placeholder="🔍 কাস্টমার খুঁজুন" oninput="spR()"><div id="spl"></div></div>
+<div id="sb" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsrow"><button class="tsbtn" onclick="secTextShare('sb','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secTextShare('sb','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secTextShare('sb','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secTextShare('sb','other')">অন্য অ্যাপে শেয়ার</button></div><div class="sbhd"><h2>🤝 দেনা-পাওনা</h2><p>আমি যাদের দেব, আর যাদের কাছে পাব — দোকান বা মানুষ</p></div><div class="hero" id="sbhero"></div><input id="sbq" placeholder="🔍 দোকান / মানুষের নাম দিয়ে খুঁজুন" oninput="sbR()"><div id="sbl"></div></div>
+<div id="hp" style="display:none"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsrow"><button class="tsbtn" onclick="secTextShare('hp','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secTextShare('hp','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secTextShare('hp','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secTextShare('hp','other')">অন্য অ্যাপে শেয়ার</button></div><div class="mn"><button class="g" onclick="hpMv(-1)">‹</button><b id="hpm"></b><button class="g" onclick="hpMv(1)">›</button></div><div class="hero" id="hph"></div><div id="hpl"></div></div>
 <div id="toast" class="toast"></div>
 <button class="g fam" id="famchip" style="display:none" onclick="famOpen()">📤 পরিবারকে জানান</button>
 <button class="fab" id="fab" onclick="fabGo()">＋ নতুন ব্যক্তি</button>
@@ -697,7 +706,7 @@ label>.amtrow{margin-top:6px}
 <div class="sheet" id="sh" onclick="if(event.target===this)closeS()"><div class="pn" id="pn"></div></div>
 
 <script>
-const APP_VERSION='v26';
+const APP_VERSION='v27';
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>'৳'+bn(n);
 const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -2654,6 +2663,98 @@ function chgSet(){const c=CH();
  '<select id="amtshmode"><option value="k"'+(c.m==='k'?' selected':'')
  +'>প্রতি ১,০০০ টাকায় এই চার্জ</option><option value="f"'
  +(c.m==='f'?' selected':'')+'>প্রতিবার একবারে (ফ্ল্যাট)</option></select>')}
+
+/* ===== v27: সেকশন টেক্সট শেয়ার (ছবি নয়) — WhatsApp/Messenger/imo ===== */
+const SEC_TITLES={dep:'💰 আমানত হিসাব',bk:'📒 জমা-খরচ হিসাব',sp:'🖨 দোকান হিসাব',sb:'🤝 দেনা-পাওনা হিসাব',wf:'📶 মাসিক বিল হিসাব',hp:'🤲 সহযোগিতা হিসাব'};
+const _sum=(L,f)=>L.reduce((s,x)=>s+f(x),0);
+const _txLine=(d,what,amt)=>'• '+fd(d)+' · '+what+' · '+amt;
+function secText(sec){
+ const L=['📒 হিসাব খাতা — '+SEC_TITLES[sec],'📅 '+fd(today()),''];
+ if(sec==='dep'){
+  let gi=0,go=0;
+  S.people.forEach(p=>{const inn=_sum(p.tx.filter(isIn),x=>x.a),out=_sum(p.tx.filter(x=>!isIn(x)),x=>x.a);gi+=inn;go+=out;
+   L.push('👤 '+p.name,'মোট জমা: '+tk(inn)+' · মোট বেরিয়েছে: '+tk(out)+' · ব্যালান্স: '+tk(bal(p))+(oweP(p)?' · ফেরত বাকি: '+tk(oweP(p)):''));
+   p.tx.forEach(x=>L.push(_txLine(x.d,({d:'জমা',w:'উত্তোলন',l:(x.who||'')+' নিল',r:(x.who||'')+' ফেরত দিলেন'})[x.t]+(x.n?' ('+x.n+')':''),(isIn(x)?'+':'−')+tk(x.a))));
+   L.push('')});
+  L.push('———','মোট জমা: '+tk(gi),'মোট বেরিয়েছে: '+tk(go),'ব্যালান্স: '+tk(gi-go));
+ }else if(sec==='bk'){
+  let gi=0,go=0;
+  S.bk.forEach(b=>{const inn=_sum(b.tx.filter(x=>x.t==='i'),x=>x.a),out=_sum(b.tx.filter(x=>x.t==='o'||x.t==='p'),x=>x.a);gi+=inn;go+=out;
+   L.push('📒 '+b.name,'মোট জমা: '+tk(inn)+' · মোট খরচ: '+tk(out)+' · ব্যালান্স: '+bkTk(b,bkB(b))+(bkOwed(b)?' · কারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(b)):''));
+   b.tx.forEach(x=>L.push(_txLine(x.d,({i:'জমা',o:'খরচ',b:'ঋণ নিলাম',p:'ঋণ শোধ'})[x.t]+(x.why?' — '+x.why:'')+(x.n?' ('+x.n+')':''),(isUp(x)?'+':'−')+tk(x.a))));
+   L.push('')});
+  const balAll=_sum(S.bk,b=>bkB(b));
+  L.push('———','মোট জমা: '+tk(gi),'মোট খরচ: '+tk(go),'ব্যালান্স: '+(balAll<0?'ঋণ '+tk(-balAll):tk(balAll)));
+ }else if(sec==='sp'){
+  let gb=0,gp=0;
+  S.sp.forEach(c=>{gb+=spB(c);gp+=spP(c);
+   L.push('🖨 '+c.name+(c.phone?' · '+c.phone:''),'মোট বিল: '+tk(spB(c))+' · পেয়েছি: '+tk(spP(c))+' · বাকি: '+tk(Math.max(spD(c),0)));
+   [...c.jobs.map(j=>({d:j.d,w:'কাজ — '+jobTxt(j),a:'+'+tk(j.a)})),...c.pays.map(p=>({d:p.d,w:'টাকা পেলাম'+(p.n?' ('+p.n+')':''),a:'−'+tk(p.a)}))]
+    .sort((a,b)=>a.d.localeCompare(b.d)).forEach(e=>L.push(_txLine(e.d,e.w,e.a)));
+   L.push('')});
+  L.push('———','মোট বিল: '+tk(gb),'মোট পেয়েছি: '+tk(gp),'মোট বাকি: '+tk(Math.max(gb-gp,0)));
+ }else if(sec==='sb'){
+  (S.shopBaki||[]).forEach(s=>{const inn=_sum((s.tx||[]).filter(x=>x.t!=='p'),x=>x.a),out=_sum((s.tx||[]).filter(x=>x.t==='p'),x=>x.a);
+   L.push((sbIsP(s)?'🟢 আমি পাব — ':'🔴 আমি দেব — ')+s.name,
+     (sbIsP(s)?'মোট ধার দিয়েছি: ':'মোট বাকি নিয়েছি: ')+tk(inn)+' · '+(sbIsP(s)?'ফেরত পেয়েছি: ':'পরিশোধ দিয়েছি: ')+tk(out)+' · এখন বাকি: '+tk(Math.max(sbRem(s),0)));
+   (s.tx||[]).forEach(x=>L.push(_txLine(x.d,sbTxLbl(s,x.t)+(x.note?' — '+x.note:''),(x.t==='p'?'−':'+')+tk(x.a))));
+   L.push('')});
+  L.push('———','আমি দেব মোট: '+tk(sbTotD()),'আমি পাব মোট: '+tk(sbTotP()));
+ }else if(sec==='wf'){
+  let gb=0,gp=0,gd=0;
+  S.wifi.forEach(c=>{const paid=_sum(c.pays||[],x=>x.a),due=wfDueTot(c,ym0());gp+=paid;gd+=due;gb+=paid+due;
+   L.push('📶 '+c.name+(c.phone?' · '+c.phone:''),'মাসিক বিল: '+tk(c.fee||0)+' · মোট দিয়েছে: '+tk(paid)+' · বাকি: '+tk(due));
+   (c.pays||[]).forEach(x=>L.push(_txLine(x.d,'বিল দিয়েছে ('+ml(x.ym)+')','+'+tk(x.a))));
+   L.push('')});
+  L.push('———','মোট বিল: '+tk(gb),'মোট আদায়: '+tk(gp),'মোট বাকি: '+tk(gd));
+ }else if(sec==='hp'){
+  let gt=0;
+  S.hp.forEach(c=>{gt+=hpTot(c);
+   L.push('🤲 '+c.name,'মোট দিয়েছি: '+tk(hpTot(c))+(c.fee?' · মাসিক: '+tk(c.fee):''));
+   (c.gives||[]).forEach(x=>L.push(_txLine(x.d,'দিলাম'+(x.why?' — '+x.why:'')+(x.n?' ('+x.n+')':''),'−'+tk(x.a))));
+   L.push('')});
+  L.push('———','মোট দিয়েছি: '+tk(gt));
+ }
+ return L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function secShareLink(app,text){
+ const enc=encodeURIComponent(text);
+ if(app==='wa')return 'https://wa.me/?text='+enc;
+ if(app==='msg')return /Android/i.test(navigator.userAgent||'')
+   ? 'intent://#Intent;action=android.intent.action.SEND;type=text/plain;package=com.facebook.orca;S.android.intent.extra.TEXT='+enc+';end'
+   : 'fb-messenger://';
+ if(app==='imo')return /Android/i.test(navigator.userAgent||'')
+   ? 'intent://#Intent;action=android.intent.action.SEND;type=text/plain;package=com.imo.android.imoim;S.android.intent.extra.TEXT='+enc+';end'
+   : 'imo://';
+ return '';
+}
+async function secCopyText(text){
+ try{await navigator.clipboard.writeText(text);return true}
+ catch(e){try{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(_){return false}}
+}
+async function secTextShare(sec,app){
+ if(document.body.classList.contains('priv')&&!confirm('আসল টাকার হিসাব পাঠানো হবে, ঠিক আছে?'))return;
+ const text=secText(sec),title=SEC_TITLES[sec];
+ if(typeof UC_DEMO!=='undefined'&&UC_DEMO){
+   show('<div class="ph"><h1>📤 ডেমো শেয়ার</h1><button class="g" onclick="closeS()">✕</button></div>'
+    +'<p class="l">ডেমোতে আসল অ্যাপ খুলবে না। আসল অ্যাপে এই লেখাটাই '+(app==='wa'?'WhatsApp':app==='msg'?'Messenger':app==='imo'?'imo':'অন্য অ্যাপ')+'-এ যাবে:</p>'
+    +'<textarea readonly rows="14" style="width:100%;padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit">'+esc(text)+'</textarea>');
+   return}
+ if(app==='wa'){window.open(secShareLink('wa',text),'_blank');return}
+ if(app==='msg'||app==='imo'){
+   const android=/Android/i.test(navigator.userAgent||'');
+   if(!android){ /* iPhone: লেখা কপি করে অ্যাপ খুলি, পেস্ট করতে হবে */
+     const ok=await secCopyText(text);
+     toast(ok?'হিসাব কপি হয়েছে, যেখানে পাঠাবেন সেখানে পেস্ট করুন':'কপি করা যায়নি',5000);
+     location.href=secShareLink(app,text);return}
+   location.href=secShareLink(app,text);return}
+ if(navigator.share){
+   try{await navigator.share({title,text})}catch(e){if(!e||e.name!=='AbortError'){
+     if(await secCopyText(text))toast('হিসাব কপি হয়েছে, যেখানে পাঠাবেন সেখানে পেস্ট করুন',5000)}}
+ }else if(await secCopyText(text))toast('হিসাব কপি হয়েছে, যেখানে পাঠাবেন সেখানে পেস্ট করুন',5000);
+ else prompt('কপি করুন',text);
+}
 
 boot();persist();lbShow();reg();calcInit();swayStart();
 </script>
