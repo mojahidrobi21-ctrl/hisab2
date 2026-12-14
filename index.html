@@ -518,6 +518,51 @@ button{color:var(--btntx)}
 :root[data-hisab-theme="sada"] .secfoot{background:#f7f6f2}
 :root[data-hisab-theme="sada"] .expchk{background:#ffffff;border-color:#b9b4aa}
 :root[data-hisab-theme="sada"] .chip{background:#ffffff;border-color:#f3d3c2;color:#c0392b}
+
+/* ===== v13: বাতাসে পাতার মতো দোলা + লম্বা সুতো + tab contrast ===== */
+/* hang এলাকায় উপরে জায়গা: pin + পুরো সুতো দেখা যাবে, panel-এর নিচে কাটা নয় */
+.hang{padding:16px 18px 12px;margin-top:2px}
+.hwrap{transform-origin:50% 5px;will-change:transform;
+ animation:swayLeaf var(--dur,4.2s) ease-in-out var(--del,0s) infinite,
+           hangIn .75s cubic-bezier(.2,1.35,.4,1) calc(var(--i,0)*75ms) backwards}
+.hwrap.gusted{animation:swayLeaf var(--dur,4.2s) ease-in-out var(--del,0s) infinite}
+.hpin{margin-top:0;flex:none}
+.hang .hwrap .hstring{width:2px;height:var(--str,84px);flex:none;border-radius:2px}
+/* পাতার দোলা: pendulum + মাঝে ঝাপটা, যান্ত্রিক সমান ছন্দ নয় */
+@keyframes swayLeaf{
+ 0%{transform:rotate(calc(var(--amp,3.6deg)*-1)) translateX(calc(var(--tx,6px)*-1))}
+ 18%{transform:rotate(calc(var(--amp,3.6deg)*.45)) translateX(calc(var(--tx,6px)*.5))}
+ 38%{transform:rotate(var(--amp,3.6deg)) translateX(var(--tx,6px))}
+ 55%{transform:rotate(calc(var(--amp,3.6deg)*.25)) translateX(calc(var(--tx,6px)*.15))}
+ 72%{transform:rotate(calc(var(--amp,3.6deg)*-.7)) translateX(calc(var(--tx,6px)*-.75))}
+ 88%{transform:rotate(calc(var(--amp,3.6deg)*-.2)) translateX(calc(var(--tx,6px)*-.3))}
+ 100%{transform:rotate(calc(var(--amp,3.6deg)*-1)) translateX(calc(var(--tx,6px)*-1))}}
+/* মাঝে মাঝে জোরালো ঝাপটা (gust) — আগের keyframes override */
+@keyframes gust{
+ 0%{transform:rotate(calc(var(--amp,3.6deg)*-.8)) translateX(-4px)}
+ 18%{transform:rotate(calc(var(--amp,3.6deg)*1.55)) translateX(8px)}
+ 42%{transform:rotate(calc(var(--amp,3.6deg)*-1.25)) translateX(-6px)}
+ 66%{transform:rotate(calc(var(--amp,3.6deg)*.9)) translateX(4px)}
+ 85%{transform:rotate(calc(var(--amp,3.6deg)*-.55)) translateX(-2px)}
+ 100%{transform:rotate(calc(var(--amp,3.6deg)*-.3)) translateX(-1px)}}
+/* কার্ডের নিজের হালকা flutter — পাতার কাঁপন, লেখা পড়া যায় */
+.hcard{animation:leafFlutter var(--fdur,3.2s) ease-in-out var(--fdel,0s) infinite}
+@keyframes leafFlutter{
+ 0%{transform:rotate(calc(var(--tilt,0deg) - .8deg)) translateY(0)}
+ 35%{transform:rotate(calc(var(--tilt,0deg) + .8deg)) translateY(-2px)}
+ 65%{transform:rotate(calc(var(--tilt,0deg) + .25deg)) translateY(1px)}
+ 100%{transform:rotate(calc(var(--tilt,0deg) - .8deg)) translateY(0)}}
+/* drag/cut-এর সময় দোলা থামবে (wrap JS-এ animation:none হয়) */
+.hcard.dragging{animation:none}
+.hwrap.cut .hcard{animation:none}
+/* reduced-motion: দোলা বন্ধ, layout অক্ষত */
+@media (prefers-reduced-motion:reduce){
+ .hwrap,.hwrap.gust,.hwrap.gusted,.hcard{animation:none!important}}
+/* inactive tab: generic কালো button রঙ যেন না লাগে; active = কালো pill */
+:root[data-hisab-theme="sada"] .seg button{background:transparent;color:#4c4840;box-shadow:none}
+:root[data-hisab-theme="sada"] .seg button.on{background:#171713;color:#ffffff;box-shadow:0 2px 8px -2px rgba(60,55,45,.35)}
+/* FAB যেন তালিকার শেষের টাকা না ঢাকে: নিচে একটু বেশি জায়গা */
+body{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -1127,7 +1172,7 @@ function hangDays(d){if(!d)return 'লেনদেন নেই';const n=Math.ro
  return n<=0?'আজই':n===1?'১ দিন আগে':bn(n)+' দিন আগে'}
 function hangRender(ps){const el=document.getElementById('hang');if(!el)return;
  el.innerHTML=ps.map((p,i)=>{const l=p.tx[p.tx.length-1],o=oweP(p);
-  return '<div class="hwrap" style="--i:'+i+';--amp:'+(1.1+((i*37)%10)/7).toFixed(2)+'deg;--dur:'+(4.1+((i*53)%10)/4.2).toFixed(2)+'s;--del:-'+(((i*29)%10)/2.6).toFixed(2)+'s">'+'<span class="hpin"></span><span class="hstring"></span>'
+  return '<div class="hwrap" style="--i:'+i+';--amp:'+(2.8+((i*37)%10)/5.3).toFixed(2)+'deg;--dur:'+(3.4+((i*53)%10)/5).toFixed(2)+'s;--del:-'+(((i*29)%10)/2.2).toFixed(2)+'s;--tx:'+(5+((i*43)%5)*0.5).toFixed(1)+'px;--str:'+(72+((i*41)%9)*3)+'px;--fdur:'+(2.6+((i*31)%10)/6).toFixed(2)+'s;--fdel:-'+(((i*17)%10)/3.1).toFixed(2)+'s">'+'<span class="hpin"></span><span class="hstring"></span>'
   +'<div class="hcard" data-pid="'+p.id+'" style="--tilt:'+(i%2?1.1:-1.1)+'deg">'
   +'<div class="htop"><span class="av" style="--h:'+((p.id*47)%360)+'">'+esc((p.name||'?').trim().charAt(0))+'</span>'
   +(o>0?'<span class="hbadge peach">ফেরত বাকি</span>':'<span class="hbadge mint">আমানত</span>')+'</div>'
