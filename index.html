@@ -655,10 +655,23 @@ label>.amtrow{margin-top:6px}
 .dtlines .dttime{color:var(--tx);font-weight:850}
 .dtlines .dtsec{font-size:11.5px;color:var(--mu);font-weight:700}
 @media (max-width:380px){.dtlines .dt1{font-size:13.5px}.dtlines .dt2{font-size:12px}}
+
+/* ===== v21: আপডেট ব্যানার + ভার্সন ===== */
+.verchip{display:inline-block;vertical-align:middle;margin-left:7px;padding:2px 9px;border-radius:999px;background:#ebeae5;color:#6f6a5e;font-size:11.5px;font-weight:800;white-space:nowrap}
+.updbanner{display:none;align-items:center;gap:10px;margin:0 0 10px;padding:11px 13px;border-radius:16px;background:#fdf6e0;border:1.5px solid #e6cf8a;box-shadow:var(--sh)}
+.updbanner.on{display:flex}
+.updbanner .updtx{flex:1;min-width:0;line-height:1.4}
+.updbanner .updtx b{display:block;font-size:15px;color:#171713}
+.updbanner .updtx small{font-size:12.5px;color:#6f6a5e;font-weight:650}
+.updbanner button{flex:none;background:#171713;color:#ffffff;border:none;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:850;cursor:pointer}
+.updtoast{display:none;align-items:center;gap:9px;margin:0 0 10px;padding:11px 13px;border-radius:16px;background:#dff2e6;border:1.5px solid #bfe3cf;color:#137a4a;font-size:14.5px;font-weight:800;box-shadow:var(--sh)}
+.updtoast.on{display:flex}
+.updtoast button{margin-left:auto;flex:none;background:none;border:none;color:#137a4a;font-size:16px;font-weight:850;cursor:pointer;padding:2px 6px}
+.st-ver{display:block;font-size:13px;font-weight:750;color:var(--mu);margin-top:3px}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা</h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
+<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v21</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
@@ -684,6 +697,7 @@ label>.amtrow{margin-top:6px}
 <div class="sheet" id="sh" onclick="if(event.target===this)closeS()"><div class="pn" id="pn"></div></div>
 
 <script>
+const APP_VERSION='v21';
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>'৳'+bn(n);
 const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1060,8 +1074,51 @@ function rDue(){const L=S.wifi.filter(c=>c.since<=wm&&wfDueTot(c,wm)>0);
  sendR('📶 '+ml(wm)+' পর্যন্ত বকেয়া ('+bn(L.length)+' জন)\n'
   +(L.map(c=>'• '+c.name+' ⚠️ বাকি '+tk(wfDueTot(c,wm))+' (এ মাসে '+tk(wfDueM(c,wm))+')').join('\n')||'সবাই পরিশোধ করেছেন 🎉')
   +'\n\nমোট বাকি: '+tk(L.reduce((a,c)=>a+wfDueTot(c,wm),0)))}
-function reg(){try{if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(had&&!sessionStorage.getItem('amanot_sw_reloaded')){sessionStorage.setItem('amanot_sw_reloaded','1');location.reload()}}catch(e){}});navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{})}}catch(e){}
- document.addEventListener('visibilitychange',()=>{if(document.hidden){if(bt){clearTimeout(bt);tgBackup()}}else autoSync()});setInterval(()=>{if(!document.hidden)autoSync()},45000)}
+let swReg=null,swWaiting=null,updReloading=false,lastUpdCheck=0;
+function updShow(){const b=$('updbanner');if(b)b.classList.add('on')}
+function updHide(){const b=$('updbanner');if(b)b.classList.remove('on')}
+function updToastShow(t){const e=$('updtoast'),x=$('updtoasttx');if(!e||!x)return;
+ x.textContent=t;e.classList.add('on');setTimeout(updToastHide,7000)}
+function updToastHide(){const e=$('updtoast');if(e)e.classList.remove('on')}
+function updApply(){try{
+ if(typeof UC_DEMO!=='undefined'&&UC_DEMO){updHide();
+  updToastShow('✅ ডেমোতে আপডেট হয়েছে — ভার্সন '+APP_VERSION+' (আসল অ্যাপে বাটনে চাপলেই সত্যি আপডেট হবে)');return}
+ try{localStorage.setItem('amanot_upd_pending','1')}catch(e){}
+ if(swWaiting){swWaiting.postMessage({type:'SKIP_WAITING'});return}
+ if(swReg){swReg.update().then(()=>{if(swReg.waiting){swWaiting=swReg.waiting;
+    swWaiting.postMessage({type:'SKIP_WAITING'})}else location.reload()})
+   .catch(()=>location.reload());return}
+ location.reload()}catch(e){try{location.reload()}catch(_){}}}
+function updCheck(){const now=Date.now();if(now-lastUpdCheck<60000)return;
+ lastUpdCheck=now;if(swReg)swReg.update().catch(()=>{})}
+function reg(){
+ try{const vc=$('verchip');if(vc)vc.textContent='ভার্সন '+APP_VERSION}catch(e){}
+ try{const seen=localStorage.getItem('amanot_ver_seen');
+  const pend=localStorage.getItem('amanot_upd_pending');
+  if(pend||(seen&&seen!==APP_VERSION))
+   updToastShow('✅ অ্যাপ আপডেট হয়েছে — ভার্সন '+APP_VERSION);
+  localStorage.setItem('amanot_ver_seen',APP_VERSION);
+  localStorage.removeItem('amanot_upd_pending')}catch(e){}
+ try{
+  if(typeof UC_DEMO!=='undefined'&&UC_DEMO){updShow()}
+  else if('serviceWorker' in navigator){
+   const had=!!navigator.serviceWorker.controller;
+   navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!had||updReloading)return;
+    try{if(sessionStorage.getItem('amanot_sw_reloaded'))return;
+     sessionStorage.setItem('amanot_sw_reloaded','1')}catch(e){}
+    updReloading=true;location.reload()});
+   navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;
+    if(r.waiting&&navigator.serviceWorker.controller){swWaiting=r.waiting;updShow()}
+    r.addEventListener('updatefound',()=>{const nw=r.installing;if(!nw)return;
+     nw.addEventListener('statechange',()=>{
+      if(nw.state==='installed'&&navigator.serviceWorker.controller){
+       swWaiting=r.waiting||nw;updShow()}})});
+    lastUpdCheck=Date.now();r.update().catch(()=>{})}).catch(()=>{})}
+ }catch(e){}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){
+   if(bt){clearTimeout(bt);tgBackup()}}else{autoSync();updCheck()}});
+ setInterval(()=>{if(!document.hidden){autoSync();updCheck()}},45000)}
 
 function persist(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 function lbShow(){let t='';try{t=localStorage.getItem('amanot_lb')||''}catch(e){}$('lb').textContent=t?'সর্বশেষ ব্যাকআপ: '+fd(t):'এখনো ব্যাকআপ নেওয়া হয়নি'}
@@ -1147,6 +1204,7 @@ function statsCard(){const c=statsCounts();
  const row=(t,v,cls)=>'<div class="statsrow"><span>'+t+'</span><b class="'+(cls||'')+'">'+bn(v)+'</b></div>';
  return '<button class="statscard" id="statscard" onclick="statsToggle()">'
   +'<span class="st-users">👥 অ্যাপ ব্যবহারকারী মোট: <b id="ucnum">'+ucText()+'</b> জন</span>'
+  +'<span class="st-ver">📱 অ্যাপ ভার্সন: <b>'+APP_VERSION+'</b></span>'
   +'<span class="st-hint" id="uchint">'+ucHint()+'</span>'
   +'<span class="st-sep"></span>'
   +'<span class="st-top"><span><span class="st-lbl">👥 মোট ব্যক্তি/খাতা</span>'
