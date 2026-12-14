@@ -1966,7 +1966,7 @@ function secItems(sec){
    badgeKind:owe>0?'peach':'mint',note:owe>0?'⚠️ ফেরত বাকি '+shareTk(owe):''}});
  if(sec==='bk')return (S.bk||[]).map(b=>{const owed=bkOwed(b),bl=bkB(b),
    rin=bkRin(b,bl);return{
-   id:b.id,name:b.name,hue:(b.id*47)%360,rin:isSongsar(b),
+   id:b.id,name:b.name,hue:(b.id*47)%360,rin:isSongsar(b),owed,
    txs:shareSort(b.tx).map(x=>({d:x.d,id:x.id,t:x.t,amt:isUp(x)?x.a:-x.a,
      title:bkLbl(x),sub:(x.acc?'🏦 '+x.acc:'')+(x.m?' · '+x.m:'')+(x.n?' · '+x.n:'')})),
    badge:rin?'বাড়তি ঋণ '+shareTk(-bl)
@@ -2030,7 +2030,23 @@ function secReportData(sec,ids,period,custom){
   const rinTot=rows.reduce((s,r)=>s+(r.rinPart||0),0);
   const rinReduced=rows.reduce((s,r)=>s+(r.rinReduce||0),0);
   const closing=opening+inTot-outTot;
-  return{...it,rows,opening,inTot,outTot,rinTot,rinGross:rinTot,rinReduced,
+  let runAll=0;const rinEvents=[];
+  if(it.rin)it.txs.forEach(x=>{const prev=runAll;runAll+=x.amt;
+   const rp=bkRinPart(prev,runAll,x.amt);
+   const rd=x.t==='i'?bkRinReduce(prev,runAll,x.amt):0;
+   if(rp>0||rd>0)rinEvents.push({d:x.d,title:x.title,name:it.name,
+     rinPart:rp,rinReduce:rd,rinAfter:Math.max(-runAll,0),
+     before:!!range.from&&x.d<range.from,after:x.d>range.to});});
+  const rinOverall=it.rin?Math.max(-runAll,0):0;
+  const badge=it.rin?(closing<0?'বাড়তি ঋণ '+shareTk(-closing)
+      :(it.owed>0?'কারো কাছ থেকে নেওয়া ঋণ বাকি '+shareTk(it.owed):'খাতা'))
+    :it.badge;
+  const badgeKind=it.rin?((closing<0||it.owed>0)?'peach':'mint'):it.badgeKind;
+  const note=it.rin?[closing<0?'⚠️ জমার বেশি খরচ — বাড়তি ঋণ '+shareTk(-closing):'',
+      it.owed>0?'কারো কাছ থেকে নেওয়া ঋণ বাকি '+shareTk(it.owed):'']
+     .filter(Boolean).join(' · '):it.note;
+  return{...it,badge,badgeKind,note,rows,opening,inTot,outTot,rinEvents,rinOverall,
+         rinTot,rinGross:rinTot,rinReduced,
          rinNet:rinTot-rinReduced,outNormal:outTot-rinTot,closing,
          rinOpen:it.rin?Math.max(-opening,0):0,
          rinNow:it.rin?Math.max(-closing,0):0};});
@@ -2052,7 +2068,15 @@ function secReportData(sec,ids,period,custom){
   hasRinCol:sec==='bk'&&items.some(i=>i.rin),
   name:meta.icon+' '+meta.title+' — '+range.label,
   title:meta.title,subtitle:range.label};
+ rep.rinEvents=items.flatMap(i=>i.rinEvents||[])
+   .sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+ rep.rinOverall=items.reduce((s,i)=>s+(i.rinOverall||0),0);
+ rep.rinNames=items.filter(i=>i.rin).length;
  rep.pages=secPaginate(rep);
+ rep.rinPages=[];
+ for(let i=0;i<rep.rinEvents.length;i+=11)
+  rep.rinPages.push(rep.rinEvents.slice(i,i+11));
+ rep.totalPages=rep.pages.length+rep.rinPages.length;
  return rep;}
 /* পেজ ভাগ: নাম-রো 68px, রো 60px, মোট-রো 60px; content জায়গা ~820px */
 function secPaginate(rep){
@@ -2135,7 +2159,7 @@ function secSheet(){
   +(rep.items.length?rep.items.map(it=>{
      const act=it.rows.length
        ?bn(it.rows.length)+'টি লেনদেন · '+meta.colIn.split(' ')[0]+' '+shareTk(it.inTot)
-        +' · '+meta.colOut.split(' ')[0]+' '+shareTk(it.outNormal)
+        +' · '+meta.colOut.split(' ')[0]+' '+shareTk(it.outTot)
         +(it.rinNow?' · এখন ঋণ '+shareTk(it.rinNow):'')
        :'এই সময়ে লেনদেন নেই';
      return '<label class="selrow'+(_sec.sel.has(it.id)?' on':'')+'">'
@@ -2159,7 +2183,7 @@ async function secConfirm(){
  const rep=secReportData(_sec.sec,ids,_sec.period,_sec.custom);
  try{
   const blobs=[],urls=[],names=[];
-  for(let i=0;i<rep.pages.length;i++){
+  for(let i=0;i<rep.totalPages;i++){
    const cv=secCanvas(rep,i),blob=await shareBlob(cv);
    if(!blob)throw new Error('png');
    blobs.push(blob);
@@ -2167,7 +2191,7 @@ async function secConfirm(){
    if(!url)url=cv.toDataURL('image/png');
    urls.push(url);
    names.push(shareFileName({name:rep.meta.title+'-'+rep.range.label})
-     .replace(/\.png$/,(rep.pages.length>1?'-'+(i+1):'')+'.png'));
+     .replace(/\.png$/,(rep.totalPages>1?'-'+(i+1):'')+'.png'));
   }
   if(_shareCur)(_shareCur.urls||[]).forEach(u=>{
    if(u&&u.startsWith('blob:'))try{URL.revokeObjectURL(u)}catch(e){}});
@@ -2184,14 +2208,17 @@ function secCanvas(rep,pageIdx,cv){
  const tint=shareMix(accent,'#ffffff',.90),tint2=shareMix(accent,'#ffffff',.95);
  const ink='#1f2937',mu='#667085',grid='#dbe1e7',IN='#0a7a4b',OUT='#c0392b';
  const pages=rep.pages,page=pages[pageIdx]||[];
+ const totalPages=rep.totalPages||pages.length;
+ const rinPage=pageIdx>=pages.length;
  const colIn=meta.colIn.replace(' (+)',''),colOut=meta.colOut.replace(' (−)','');
  const balTk=(rin,v)=>rin&&v<0?'ঋণ ৳'+bn(-v):shareTk(v);
  x.fillStyle='#ffffff';x.fillRect(0,0,1080,1350);
  /* পাতলা হেডার ব্যান্ড: সেকশন + সময় + পেজ */
  shareRR(x,64,56,952,104,20);x.fillStyle=accent;x.fill();
  x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle='#ffffff';
- shareFitFont(x,meta.title+' হিসাব',620,800,42);
- x.fillText(meta.title+' হিসাব',96,108);
+ const headTitle=rinPage?'ঋণ বিবরণ':meta.title+' হিসাব';
+ shareFitFont(x,headTitle,620,800,42);
+ x.fillText(headTitle,96,108);
  x.font=shareFont(600,27);x.fillStyle='rgba(255,255,255,.92)';
  const per=rep.range.label+(rep.range.from
    ?': '+fd(rep.range.from)+' – '+fd(rep.range.to):': শুরু থেকে আজ');
@@ -2199,8 +2226,72 @@ function secCanvas(rep,pageIdx,cv){
  x.textAlign='right';x.fillStyle='#ffffff';x.font=shareFont(700,28);
  x.fillText('হিসাব খাতা',984,108);
  x.font=shareFont(600,26);x.fillStyle='rgba(255,255,255,.92)';
- x.fillText('পেজ '+bn(pageIdx+1)+'/'+bn(pages.length),984,146);
+ x.fillText('পেজ '+bn(pageIdx+1)+'/'+bn(totalPages),984,146);
  x.textAlign='left';
+ if(rinPage){
+  const evs=(rep.rinPages||[])[pageIdx-pages.length]||[];
+  const lastRin=pageIdx===totalPages-1;
+  const e2=[64,176,512,680,848,1016];
+  let ry=184;const RCH=58,RRH=60;
+  x.fillStyle='#fde8dd';x.fillRect(64,ry,952,RCH);
+  x.fillStyle='#b03a2e';x.font=shareFont(700,27);
+  x.fillText('তারিখ',88,ry+38);x.fillText('বিবরণ',200,ry+38);
+  x.textAlign='right';
+  x.fillText('ঋণ থেকে খরচ',656,ry+38);
+  x.fillText('ঋণ কমল',824,ry+38);
+  x.fillText('তখন ঋণ',992,ry+38);x.textAlign='left';
+  x.strokeStyle=grid;x.lineWidth=2;
+  e2.forEach(ex=>{x.beginPath();x.moveTo(ex,ry);x.lineTo(ex,ry+RCH);x.stroke();});
+  x.strokeStyle='#b03a2e';x.lineWidth=3;
+  x.beginPath();x.moveTo(64,ry+RCH);x.lineTo(1016,ry+RCH);x.stroke();
+  ry+=RCH;
+  evs.forEach((r,i)=>{
+   if(i%2===1){x.fillStyle='#f7f9fa';x.fillRect(64,ry,952,RRH);}
+   x.fillStyle=r.rinPart>0?'#fdf0ee':'#eef7f1';x.fillRect(64,ry,952,RRH);
+   x.fillStyle=r.rinPart>0?'#c0392b':'#137a4a';x.fillRect(64,ry,7,RRH);
+   x.fillStyle=mu;x.font=shareFont(600,26);
+   x.fillText(shareFit(x,shareShortDate(r.d),100),88,ry+39);
+   const tag=r.after?'এই সময়ের বাইরের হিসাব':(r.before?'এই সময়ের আগের হিসাব':'');
+   const desc=((rep.rinNames>1?r.name+': ':'')+r.title).replace(/ · /g,', ');
+   x.fillStyle=ink;x.font=shareFont(650,28);
+   const dw=tag?296-x.measureText(' ('+tag+')').width:296;
+   x.save();x.beginPath();x.rect(178,ry+2,332,RRH-4);x.clip();
+   x.fillText(shareFit(x,desc,Math.max(80,dw))+(tag?' ('+tag+')':''),200,ry+39);
+   x.restore();
+   x.textAlign='right';
+   if(r.rinPart>0){x.fillStyle=OUT;shareFitFont(x,shareTk(r.rinPart),150,800,30);
+    x.fillText(shareTk(r.rinPart),656,ry+39);}
+   if(r.rinReduce>0){x.fillStyle=IN;
+    shareFitFont(x,shareTk(r.rinReduce),150,800,30);
+    x.fillText(shareTk(r.rinReduce),824,ry+39);}
+   x.fillStyle=r.rinAfter>0?OUT:IN;
+   shareFitFont(x,r.rinAfter>0?'ঋণ '+shareTk(r.rinAfter):'ঋণ নেই',150,800,30);
+   x.fillText(r.rinAfter>0?'ঋণ '+shareTk(r.rinAfter):'ঋণ নেই',992,ry+39);
+   x.textAlign='left';
+   x.strokeStyle=grid;x.lineWidth=2;
+   e2.forEach(ex=>{x.beginPath();x.moveTo(ex,ry);x.lineTo(ex,ry+RRH);x.stroke();});
+   x.beginPath();x.moveTo(64,ry+RRH);x.lineTo(1016,ry+RRH);x.stroke();
+   ry+=RRH;});
+  x.strokeStyle=grid;x.lineWidth=2;x.strokeRect(64,184,952,ry-184);
+  if(lastRin){
+   const sy2=ry+28;
+   shareRR(x,64,sy2,952,104,16);x.fillStyle='#fdf0ee';x.fill();
+   x.strokeStyle='#b03a2e';x.lineWidth=2;x.stroke();
+   x.fillStyle=mu;x.font=shareFont(600,25);
+   x.fillText('সব হিসাব মিলিয়ে',96,sy2+40);
+   x.fillStyle=rep.rinOverall>0?OUT:IN;
+   shareFitFont(x,rep.rinOverall>0?'এখন মোট ঋণ '+shareTk(rep.rinOverall)
+     :'এখন ঋণ নেই — সব শোধ হয়েছে',888,850,40);
+   x.fillText(rep.rinOverall>0?'এখন মোট ঋণ '+shareTk(rep.rinOverall)
+     :'এখন ঋণ নেই — সব শোধ হয়েছে',96,sy2+88);
+  }else{
+   x.fillStyle=mu;x.font=shareFont(600,26);x.textAlign='center';
+   x.fillText('পরের পেজে আছে →',540,ry+56);x.textAlign='left';}
+  x.fillStyle=mu;x.font=shareFont(600,24);x.textAlign='center';
+  x.fillText('হিসাব খাতা, '+fd(today())+', পেজ '+bn(pageIdx+1)+'/'+bn(totalPages),
+    540,1270);
+  x.textAlign='left';
+  return cv;}
  /* কলামের জায়গা: তারিখ | বিবরণ | জমা | খরচ | ঋণ | ব্যালান্স
     (ঋণ কলাম শুধু জমা-খরচে সংসার খরচ থাকলে; নইলে আগের ৫ কলাম) */
  const rinCol=!!rep.hasRinCol;
@@ -2292,20 +2383,22 @@ function secCanvas(rep,pageIdx,cv){
   /* মোট-রো (শেষ chunk-এ): মোট জমা | মোট বেরিয়েছে | শেষ জমা */
   if(chunk.last){
    x.fillStyle=tint2;x.fillRect(64,y,952,TH);
-   if(rinCol){x.fillStyle=it.rinNow?'#fde8dd':'#fff8f5';
+   if(rinCol){x.fillStyle=it.rinNet?'#fde8dd':'#fff8f5';
     x.fillRect(728,y,136,TH);}
    x.fillStyle=ink;x.font=shareFont(800,29);x.fillText('মোট',88,y+39);
    x.textAlign='right';
    x.fillStyle=it.inTot?IN:mu;
    shareFitFont(x,it.inTot?'+'+shareTk(it.inTot):'—',fitW,800,30);
    x.fillText(it.inTot?'+'+shareTk(it.inTot):'—',RIN,y+39);
-   const itOut=rinCol?it.outNormal:it.outTot;
+   const itOut=it.outTot;
    x.fillStyle=itOut?OUT:mu;
    shareFitFont(x,itOut?'−'+shareTk(itOut):'—',fitW,800,30);
    x.fillText(itOut?'−'+shareTk(itOut):'—',ROUT,y+39);
-   if(rinCol){x.fillStyle=it.rinNow?'#b03a2e':mu;
-    shareFitFont(x,it.rinNow?shareTk(it.rinNow):'—',fitW,850,30);
-    x.fillText(it.rinNow?shareTk(it.rinNow):'—',RRIN,y+39);}
+   if(rinCol){const rn=it.rinNet||0;
+    x.fillStyle=rn>0?'#b03a2e':(rn<0?IN:mu);
+    const rnTxt=rn>0?shareTk(rn):(rn<0?'−'+shareTk(-rn):'—');
+    shareFitFont(x,rnTxt,fitW,850,30);
+    x.fillText(rnTxt,RRIN,y+39);}
    x.fillStyle=it.rin&&it.closing<0?OUT:ink;
    shareFitFont(x,balTk(it.rin,it.closing),140,850,32);
    x.fillText(balTk(it.rin,it.closing),RBAL,y+39);x.textAlign='left';
@@ -2316,7 +2409,7 @@ function secCanvas(rep,pageIdx,cv){
  x.strokeStyle=grid;x.lineWidth=2;x.strokeRect(64,184,952,y-184);
  /* নিচে সহজ মোট-বাক্স (শেষ পেজে) */
  if(pageIdx===pages.length-1){
-  const sy=y+28,sh=rinCol?150:104;
+  const sy=y+28,sh=104;
   shareRR(x,64,sy,952,sh,16);x.fillStyle=tint2;x.fill();
   x.strokeStyle=accent;x.lineWidth=2;x.stroke();
   const sbNetV=(rep.totPaona||0)-(rep.totDena||0);
@@ -2327,9 +2420,8 @@ function secCanvas(rep,pageIdx,cv){
        shareTk(Math.abs(sbNetV)),sbNetV>=0?IN:OUT]]
     :rinCol
      ?[['মোট '+colIn,'+'+shareTk(rep.tot.in),IN],
-       ['মোট '+colOut,'−'+shareTk(rep.tot.outNormal),OUT],
-       ['এখন ঋণ',shareTk(rep.tot.rinNow||0),'#b03a2e'],
-       [rep.rin&&rep.tot.closing<0?'ঋণ (জমার বেশি খরচ)':meta.closeLbl,balTk(rep.rin,rep.tot.closing),rep.rin&&rep.tot.closing<0?OUT:ink]]
+       ['মোট '+colOut,'−'+shareTk(rep.tot.out),OUT],
+       ['শেষ ব্যালান্স',balTk(rep.rin,rep.tot.closing),rep.rin&&rep.tot.closing<0?OUT:ink]]
      :[['মোট '+colIn,'+'+shareTk(rep.tot.in),IN],
        ['মোট '+(colOut==='—'?'বেরিয়েছে':colOut),'−'+shareTk(rep.tot.out),OUT],
        [rep.rin&&rep.tot.closing<0?'ঋণ (জমার বেশি খরচ)':meta.closeLbl,balTk(rep.rin,rep.tot.closing),rep.rin&&rep.tot.closing<0?OUT:ink]];
@@ -2339,18 +2431,15 @@ function secCanvas(rep,pageIdx,cv){
    x.fillText(shareFit(x,c[0],cw-24),cx,sy+40);
    x.fillStyle=c[2];shareFitFont(x,c[1],cw-24,850,38);
    x.fillText(shareFit(x,c[1],cw-24),cx,sy+86);});
-  if(rinCol){x.fillStyle=mu;x.font=shareFont(600,24);
-   const rinLine='ঋণ থেকে মোট খরচ '+shareTk(rep.tot.rinGross||0)
-    +' · ঋণ কমেছে '+shareTk(rep.tot.rinReduced||0)
-    +(rep.tot.rinOpen?' · শুরুর ঋণ '+shareTk(rep.tot.rinOpen):'')
-    +' · এখন ঋণ '+shareTk(rep.tot.rinNow||0);
-   x.fillText(shareFit(x,rinLine,888),96,sy+128);}
+  if(pageIdx<totalPages-1){
+   x.fillStyle=mu;x.font=shareFont(600,26);x.textAlign='center';
+   x.fillText('পরের পেজে ঋণ বিবরণ আছে →',540,sy+sh+52);x.textAlign='left';}
  }else{
   x.fillStyle=mu;x.font=shareFont(600,26);x.textAlign='center';
   x.fillText('পরের পেজে আছে →',540,y+56);x.textAlign='left';
  }
  x.fillStyle=mu;x.font=shareFont(600,24);x.textAlign='center';
- x.fillText('হিসাব খাতা, '+fd(today())+', পেজ '+bn(pageIdx+1)+'/'+bn(pages.length),
+ x.fillText('হিসাব খাতা, '+fd(today())+', পেজ '+bn(pageIdx+1)+'/'+bn(totalPages),
    540,1270);
  x.textAlign='left';
  return cv;}
