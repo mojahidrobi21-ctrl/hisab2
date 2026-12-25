@@ -690,7 +690,7 @@ label>.amtrow{margin-top:6px}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v39</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
+<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v40</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button onclick="findNew()" style="font-weight:700">🔍 নতুন হিসাব খুঁজুন</button><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('dep','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('dep','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('dep','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('dep','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('dep','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('dep','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('dep','other')">অন্য অ্যাপে শেয়ার</button><div class="tshint">সরাসরি পাঠাতে হিসাব খাতা অ্যাপ (APK) ব্যবহার করুন। লেখা সরাসরি ওই অ্যাপে যাবে, ছবি/PDF-তে ফোনের তালিকা থেকে অ্যাপ বাছতে হবে।</div></div><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
@@ -716,7 +716,7 @@ label>.amtrow{margin-top:6px}
 <div class="sheet" id="sh" onclick="if(event.target===this)closeS()"><div class="pn" id="pn"></div></div>
 
 <script>
-const APP_VERSION='v39';
+const APP_VERSION='v40';
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>'৳'+bn(n);
 const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1064,10 +1064,10 @@ function diagTxt(){const d=diag();return 'শেষ পাঠানো: '+tmStr(
 function diagShow(){const e=document.getElementById('syncdiag');if(e)e.textContent=diagTxt()}
 function syncStatus(t){const e=$('syncst');if(e)e.textContent=t;try{cs(t)}catch(x){}diagShow()}
 function bkSoon(){csSoon()}
-async function tgBackup(st){bt=null;const c=TG();if(!c.token||!c.chat)return false;
+async function tgBackup(st,manifest){bt=null;const c=TG();if(!c.token||!c.chat)return false;
  if(!flatOf(st||S).size){syncStatus('⚠ হিসাব ফাঁকা, তাই পাঠানো হয়নি');return false}
  try{const f=new FormData();f.append('chat_id',c.chat);f.append('disable_notification','true');
- f.append('caption','📦 হিসাব সিঙ্ক · '+new Date().toLocaleString('bn-BD'));
+ f.append('caption','📦 হিসাব সিঙ্ক · '+new Date().toLocaleString('bn-BD')+(manifest?'\n#hisab-sync-manifest '+manifest:''));
  f.append('document',new Blob([bjsonSt(st)],{type:'application/json'}),'amanot-backup-'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'.json');
  const m=await tgApi('sendDocument',f,true);
  try{await tgApi('pinChatMessage',{chat_id:c.chat,message_id:m.message_id,disable_notification:true});diagSet({pinErr:''})}
@@ -1112,8 +1112,77 @@ async function tgDocState(fileId,src){const fl=await tgApi('getFile',{file_id:fi
  if(!d||!Array.isArray(d.people))throw new Error(src+' ব্যাকআপ ঠিক নেই');
  delete d._tg;diagSet({fileSize:txt.length,cloudEntries:flatOf(normState(cloneO(d))).size,pullSrc:src});
  return d}
+
+/* ===== v40: text-chunk transport (Telegram Drive-এর প্রমাণিত পথ) =====
+   Screenshot প্রমাণ: pinned ফাইল পাওয়া গেলেও api.telegram.org/file/
+   download browser-এ Failed to fetch (CORS)। তাই মূল রাস্তা এখন
+   sendMessage text chunks; পড়া forwardMessage দিয়ে (শুধু Bot API)।
+   Manifest: zsync command + pinned caption। Document শুধু backup। */
+const sleepMs=ms=>new Promise(r=>setTimeout(r,ms));
+function chunkHash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
+function parseChunkManifest(s){const m=String(s||'').match(/v1\|([a-z0-9]+)\|([0-9,]+)/);
+ return m?{hash:m[1],ids:m[2].split(',').map(Number).filter(Boolean)}:null}
+async function readChunkManifest(){
+ try{const r=await tgApi('getMyCommands',{scope:{type:'chat',chat_id:chatArg(TG().chat)}});
+  const z=(r||[]).find(x=>x.command==='zsync');
+  if(z){const mf=parseChunkManifest(z.description);if(mf)return mf}}catch(e){}
+ try{const ch=await tgApi('getChat',{chat_id:TG().chat});
+  const cap=ch.pinned_message&&ch.pinned_message.caption;
+  const mf=parseChunkManifest(cap);if(mf)return mf}catch(e){}
+ return null}
+async function tgChunkFetch(steps){
+ const mf=await readChunkManifest();
+ if(!mf){steps.push('text-chunk নেই');return null}
+ steps.push('text-chunk '+mf.ids.length+' অংশ পাওয়া গেছে');
+ const parts=[];
+ for(let i=0;i<mf.ids.length;i++){
+  let fwd;
+  try{fwd=await tgApi('forwardMessage',{chat_id:TG().chat,from_chat_id:TG().chat,message_id:mf.ids[i]})}
+  catch(e){throw new Error('text-chunk অংশ '+(i+1)+'/'+mf.ids.length+' পড়া: '+String((e&&e.message)||e))}
+  tgApi('deleteMessage',{chat_id:TG().chat,message_id:fwd.message_id}).catch(()=>{});
+  const text=fwd.text||'',nl=text.indexOf('\n');
+  const hm=text.slice(0,nl<0?text.length:nl).match(/^#hisab-sync v1 (\d+)\/(\d+) ([a-z0-9]+)$/);
+  if(nl<0||!hm||+hm[1]!==i+1||+hm[2]!==mf.ids.length||hm[3]!==mf.hash)
+   throw new Error('text-chunk অংশ '+(i+1)+' মিলছে না (পুরনো/অসম্পূর্ণ)');
+  parts.push(text.slice(nl+1));
+  if(i+1<mf.ids.length)await sleepMs(300)}
+ const packed=parts.join('');
+ if(chunkHash(packed)!==mf.hash)throw new Error('text-chunk hash মিলছে না');
+ const d=JSON.parse(await unpack(packed));
+ if(!d||!Array.isArray(d.people))throw new Error('text-chunk হিসাব ঠিক নেই');
+ delete d._tg;
+ diagSet({cloudEntries:flatOf(normState(cloneO(d))).size,pullSrc:'text-chunk',transport:'text-chunk'});
+ steps.push('text-chunk পড়া হয়েছে ✓');
+ return d}
+async function tgChunkWrite(packed){
+ const c=TG(),hash=chunkHash(packed),CH=3000,parts=[];
+ for(let i=0;i<packed.length;i+=CH)parts.push(packed.slice(i,i+CH));
+ if(parts.length>60)throw new Error('হিসাব অনেক বড়, text-chunk-এ ধরছে না ('+parts.length+' অংশ)');
+ const old=await readChunkManifest(),oldIds=(old&&old.ids)||[],ids=[];
+ for(let i=0;i<parts.length;i++){
+  const text='#hisab-sync v1 '+(i+1)+'/'+parts.length+' '+hash+'\n'+parts[i];
+  let done=false;
+  if(oldIds[i]){
+   try{await tgApi('editMessageText',{chat_id:c.chat,message_id:oldIds[i],text});ids.push(oldIds[i]);done=true}
+   catch(e){if(/not modified/i.test(String((e&&e.message)||e))){ids.push(oldIds[i]);done=true}}}
+  if(!done){
+   try{const m=await tgApi('sendMessage',{chat_id:c.chat,text,disable_notification:true});ids.push(m.message_id)}
+   catch(e){throw new Error('text-chunk অংশ '+(i+1)+'/'+parts.length+' পাঠানো: '+String((e&&e.message)||e))}}
+  if(i+1<parts.length)await sleepMs(400)}
+ for(const extra of oldIds.slice(parts.length))
+  tgApi('deleteMessage',{chat_id:c.chat,message_id:extra}).catch(()=>{});
+ const manifest='v1|'+hash+'|'+ids.join(',');
+ try{const cur=await tgApi('getMyCommands',{scope:{type:'chat',chat_id:chatArg(c.chat)}});
+  const cmds=(cur||[]).filter(x=>x.command!=='zsync');
+  cmds.push({command:'zsync',description:manifest});
+  await tgApi('setMyCommands',{commands:cmds,scope:{type:'chat',chat_id:chatArg(c.chat)}})}
+ catch(e){throw new Error('text-chunk manifest সেভ: '+String((e&&e.message)||e))}
+ diagSet({transport:'text-chunk',err:''});
+ return manifest}
 async function tgFetch(){const c=TG();if(!c.token||!c.chat)return null;
  const steps=[];let hard=false;window._pullSteps=steps;
+ try{const d=await tgChunkFetch(steps);if(d)return d}
+ catch(e){hard=true;steps.push(String((e&&e.message)||e))}
  try{const ch=await tgApi('getChat',{chat_id:c.chat}),pm=ch.pinned_message,f=pm&&pm.document;
   diagSet({pinId:pm?pm.message_id:'',pinAt:pm?pm.date*1000:0});
   if(f){steps.push('pinned #'+pm.message_id+' পাওয়া গেছে');
@@ -1137,11 +1206,12 @@ async function tgFetch(){const c=TG();if(!c.token||!c.chat)return null;
  }catch(e){hard=true;steps.push('getUpdates: '+String((e&&e.message)||e))}
  if(!hard)return null;
  throw new Error(steps.join(' → '))}
-async function fetchCloud(){const states=[];let errs=0,empties=0;
+async function fetchCloud(){const states=[];let errs=0,empties=0,tgOk=false;
  try{const d=await csFetch();if(d)states.push(d);else empties++}
  catch(e){errs++;window.syncErr='ক্লাউড পড়া: '+String((e&&e.message)||e)}
- if(SY()==='bot'){try{const d=await tgFetch();if(d)states.push(d);else empties++}
+ if(SY()==='bot'){try{const d=await tgFetch();if(d){states.push(d);tgOk=true}else empties++}
   catch(e){errs++;window.syncErr=String((e&&e.message)||e)}}
+ if(tgOk)errs=0;
  if(!states.length)return{ok:errs===0,empty:errs===0,cloud:null,partial:errs>0};
  let cloud=normState(cloneO(states[0]));
  for(let i=1;i<states.length;i++)cloud=mergeClone(cloud,states[i]);
@@ -1291,7 +1361,7 @@ async function xWrite(str){
   for(let i=0;i<n;i++)cmds.push({command:'d'+String(i).padStart(3,'0'),description:pad(str.slice(i*KSB,(i+1)*KSB))});
   cmds.push({command:'zmeta',description:pad(JSON.stringify({n,t:Date.now()}))});
   try{const cur=await tgApi('getMyCommands',{scope:{type:'chat',chat_id:chatArg(TG().chat)}});
-   const z=(cur||[]).find(x=>x.command==='zfile');if(z)cmds.push(z)}catch(e){}
+   (cur||[]).filter(x=>x.command==='zfile'||x.command==='zsync').forEach(x=>cmds.push(x))}catch(e){}
   await tgApi('setMyCommands',{commands:cmds,scope:{type:'chat',chat_id:chatArg(TG().chat)}});csMeta={n};return}
  const n=Math.ceil(str.length/KS),old=csMeta?csMeta.n:0;
  for(let i=0;i<n;i++)await cpr('setItem',['L_'+i,str.slice(i*KS,(i+1)*KS)]);
@@ -1339,12 +1409,15 @@ async function pushAll(st){if(!SY())return false;st=st||S;
  while(window._pushBusy)await new Promise(r=>setTimeout(r,200));window._pushBusy=true;
  try{return await pushAllIn(st)}finally{window._pushBusy=false}}
 async function pushAllIn(st){
- const packed=await pack(JSON.stringify(st));let cmdOk=false,cmdSkip=false;
+ const packed=await pack(JSON.stringify(st));let cmdOk=false,cmdSkip=false,chunkOk=false,manifest=null;
+ if(SY()==='bot'){
+  try{manifest=await tgChunkWrite(packed);chunkOk=true}
+  catch(e){window.syncErr=String((e&&e.message)||e);diagSet({err:window.syncErr})}}
  if(SY()==='bot'&&packed.length>24000)cmdSkip=true;
- else{try{await xWrite(packed);cmdOk=true}catch(e){window.syncErr='ক্লাউডে লেখা: '+String((e&&e.message)||e)}}
- let pinOk=false;if(SY()==='bot')pinOk=await tgBackup(st);
- const ok=SY()==='bot'?pinOk:cmdOk;
- diagSet({transport:cmdSkip?'ফাইল (বড় হিসাব)':(pinOk?'ফাইল+ক্লাউড':'ক্লাউড'),err:ok?'':(window.syncErr||'পাঠানো যায়নি')});
+ else{try{await xWrite(packed);cmdOk=true}catch(e){if(!chunkOk)window.syncErr='ক্লাউডে লেখা: '+String((e&&e.message)||e)}}
+ let pinOk=false;if(SY()==='bot')pinOk=await tgBackup(st,manifest);
+ const ok=SY()==='bot'?(chunkOk||cmdOk||pinOk):cmdOk;
+ diagSet({transport:chunkOk?'text-chunk':(cmdSkip?'ফাইল (বড় হিসাব)':(pinOk?'ফাইল+ক্লাউড':'ক্লাউড')),err:ok?'':(window.syncErr||'পাঠানো যায়নি')});
  return ok}
 async function csPush(){ct=null;if(!SY())return false;if(csBusy){window._pushAgain=true;return false}csBusy=true;
  syncStatus('⏳ হিসাব পাঠানো হচ্ছে...');
@@ -1400,8 +1473,8 @@ async function findNew(){if(!SY()){toast('☁ আগে 🤖 টেলিগ্�
   const p=await reconcile({manual:true,prompt:true,find:true});
   if(!p||!p.ok){showFindErr((p&&p.error)||window.syncErr);return}
   if(p.busy){showFindErr('আগের সিঙ্ক এখনো চলছে বা আটকে আছে — একটু পরে আবার চাপুন');return}
+  if(window._cloudPartial){showFindErr('টেলিগ্রামের অংশ পড়া যায়নি, শুধু পুরনো ক্লাউড পড়া গেছে — তাই নতুন হিসাব আছে কিনা নিশ্চিত বলা যাচ্ছে না। যাচাই: '+((window._pullSteps||[]).join(' → ')||window.syncErr||''));return}
   if(p.prompted)return; /* list sheet reconcile-ই দেখিয়েছে */
-  if(window._cloudPartial){showFindErr('টেলিগ্রামের ফাইল পড়া যায়নি, শুধু পুরনো ক্লাউড পড়া গেছে — তাই নতুন হিসাব আছে কিনা নিশ্চিত বলা যাচ্ছে না। যাচাই: '+((window._pullSteps||[]).join(' → ')||window.syncErr||''));return}
   const sent=p.sent||(p.pushed?p.pending:0)||0,localN=flat().size;
   const cloudN=sent?localN:(p.cloudCount!=null?p.cloudCount:localN);
   showFindNone(localN,cloudN,sent);
