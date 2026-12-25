@@ -33,7 +33,7 @@ body{margin:0 auto;max-width:560px;padding:0 12px calc(104px + env(safe-area-ins
 /* সিঙ্ক বার */
 .syncbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 10px;margin-bottom:12px;border:1px solid var(--bd);border-radius:16px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--sh);animation:fadeUp .35s .04s ease both}
 .syncbar button{padding:7px 12px;font-size:13.5px;white-space:nowrap;border-radius:11px}
-#syncst{order:10;flex:1 1 100%;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#syncst{order:10;flex:1 1 100%;display:flex;align-items:center;gap:7px;font-size:16px;font-weight:700;padding:8px 10px;border-radius:10px;background:var(--card);color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #syncst::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#2ee0a4;animation:pulse 2.2s ease-in-out infinite}
 /* হিরো কার্ড */
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(140deg,var(--hg1),var(--hg2) 48%,var(--hg3));box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 24px 38px -20px var(--hg2),0 10px 18px -12px rgba(0,0,0,.45);animation:fadeUp .4s .06s ease both}
@@ -690,7 +690,7 @@ label>.amtrow{margin-top:6px}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v37</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
+<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v38</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button onclick="findNew()" style="font-weight:700">🔍 নতুন হিসাব খুঁজুন</button><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('dep','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('dep','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('dep','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('dep','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('dep','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('dep','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('dep','other')">অন্য অ্যাপে শেয়ার</button><div class="tshint">সরাসরি পাঠাতে হিসাব খাতা অ্যাপ (APK) ব্যবহার করুন। লেখা সরাসরি ওই অ্যাপে যাবে, ছবি/PDF-তে ফোনের তালিকা থেকে অ্যাপ বাছতে হবে।</div></div><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
@@ -716,7 +716,7 @@ label>.amtrow{margin-top:6px}
 <div class="sheet" id="sh" onclick="if(event.target===this)closeS()"><div class="pn" id="pn"></div></div>
 
 <script>
-const APP_VERSION='v37';
+const APP_VERSION='v38';
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>'৳'+bn(n);
 const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1051,7 +1051,7 @@ function note(t,bl){window.lastNote=t;window.lastMedia=bl?[bl]:null;famChip();co
 const diag=()=>{try{return JSON.parse(localStorage.getItem('amanot_diag')||'{}')}catch(e){return{}}};
 function diagSet(p){try{localStorage.setItem('amanot_diag',JSON.stringify(Object.assign(diag(),p)))}catch(e){}diagShow()}
 const tmStr=t=>t?new Date(t).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}):'—';
-function diagTxt(){const d=diag();return 'শেষ পাঠানো: '+tmStr(d.pushAt)+' · শেষ পাওয়া: '+tmStr(d.pullAt)+' · নতুন এসেছে: '+bn(d.added||0)+'টি · মিলিয়ে দেখা: নতুন '+bn(d.reconNew||0)+'টি / পাঠানো বাকি '+bn(d.reconPending||0)+'টি · শেষ backup: '+tmStr(d.backupAt||d.pushAt)+(d.backupWhy?' ('+d.backupWhy+')':'')+(d.hash?' #'+d.hash:'')+(d.transport?' · পথ: '+d.transport:'')+(d.err?' · ⚠ '+d.err:'')}
+function diagTxt(){const d=diag();return 'শেষ পাঠানো: '+tmStr(d.pushAt)+' · শেষ পাওয়া: '+tmStr(d.pullAt)+' · নতুন এসেছে: '+bn(d.added||0)+'টি · মিলিয়ে দেখা: নতুন '+bn(d.reconNew||0)+'টি / পাঠানো বাকি '+bn(d.reconPending||0)+'টি · শেষ backup: '+tmStr(d.backupAt||d.pushAt)+(d.backupWhy?' ('+d.backupWhy+')':'')+(d.hash?' #'+d.hash:'')+(d.transport?' · পথ: '+d.transport:'')+(d.pinId?' · pinned #'+d.pinId+' '+tmStr(d.pinAt):'')+(d.fileSize?' · ফাইল '+bn(Math.round(d.fileSize/1024))+'KB':'')+(d.cloudEntries!=null?' · টেলিগ্রামে '+bn(d.cloudEntries)+'টি':'')+(d.pinErr?' · ⚠ '+d.pinErr:'')+(d.err?' · ⚠ '+d.err:'')}
 function diagShow(){const e=document.getElementById('syncdiag');if(e)e.textContent=diagTxt()}
 function syncStatus(t){const e=$('syncst');if(e)e.textContent=t;try{cs(t)}catch(x){}diagShow()}
 function bkSoon(){csSoon()}
@@ -1061,7 +1061,12 @@ async function tgBackup(st){bt=null;const c=TG();if(!c.token||!c.chat)return fal
  f.append('caption','📦 হিসাব সিঙ্ক · '+new Date().toLocaleString('bn-BD'));
  f.append('document',new Blob([bjsonSt(st)],{type:'application/json'}),'amanot-backup-'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'.json');
  const m=await tgApi('sendDocument',f,true);
- await tgApi('pinChatMessage',{chat_id:c.chat,message_id:m.message_id,disable_notification:true});
+ try{await tgApi('pinChatMessage',{chat_id:c.chat,message_id:m.message_id,disable_notification:true});diagSet({pinErr:''})}
+ catch(e){diagSet({pinErr:'pin হয়নি: '+String((e&&e.message)||e)})}
+ if(m.document){try{const cur=await tgApi('getMyCommands',{scope:{type:'chat',chat_id:chatArg(c.chat)}});
+  const cmds=(cur||[]).filter(x=>x.command!=='zfile');
+  cmds.push({command:'zfile',description:m.document.file_id+'|'+m.message_id+'|'+Date.now()});
+  await tgApi('setMyCommands',{commands:cmds,scope:{type:'chat',chat_id:chatArg(c.chat)}})}catch(e){}}
  const p=localStorage.getItem('amanot_pin');if(p&&+p!==m.message_id){tgApi('unpinChatMessage',{chat_id:c.chat,message_id:+p}).catch(()=>{});tgApi('deleteMessage',{chat_id:c.chat,message_id:+p}).catch(()=>{})}
  localStorage.setItem('amanot_pin',m.message_id);if(m.document)localStorage.setItem('amanot_last',m.document.file_unique_id);
  mark();diagSet({pushAt:Date.now(),backupAt:Date.now(),backupWhy:window._bkWhy||'হাতে',err:''});localStorage.setItem('amanot_bkat',Date.now());return true}
@@ -1086,15 +1091,39 @@ function stripIds(st,ids){const D=new Set(ids),F=a=>(a||[]).filter(x=>!D.has(x.i
  st.hp=F(st.hp);st.hp.forEach(c=>c.gives=F(c.gives));st.shopBaki=F(st.shopBaki||[]);st.shopBaki.forEach(s=>s.tx=F(s.tx));return st}
 async function csFetch(){const x=await xRead();if(!x){csMeta=null;return null}csMeta=x.meta;
  const d=JSON.parse(await unpack(x.str));if(!d||!Array.isArray(d.people))throw new Error('ক্লাউডের ডেটা ঠিক নেই');delete d._tg;return d}
-async function tgFetch(){const c=TG();if(!c.token||!c.chat)return null;let step='চ্যাট দেখা';
- try{const ch=await tgApi('getChat',{chat_id:c.chat}),f=ch.pinned_message&&ch.pinned_message.document;
-  if(!f)return null;
-  step='ফাইল খোঁজা';const fl=await tgApi('getFile',{file_id:f.file_id});
-  step='ফাইল নামানো';const r=await fetch('https://api.telegram.org/file/bot'+c.token+'/'+fl.file_path);if(!r.ok)throw new Error('HTTP '+r.status);
-  step='ফাইল পড়া';const d=JSON.parse(await r.text());
-  if(!d||!Array.isArray(d.people))throw new Error('ব্যাকআপ ঠিক নেই');delete d._tg;
-  localStorage.setItem('amanot_last',f.file_unique_id);return d
- }catch(e){throw new Error(step+' → '+String((e&&e.message)||e))}}
+async function tgDocState(fileId,src){const fl=await tgApi('getFile',{file_id:fileId});
+ const r=await fetch('https://api.telegram.org/file/bot'+TG().token+'/'+fl.file_path+'?v='+Date.now(),{cache:'no-store'});
+ if(!r.ok)throw new Error(src+' ফাইল নামানো HTTP '+r.status);
+ const txt=await r.text();let d;
+ try{d=JSON.parse(txt)}catch(e){throw new Error(src+' ফাইল পড়া: JSON ঠিক নেই ('+txt.length+' অক্ষর)')}
+ if(!d||!Array.isArray(d.people))throw new Error(src+' ব্যাকআপ ঠিক নেই');
+ delete d._tg;diagSet({fileSize:txt.length,cloudEntries:flatOf(normState(cloneO(d))).size,pullSrc:src});
+ return d}
+async function tgFetch(){const c=TG();if(!c.token||!c.chat)return null;
+ const steps=[];let hard=false;window._pullSteps=steps;
+ try{const ch=await tgApi('getChat',{chat_id:c.chat}),pm=ch.pinned_message,f=pm&&pm.document;
+  diagSet({pinId:pm?pm.message_id:'',pinAt:pm?pm.date*1000:0});
+  if(f){steps.push('pinned #'+pm.message_id+' পাওয়া গেছে');
+   try{const d=await tgDocState(f.file_id,'pinned');localStorage.setItem('amanot_last',f.file_unique_id);return d}
+   catch(e){hard=true;steps.push(String((e&&e.message)||e))}}
+  else steps.push('pinned ফাইল নেই');
+ }catch(e){hard=true;steps.push('চ্যাট দেখা: '+String((e&&e.message)||e))}
+ try{const r=await tgApi('getMyCommands',{scope:{type:'chat',chat_id:chatArg(c.chat)}});
+  const z=(r||[]).find(x=>x.command==='zfile');
+  if(z){const fid=z.description.split('|')[0];steps.push('zfile pointer পাওয়া গেছে');
+   try{return await tgDocState(fid,'pointer')}catch(e){hard=true;steps.push(String((e&&e.message)||e))}}
+  else steps.push('zfile pointer নেই');
+ }catch(e){hard=true;steps.push('pointer পড়া: '+String((e&&e.message)||e))}
+ try{const ups=await tgApi('getUpdates',{timeout:0,allowed_updates:['message','channel_post']});
+  let best=null;
+  (Array.isArray(ups)?ups:[]).forEach(u=>{const m=u.channel_post||u.message;
+   if(m&&m.document&&String(m.chat&&m.chat.id)===String(c.chat)&&/amanot-backup/.test(m.document.file_name||''))best=m});
+  if(best){steps.push('getUpdates-এ backup #'+best.message_id);
+   return await tgDocState(best.document.file_id,'updates')}
+  steps.push('getUpdates-এ backup নেই');
+ }catch(e){hard=true;steps.push('getUpdates: '+String((e&&e.message)||e))}
+ if(!hard)return null;
+ throw new Error(steps.join(' → '))}
 async function fetchCloud(){const states=[];let errs=0,empties=0;
  try{const d=await csFetch();if(d)states.push(d);else empties++}
  catch(e){errs++;window.syncErr='ক্লাউড পড়া: '+String((e&&e.message)||e)}
@@ -1144,6 +1173,7 @@ async function pushAndMark(payload,why,cloudHash,force){
 function showNewSheet(list,note){const td=today();
  show(`<div class="ph"><h1>🔔 নতুন হিসাব পাওয়া গেছে</h1><button class="g" onclick="declineNew()">✕</button></div>
  <p class="l">টেলিগ্রামে এই ${bn(list.length)}টি হিসাব আছে, কিন্তু এই ফোনে নেই। এই হিসাবগুলো এই ফোনে add করবো?</p>
+ ${tgIdLine()}
  ${note?`<p class="l">${esc(note)}</p>`:''}
  ${list.slice(0,80).map(x=>`<div class="tx"><div>${esc(x.t)}<span>${x.d?fd(x.d)+(x.d>td?' · ⚠ ভবিষ্যতের তারিখ':''):''}</span></div></div>`).join('')}
  ${list.length>80?`<p class="l">আরও ${bn(list.length-80)}টি...</p>`:''}
@@ -1246,6 +1276,8 @@ async function xWrite(str){
   const pad=t=>t.length<3?t+'~'.repeat(3-t.length):t,cmds=[];
   for(let i=0;i<n;i++)cmds.push({command:'d'+String(i).padStart(3,'0'),description:pad(str.slice(i*KSB,(i+1)*KSB))});
   cmds.push({command:'zmeta',description:pad(JSON.stringify({n,t:Date.now()}))});
+  try{const cur=await tgApi('getMyCommands',{scope:{type:'chat',chat_id:chatArg(TG().chat)}});
+   const z=(cur||[]).find(x=>x.command==='zfile');if(z)cmds.push(z)}catch(e){}
   await tgApi('setMyCommands',{commands:cmds,scope:{type:'chat',chat_id:chatArg(TG().chat)}});csMeta={n};return}
  const n=Math.ceil(str.length/KS),old=csMeta?csMeta.n:0;
  for(let i=0;i<n;i++)await cpr('setItem',['L_'+i,str.slice(i*KS,(i+1)*KS)]);
@@ -1333,10 +1365,13 @@ function showFindWait(){show(`<div class="ph"><h1>🔍 নতুন হিসা
  <p class="l">টেলিগ্রাম থেকে হিসাব পড়ে এই ফোনের সঙ্গে মিলিয়ে দেখছি। একটু অপেক্ষা করুন...</p>`)}
 function showFindNone(localN,cloudN,sent){show(`<div class="ph"><h1>✅ নতুন হিসাব নেই</h1><button class="g" onclick="closeS()">✕</button></div>
  <p class="l">এই ফোনে <b>${bn(localN)}টি</b> হিসাব, টেলিগ্রামে <b>${bn(cloudN)}টি</b> হিসাব${localN===cloudN?' — দুটো মিলে গেছে।':'।'}</p>
+ ${tgIdLine()}
+ ${window._pullSteps&&window._pullSteps.length?`<p class="l">যাচাই: ${esc(window._pullSteps.join(' → '))}</p>`:''}
  ${sent?`<p class="l">📤 এই ফোনের ${bn(sent)}টি হিসাব টেলিগ্রামে পাঠানো হয়েছে। অন্য ফোনে 🔍 নতুন হিসাব খুঁজুন চাপলেই ওগুলো দেখাবে।</p>`:''}
  <button style="width:100%;margin-top:14px" onclick="closeS()">ঠিক আছে</button>`)}
 function showFindErr(msg){show(`<div class="ph"><h1>⚠ খুঁজতে পারলাম না</h1><button class="g" onclick="closeS()">✕</button></div>
  <p class="l">কারণ: ${esc(msg||'জানা যায়নি')}</p>
+ ${tgIdLine()}
  <p class="l">ইন্টারনেট ঠিক আছে কিনা দেখে আবার চেষ্টা করুন। হিসাব কিছু মুছেনি।</p>
  <button style="width:100%;margin-top:14px" onclick="findNew()">🔍 আবার চেষ্টা করুন</button>
  <button class="g" style="width:100%;margin-top:8px" onclick="closeS()">বন্ধ করুন</button>`)}
@@ -1415,7 +1450,26 @@ function tgChatCards(chats){
   (c.saved?' <small>(আগের connect)</small>':'')+'</div><div class="s">'+esc(c.label)+
   '</div></div><button onclick="tgPickIdx('+i+')">Connect করুন</button></div>').join('');
 }
-async function tgAuto(){
+/* ===== v38: কোন bot/channel-এ connected — চোখে দেখা ===== */
+function tgFingerprint(c){c=c||TG();const botId=String(c.token||'').split(':')[0];
+ if(!botId||!c.chat)return'—';
+ const s=botId+'|'+String(c.chat);let h=0x811c9dc5;
+ for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}
+ return (h>>>0).toString(16).toUpperCase().padStart(8,'0').slice(0,4)+'-'+(h>>>0).toString(16).toUpperCase().padStart(8,'0').slice(4)}
+function tgIdLine(c){c=c||TG();if(!c.chat)return'';
+ const bot=c.botName?esc(c.botName)+(c.botUser?' @'+esc(c.botUser):''):'বট (নাম জানা নেই)';
+ const ch=c.chatName?esc(c.chatName):'চ্যানেল/চ্যাট (নাম জানা নেই)';
+ return '<p class="l" style="font-size:16px;line-height:1.7">🤖 বট: <b>'+bot+'</b><br>📢 চ্যানেল: <b>'+ch+'</b><br>🔢 মিলের নম্বর: <b style="font-size:22px;letter-spacing:2px">'+tgFingerprint(c)+'</b></p>'+
+ '<p class="l">দুই ফোনে এই নম্বর <b>এক হলে</b> একই জায়গায় হিসাব যাচ্ছে। আলাদা হলে দুই ফোন আলাদা চ্যানেলে আছে — তখন হিসাব মিলবে না।</p>'}
+async function tgRefreshIdentity(){const c=TG();if(!c.token||!c.chat)return;
+ try{const me=await tgApiTok(c.token,'getMe',{});
+  let chName=c.chatName||'';
+  try{const gc=await tgApiTok(c.token,'getChat',{chat_id:chatArg(String(c.chat))});chName=tgChatName(gc)}catch(e){}
+  const n=Object.assign({},TG(),{botName:me.first_name||'',botUser:me.username||'',chatName:chName});
+  localStorage.setItem('amanot_tg',JSON.stringify(n));
+  const e=$('tgidcard');if(e)e.innerHTML=tgIdLine(n);
+ }catch(e){}}
+async function tgAuto(forcePick){
  const token=($('tk')?$('tk').value:'').trim();
  if(typeof UC_DEMO!=='undefined'&&UC_DEMO){
   tgAutoMsg('<p class="l">🤖 বট পাওয়া গেছে: <b>হিসাব বট (ডেমো)</b> @hisab_demo_bot</p>'+
@@ -1468,7 +1522,7 @@ async function tgAuto(){
    '<button style="width:100%;margin-top:8px" onclick="tgAuto()">🔄 আবার Connect করুন</button>');
   return;
  }
- if(chats.length===1){
+ if(chats.length===1&&!forcePick){
   tgAutoMsg(botLine+'<p class="l">⏳ '+esc(chats[0].name)+' — connect করছি...</p>');
   await tgPick(chats[0].id,token);
   return;
@@ -1489,8 +1543,10 @@ async function tgPick(chatId,token){
  const off=$('to')?!$('to').checked:!!prev.off;
  const keep=$('tkeep')?$('tkeep').checked:prev.keep!==false;
  const extra=$('tx2')?$('tx2').value.trim():(prev.extra||'');
+ const picked=(window._tgChats||[]).find(x=>String(x.id)===String(chatId));
  localStorage.setItem('amanot_tg',JSON.stringify(
-  {token,chat:String(chatId),off,keep,extra}));
+  {token,chat:String(chatId),off,keep,extra,chatName:picked?picked.name:(prev.chatName||''),
+   botName:prev.botName||'',botUser:prev.botUser||''}));
  if($('tc'))$('tc').value=String(chatId);
  tgAutoMsg('<p class="l">⏳ Connect পরীক্ষা করছি...</p>');
  try{
@@ -1510,14 +1566,16 @@ async function tgPick(chatId,token){
   if(r&&r.ok&&!r.empty)restored=true;
  }catch(e){}
  syncLbl();
+ await tgRefreshIdentity();
  tgAutoMsg('<p class="l">✅ <b>Connect হয়েছে'+
-  (restored||hasData()?' — হিসাব ফিরে এসেছে':'')+'</b></p>'+
-  '<p class="l">এখন থেকে হিসাব নিজে নিজে এই চ্যানেলে সেভ হবে।</p>');
+  (restored||hasData()?' — হিসাব ফিরে এসেছে':'')+'</b></p>'+tgIdLine()+
+  '<p class="l">এখন থেকে হিসাব নিজে নিজে এই চ্যানেলে সেভ হবে। নতুন হিসাব খুঁজছি...</p>');
+ setTimeout(()=>{findNew()},600);
  const tm=$('tm');if(tm)tm.textContent='✅ Connect হয়েছে';
 }
 function openT(){const c=TG();show(`<div style="display:flex;justify-content:space-between"><h1>🤖 টেলিগ্রাম বট</h1><button class="g" onclick="closeS()">✕</button></div>
 <p style="font-size:13px;color:var(--mu)">শুধু বটের <b>টোকেন</b> দিন, তারপর <b>Connect</b> চাপুন। চ্যানেল নিজে খুঁজে হিসাব ফিরিয়ে আনবে। Chat ID লাগবে না।</p>
-<input id="tk" type="password" placeholder="বট টোকেন এখানে বসান" value="${esc(c.token||'')}"><button style="width:100%;margin-top:8px;font-size:17px;padding:14px" onclick="tgAuto()">🔗 Connect করুন</button><div id="tgauto">${c.chat?'<p class="l">✅ আগের connect আছে। বদলাতে চাইলে টোকেন বসিয়ে আবার Connect চাপুন।</p>':''}</div><button class="g" style="width:100%;margin-top:8px" onclick="const e=$('tgadv');e.style.display=e.style.display==='none'?'':'none'">আগের মতো নিজে বসাবো ▾</button><div id="tgadv" style="display:none"><input id="tc" inputmode="numeric" placeholder="আপনার Chat ID" value="${esc(c.chat||'')}"><input id="tx2" placeholder="পরিবারের Chat ID বা গ্রুপ ID (কমা দিয়ে, ঐচ্ছিক)" value="${esc(c.extra||'')}"><p class="l" style="margin:4px 0 0">বাবা বা ভাই টেলিগ্রামে বটকে /start দিলে তাদের নম্বর বসালে একই মেসেজ তাদের কাছেও যাবে।</p>
+<div id="tgidcard">${c.chat?tgIdLine(c):'<p class="l">⚠ এখনো Connect করা নেই।</p>'}</div><input id="tk" type="password" placeholder="বট টোকেন এখানে বসান" value="${esc(c.token||'')}"><button style="width:100%;margin-top:8px;font-size:17px;padding:14px" onclick="tgAuto()">🔗 Connect করুন</button>${c.chat?'<button class="g" style="width:100%;margin-top:8px;font-size:16px;padding:12px" onclick="tgAuto(true)">🔄 আবার Connect করুন (চ্যানেল বাছুন)</button>':''}<div id="tgauto"></div><button class="g" style="width:100%;margin-top:8px" onclick="const e=$('tgadv');e.style.display=e.style.display==='none'?'':'none'">আগের মতো নিজে বসাবো ▾</button><div id="tgadv" style="display:none"><input id="tc" inputmode="numeric" placeholder="আপনার Chat ID" value="${esc(c.chat||'')}"><input id="tx2" placeholder="পরিবারের Chat ID বা গ্রুপ ID (কমা দিয়ে, ঐচ্ছিক)" value="${esc(c.extra||'')}"><p class="l" style="margin:4px 0 0">বাবা বা ভাই টেলিগ্রামে বটকে /start দিলে তাদের নম্বর বসালে একই মেসেজ তাদের কাছেও যাবে।</p>
 <label style="display:block;margin-top:10px;font-size:14px"><input id="to" type="checkbox" style="width:auto;margin:0 6px 0 0" ${c.off?'':'checked'}>প্রতিটি লেনদেনের মেসেজ আসুক</label>
 <label style="display:block;margin-top:8px;font-size:14px"><input id="tkeep" type="checkbox" style="width:auto;margin:0 6px 0 0" ${c.keep===false?'':'checked'}>ব্যাকআপের সাথে টোকেন রাখুন (নতুন অ্যাপে নিজে যুক্ত হবে)</label>
 <p class="l" style="margin:4px 0 0">⚠ ব্যাকআপ ফাইলে বটের চাবি থাকে, তাই ফাইলটা কাউকে দেবেন না।</p>
@@ -1526,7 +1584,7 @@ function openT(){const c=TG();show(`<div style="display:flex;justify-content:spa
 <p class="l" style="margin:10px 0 0">🔄 দুই ফোনে একই টোকেন দিয়ে Connect করলেই হিসাব নিজে মিলে যায়।</p><div class="tabs"><button class="g" onclick="syncNow()">🔄 এখনই সিঙ্ক করুন</button></div>
 <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input id="tmg" type="checkbox" style="width:auto;margin:0" checked>ফেরত আনার সময় মিলিয়ে নিন (কিছু মুছবে না)</label>
 <div class="tabs"><button class="g" onclick="tgBackup().then(()=>{$('tm').textContent=$('cs').textContent})">📦 এখনই ব্যাকআপ</button><button class="g" onclick="tgRestore()">⬇ ফেরত আনুন</button></div>
-<p class="l" id="syncdiag" style="margin-top:10px"></p><div class="warn" id="tm"></div>`)}
+<p class="l" id="syncdiag" style="margin-top:10px"></p><div class="warn" id="tm"></div>`);diagShow();tgRefreshIdentity()}
 async function tgSave(){localStorage.setItem('amanot_tg',JSON.stringify({token:$('tk').value.trim(),chat:$('tc').value.trim(),off:!$('to').checked,keep:$('tkeep').checked,extra:$('tx2').value.trim()}));
  try{await tgApi('sendMessage',{chat_id:TG().chat,text:'✅ আমানত হিসাব টেলিগ্রামের সাথে যুক্ত হয়েছে'});$('tm').textContent='✅ সংযুক্ত! টেলিগ্রামে মেসেজ দেখুন'}catch(e){$('tm').textContent='⚠ '+e.message}}
 function sendR(t){tgApi('sendMessage',{chat_id:TG().chat,text:t}).then(()=>{$('tm').textContent='✅ পাঠানো হয়েছে'}).catch(e=>{$('tm').textContent='⚠ '+e.message})}
