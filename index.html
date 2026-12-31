@@ -687,10 +687,22 @@ label>.amtrow{margin-top:6px}
 
 /* ===== v29: শেয়ার hint ===== */
 .txtshare .tshint{font-size:12px;color:var(--mu);margin:7px 2px 0;line-height:1.45}
+
+.runbox{display:flex;align-items:center;gap:6px;margin:2px 0 10px;padding:8px 10px;border:1.5px solid var(--pr,#137a4a);border-radius:12px;background:var(--card);font-size:13px}
+.runbox .rb{flex:1;min-width:0}
+.runbox .rb small{display:block;color:var(--mu);font-size:11px}
+.runbox .rb b{font-size:15px}
+.runbox .rm{text-align:center;font-weight:800;white-space:nowrap}
+.runbox .rr{text-align:right}
+body.priv .runbox b,body.priv .msum b{filter:blur(9px)}
+.msum{border:1.5px solid var(--bd);border-radius:16px;padding:12px;margin:12px 0;background:var(--card)}
+.msum .mrow{display:flex;gap:8px;margin-top:8px}
+.msum .mrow>div{flex:1;text-align:center}
+.msum .mrow small{display:block;color:var(--mu)}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v40</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
+<div class="hdr"><h1>📒 হিসাব খাতা<span class="verchip" id="verchip">ভার্সন v41</span></h1><span style="white-space:nowrap"><button class="g" id="themeb" onclick="themeOpen()" aria-label="থিম বদলান">🎨</button> <button class="g" id="eyeb" onclick="togPriv()">👁</button> <button class="g" onclick="openMods()">⚙ খাতা</button></span></div><div class="updbanner" id="updbanner"><span class="updtx"><b>🔄 নতুন আপডেট এসেছে</b><small>বাটনে চাপলেই অ্যাপ নিজে আপডেট হয়ে যাবে, হিসাব ঠিক থাকবে</small></span><button onclick="updApply()">এখন আপডেট করুন</button></div><div class="updtoast" id="updtoast"><span id="updtoasttx"></span><button onclick="updToastHide()" aria-label="বন্ধ করুন">✕</button></div><div class="dtbar"><div class="dtpill" id="dtpill" aria-label="আজকের তারিখ ও সময়"></div></div>
 <div class="seg" id="seg"></div>
 <div class="syncbar"><button onclick="findNew()" style="font-weight:700">🔍 নতুন হিসাব খুঁজুন</button><button class="g" onclick="syncNow()">🔄 টেলিগ্রাম থেকে সিঙ্ক</button><button class="g" id="howb" onclick="openHow()" style="display:none">কীভাবে?</button><span id="syncst" class="l"></span><button id="dupb" class="g" style="display:none;border-color:var(--out);color:var(--out)" onclick="showDups()">⚠ ডাবল</button><button id="addedb" class="g" style="display:none" onclick="showAdded()">🔍 কী যুক্ত হলো?</button></div>
 <div id="dep"><div class="txtshare"><div class="tslbl">📤 এই সেকশনের হিসাব পাঠান</div><div class="tsfmt" role="group" aria-label="শেয়ার ফরম্যাট"><button data-fmt="img" onclick="secFmtSet('dep','img')">🖼 ছবি</button><button data-fmt="txt" onclick="secFmtSet('dep','txt')">📝 লেখা</button><button data-fmt="pdf" onclick="secFmtSet('dep','pdf')">📄 PDF</button></div><div class="tsrow"><button class="tsbtn" onclick="secShare('dep','wa')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10a14 14 0 0 0-12 21.2L10.5 38l7-1.8A14 14 0 1 0 24 10zm0 25.5c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-4.1 1.1 1.1-4-.3-.4A11.5 11.5 0 1 1 24 35.5zm6.3-8.6c-.3-.2-2-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1a9.4 9.4 0 0 1-4.6-4c-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></button><button class="tsbtn" onclick="secShare('dep','msg')"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="msgg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"/><stop offset=".55" stop-color="#A033FF"/><stop offset="1" stop-color="#FF5280"/></linearGradient></defs><path fill="url(#msgg)" d="M24 4C13 4 4 12.6 4 23.2c0 6 3 11.4 7.8 14.8V44l6-3.3c1.9.6 4 .9 6.2.9 11 0 20-8.6 20-19.4S35 4 24 4z"/><path fill="#fff" d="M13 29.5 19.4 20l5 4.6 6.2-4.6-6.4 9.5-5-4.6z"/></svg><span>Messenger</span></button><button class="tsbtn" onclick="secShare('dep','imo')"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1B9CE4"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">imo</text></svg><span>imo</span></button></div><button class="tsother" onclick="secShare('dep','other')">অন্য অ্যাপে শেয়ার</button><div class="tshint">সরাসরি পাঠাতে হিসাব খাতা অ্যাপ (APK) ব্যবহার করুন। লেখা সরাসরি ওই অ্যাপে যাবে, ছবি/PDF-তে ফোনের তালিকা থেকে অ্যাপ বাছতে হবে।</div></div><div id="depsub"></div><div class="hero"><small>👛 আমার ওয়ালেট · মোট আমানত (আমার কাছে জমা)</small><b id="tot">৳০</b>
@@ -716,7 +728,7 @@ label>.amtrow{margin-top:6px}
 <div class="sheet" id="sh" onclick="if(event.target===this)closeS()"><div class="pn" id="pn"></div></div>
 
 <script>
-const APP_VERSION='v40';
+const APP_VERSION='v41';
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>'৳'+bn(n);
 const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -753,6 +765,48 @@ function histHtml(sorted,dateOf,rowFn){
   out+=rowFn(x)});
  return out;
 }
+
+/* ===== v41 Demo 1: প্রতি হিসাবের নিচে আগে/এখন বক্স ===== */
+function runMap(list,delta,dateOf){const m={};let run=0;
+ [...(list||[])].sort((a,b)=>String((dateOf?dateOf(a):a.d)||'').localeCompare(String((dateOf?dateOf(b):b.d)||''))||(a.id||0)-(b.id||0))
+ .forEach(x=>{const d=delta(x),before=run;run+=d;m[x.id]={before,delta:d,after:run}});
+ return m}
+function runBox(r,fmt){if(!r)return'';const f=fmt||tk;
+ return '<div class="runbox"><div class="rb"><small>আগে ছিল</small><b class="amt">'+f(r.before)+'</b></div>'
+ +'<div class="rm '+(r.delta>=0?'in':'out')+'">'+(r.delta>=0?'+':'−')+tk(Math.abs(r.delta))+' →</div>'
+ +'<div class="rb rr"><small>এখন আছে</small><b class="amt">'+f(r.after)+'</b></div></div>'}
+/* ===== v41: ডাবল হিসাব সতর্কতা (auto-block নয়, বিবরণ দেখিয়ে জিজ্ঞেস) ===== */
+function dupTime(x){const t=+x.id;if(!(t>1e12))return'';
+ return ' ('+new Date(t).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'})+')'}
+function dupWarn(list,cand,descFn){
+ const old=(list||[]).find(x=>x.a===cand.a&&normDate(x.d)===normDate(cand.d)
+   &&(cand.t==null||x.t===cand.t));
+ if(!old)return true;
+ return confirm('⚠ একই দিনে একই টাকার হিসাব আগেই আছে!\n\n'
+  +'আগেরটা: “'+descFn(old)+'” '+tk(old.a)+dupTime(old)+'\n'
+  +'এখনকারটা: “'+cand.desc+'” '+tk(cand.a)+'\n\n'
+  +'একই হিসাব নাকি আলাদা?\n'
+  +'ঠিক আছে = আলাদা, add করুন\nবাতিল = একই, বাদ দিন')}
+/* ===== v41: মোছা ২ ধাপে অনুমতি, undo নেই ===== */
+function delAsk(desc){
+ return confirm('এই হিসাবটা মুছবেন?\n'+desc)
+  &&confirm('নিশ্চিত তো? মুছে যাবে।')}
+/* ===== v41: মাসের সারাংশ ===== */
+function msumMove(n){let[y,m]=(window._msumYm||ym0()).split('-').map(Number);
+ m+=n;if(m>12){m=1;y++}if(m<1){m=12;y--}
+ window._msumYm=y+'-'+String(m).padStart(2,'0');bkD()}
+function msumHtml(b){const ym=window._msumYm||ym0();
+ const tx=(b.tx||[]).filter(x=>monthKey(x.d)===ym);
+ const joma=tx.filter(x=>x.t==='i').reduce((s,x)=>s+x.a,0);
+ const khoroch=tx.filter(x=>x.t==='o').reduce((s,x)=>s+x.a,0);
+ const C={};tx.filter(x=>x.t==='o').forEach(x=>{const k=x.why||'অন্যান্য';C[k]=(C[k]||0)+x.a});
+ const top=Object.entries(C).sort((a,c)=>c[1]-a[1])[0];
+ return '<div class="msum"><div style="display:flex;justify-content:space-between;align-items:center">'
+  +'<button class="g" onclick="msumMove(-1)">◀ আগের মাস</button><b>📅 মাসের সারাংশ · '+ml(ym)+'</b>'
+  +'<button class="g" onclick="msumMove(1)">পরের মাস ▶</button></div>'
+  +'<div class="mrow"><div><small>মোট জমা</small><b class="amt in">'+tk(joma)+'</b></div>'
+  +'<div><small>মোট খরচ</small><b class="amt out">'+tk(khoroch)+'</b></div>'
+  +'<div><small>সবচেয়ে বেশি খরচ</small><b class="amt">'+(top?esc(top[0])+' '+tk(top[1]):'—')+'</b></div></div></div>'}
 function editAsk(){return confirm('এই হিসাবটা এডিট করবেন?')
  &&confirm('নিশ্চিত তো? এডিটের ঘর খুলবে।')}
 function editSaveAsk(oldS,newS){return confirm('এভাবে বদলাবেন?\nআগে: '+oldS+'\nএখন: '+newS)
@@ -849,7 +903,7 @@ function drawP(){window._detail='drawP';const p=cur;
  <div class="warn" id="wn"></div>
  <button style="width:100%;margin-top:6px" onclick="addT()">${({d:'জমা করুন',w:'উত্তোলন করুন',l:'লিখে রাখুন'})[mode]}</button>
  <h3 style="margin:16px 0 0">লেনদেনের ইতিহাস</h3>
- ${histHtml(sortDDesc(p.tx),x=>x.d,x=>`<div class="tx"><div>${lab(x)}<span>${fd(x.d)}${x.m?' · '+x.m:''}${x.c?(x.t==='w'?' · চার্জ '+tk(x.c)+(x.ex?' (বাড়তি)':'')+' · হাতে '+tk(x.h):' · টোটাল '+tk(x.g)+' − চার্জ '+tk(x.c)):''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('t${x.id}',${x.s},'drawP()')" style="cursor:pointer">📎</a> `:''}<b class="${isIn(x)?'in':'out'}">${isIn(x)?'+':'−'}${tk(x.a)}</b> <a onclick="depTxEdit(${x.id})" style="cursor:pointer">✏️</a> <a onclick="delT(${x.id})" style="cursor:pointer">🗑</a></div></div>`)||'<p style="color:var(--mu)">এখনো কোনো লেনদেন নেই</p>'}
+ ${(()=>{const _rb=runMap(p.tx,x=>isIn(x)?x.a:-x.a);return histHtml(sortDDesc(p.tx),x=>x.d,x=>`<div class="tx"><div>${lab(x)}<span>${fd(x.d)}${x.m?' · '+x.m:''}${x.c?(x.t==='w'?' · চার্জ '+tk(x.c)+(x.ex?' (বাড়তি)':'')+' · হাতে '+tk(x.h):' · টোটাল '+tk(x.g)+' − চার্জ '+tk(x.c)):''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('t${x.id}',${x.s},'drawP()')" style="cursor:pointer">📎</a> `:''}<b class="${isIn(x)?'in':'out'}">${isIn(x)?'+':'−'}${tk(x.a)}</b> <a onclick="depTxEdit(${x.id})" style="cursor:pointer">✏️</a> <a onclick="delT(${x.id})" style="cursor:pointer">🗑</a></div></div>`+runBox(_rb[x.id]))})()||'<p style="color:var(--mu)">এখনো কোনো লেনদেন নেই</p>'}
  ${sumSmall(p)}
 <div class="tabs"><button class="g" onclick="copyS()">📋 হিসাব কপি</button><button class="g" onclick="delP()">ব্যক্তি মুছুন</button></div>`)}
 async function addT(){const g=+$('ta').value;if(!(g>0))return;const w=$('wn'),m=$('tmd').value;let a=g,c=0,who='',k='';
@@ -857,10 +911,12 @@ async function addT(){const g=+$('ta').value;if(!(g>0))return;const w=$('wn'),m=
  let hh=g;if(mode==='w'&&m==='বিকাশ'&&$('twb').checked){c=calcFee(g);if($('twm').value==='ex'){a=Math.round((g+c)*100)/100;hh=g}else{a=g;hh=Math.round((g-c)*100)/100}}
  if(mode==='l'){who=$('twho').value.trim();if(!who){w.textContent='⚠ কে নিল, নামটা লিখুন';return}k=$('tkind').value}
  if(mode!=='d'&&a>bal(cur)&&!w.dataset.ok){w.textContent='⚠ জমার চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok=1;return}
- const id=Date.now(),d=$('tdt').value||today();const bl=await savePhotos('t'+id,$('tsc').files),s=bl.length;
+ const id=Date.now(),d=$('tdt').value||today();
+ if(!dupWarn(cur.tx,{a,d,t:mode,desc:lab({t:mode,who})+($('tn').value.trim()?' — '+$('tn').value.trim():'')},x=>lab(x)+(x.n?' — '+x.n:'')))return;
+ const bl=await savePhotos('t'+id,$('tsc').files),s=bl.length;
  const x={id,t:mode,a,d,m,s,n:$('tn').value.trim()};if(c){x.g=g;x.c=c}if(mode==='w'){x.h=hh;if(c&&$('twm').value==='ex')x.ex=1}if(who){x.who=who;x.k=k}
  cur.tx.push(x);noteN(txMsg(cur,x),bl);save();render();drawP()}
-function delT(id){if(!confirm('এই লেনদেন মুছবেন?'))return;note('🗑 লেনদেন মুছেছেন: '+cur.name);delImgs('t'+id,(cur.tx.find(x=>x.id===id)||{}).s||0);imgDel('t'+id);tomb(id,...cur.tx.filter(x=>x.lid===id).map(x=>x.id));cur.tx=cur.tx.filter(x=>x.id!==id&&x.lid!==id);save();render();drawP()}
+function delT(id){const _x=cur.tx.find(x=>x.id===id);if(!delAsk(lab(_x)+' '+tk(_x.a)+' · '+fd(_x.d)))return;note('🗑 লেনদেন মুছেছেন: '+cur.name);delImgs('t'+id,(cur.tx.find(x=>x.id===id)||{}).s||0);imgDel('t'+id);tomb(id,...cur.tx.filter(x=>x.lid===id).map(x=>x.id));cur.tx=cur.tx.filter(x=>x.id!==id&&x.lid!==id);save();render();drawP()}
 function delP(){if(!confirm(cur.name+' কে পুরো মুছবেন?'))return;note('🗑 ব্যক্তি মুছেছেন: '+cur.name);tomb(cur.id);S.people=S.people.filter(p=>p!==cur);save();closeS();render()}
 const isDm=x=>x.id<1000;
 function clearAll(){if(!confirm('শুধু নমুনা তথ্য মুছবে। আপনার নিজের লেখা সব থাকবে। মুছবেন?'))return;S.people=S.people.filter(p=>!isDm(p));S.wifi=S.wifi.filter(c=>!isDm(c));S.demo=false;save();render();wr()}
@@ -914,15 +970,16 @@ function wd(){window._detail='wd';const c=cw,p=pay(c,wm),dm=wfMonths(c,ym0()).fi
  <input id="pa" type="number" inputmode="numeric" value="${dueM||c.fee}"><input id="pnote" placeholder="নোট (ঐচ্ছিক)"><small style="color:var(--mu)">${dueM?'কম দিলেও লিখতে পারবেন — বাকি অংশ ⚠️ বাকি হিসেবে থেকে যাবে। ':''}পেমেন্টের তারিখ ও মাধ্যম</small><input id="pd" type="date" value="${today()}"><select id="pm">${MET}</select><small style="color:var(--mu)">📎 ছবি / ভিডিও / স্ক্রিনশট (প্রমাণ, ঐচ্ছিক)</small><input id="ps" type="file" accept="image/*,video/*,audio/*" multiple>${REC}<button style="width:100%;margin-top:8px" onclick="payW()">${dueM?'বিল পেলাম':'আরও টাকা পেলাম (অগ্রিম)'}</button>
  ${dm.length?`<div style="margin-top:12px;font-size:13px;color:var(--mu)">⚠️ বাকি আছে যেসব মাসে (ট্যাপ করুন):</div>`+dm.map(k=>`<span class="chip" onclick="wm='${k}';wr();wd()">${ml(k)} · বাকি ${tk(wfDueM(c,k))}</span>`).join(''):'<div style="margin-top:12px;font-size:13px" class="in">কোনো বকেয়া নেই 🎉</div>'}
  <h3 style="margin:16px 0 0">বিলের ইতিহাস</h3>
- ${histHtml([...c.pays].sort((a,b)=>(b.ym+b.d).localeCompare(a.ym+a.d)||b.id-a.id),x=>x.ym+'-01',x=>`<div class="tx"><div>${ml(x.ym)}<span>পরিশোধ: ${fd(x.d)}${x.m?' · '+x.m:''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('w${x.id}',${x.s},'wd()')" style="cursor:pointer">📎</a> `:''}<b class="in">${tk(x.a)}</b> <a onclick="wfTxEdit(${x.id})" style="cursor:pointer">✏️</a> <a onclick="delPay(${x.id})" style="cursor:pointer">🗑</a></div></div>`)||'<p style="color:var(--mu)">এখনো কোনো বিল নেওয়া হয়নি</p>'}
+ ${(()=>{const _rb=runMap(c.pays,x=>x.a,x=>x.ym+'-'+(x.d||'').slice(8));return histHtml([...c.pays].sort((a,b)=>(b.ym+b.d).localeCompare(a.ym+a.d)||b.id-a.id),x=>x.ym+'-01',x=>`<div class="tx"><div>${ml(x.ym)}<span>পরিশোধ: ${fd(x.d)}${x.m?' · '+x.m:''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('w${x.id}',${x.s},'wd()')" style="cursor:pointer">📎</a> `:''}<b class="in">${tk(x.a)}</b> <a onclick="wfTxEdit(${x.id})" style="cursor:pointer">✏️</a> <a onclick="delPay(${x.id})" style="cursor:pointer">🗑</a></div></div>`+runBox(_rb[x.id]))})()||'<p style="color:var(--mu)">এখনো কোনো বিল নেওয়া হয়নি</p>'}
  <div class="tabs"><button class="g" onclick="editFee()">ফি বদলান</button><button class="g" onclick="delW()">গ্রাহক মুছুন</button></div>`)}
 async function payW(){const a=Math.round(+$('pa').value),d=$('pd').value||today();if(!(a>0))return;
+ if(!dupWarn(cw.pays,{a,d,desc:ml(wm)+' বিল'+($('pnote').value.trim()?' — '+$('pnote').value.trim():'')},x=>ml(x.ym)+' বিল'+(x.n?' — '+x.n:'')))return;
  const id=Date.now(),m=$('pm').value;const bl=await savePhotos('w'+id,$('ps').files),s=bl.length;
  cw.pays.push({id,ym:wm,a,d,m,s,n:$('pnote')?$('pnote').value.trim():''});const _due=wfDueM(cw,wm),_adv=wfAdvM(cw,wm);
  noteN('📶 বিল পেলাম: '+cw.name+' · '+ml(wm)+' · '+tk(a)+'\n📅 '+fd(d)+' · 💳 '+m
   +(_due?'\n⚠️ এখনো বাকি: '+tk(_due)+' (মাসিক বিল '+tk(cw.fee)+')':_adv?'\n✅ পরিশোধ · অগ্রিম '+tk(_adv):'\n✅ পুরো পরিশোধ'),bl);
  save();wr();wd();toast(_due?'⚠️ '+tk(_due)+' বাকি রয়ে গেল':'✅ বিল পরিশোধ হয়েছে')}
-function delPay(id){if(!confirm('এই বিল মুছবেন?'))return;note('🗑 বিল মুছেছেন: '+cw.name);delImgs('w'+id,(cw.pays.find(x=>x.id===id)||{}).s||0);imgDel('w'+id);tomb(id);cw.pays=cw.pays.filter(x=>x.id!==id);save();wr();wd()}
+function delPay(id){const _x=cw.pays.find(x=>x.id===id);if(!delAsk(ml(_x.ym)+' বিল '+tk(_x.a)+' · '+fd(_x.d)))return;note('🗑 বিল মুছেছেন: '+cw.name);delImgs('w'+id,(cw.pays.find(x=>x.id===id)||{}).s||0);imgDel('w'+id);tomb(id);cw.pays=cw.pays.filter(x=>x.id!==id);save();wr();wd()}
 function editFee(){const v=Math.round(+prompt('নতুন মাসিক বিল (টাকা)',cw.fee));if(v>0){cw.fee=v;save();wr();wd()}}
 function delW(){if(!confirm(cw.name+' কে মুছবেন?'))return;note('🗑 গ্রাহক মুছেছেন: '+cw.name);tomb(cw.id);S.wifi=S.wifi.filter(c=>c!==cw);save();closeS();wr()}
 const bjsonSt=st=>{const c=TG(),o=Object.assign({},st||S);if(c.token&&c.chat&&c.keep!==false)o._tg={token:c.token,chat:c.chat,off:!!c.off};return JSON.stringify(o)};
@@ -1023,13 +1080,15 @@ function hpDraw(){window._detail='hpDraw';const c=ch,g=gv(c,hm),W=[...new Set(S.
  <input id="ha" type="number" inputmode="decimal" placeholder="কত টাকা" value="${c.fee&&!g.length?c.fee:''}"><input id="hw" list="hwl" placeholder="কিসের জন্য (যেমন: মাসিক খরচ, ওষুধ, ভাড়া)"><datalist id="hwl">${W.map(w=>`<option value="${esc(w)}">`).join('')}</datalist><div class="chips">${W.slice(0,6).map(w=>`<button class="g" onclick="$('hw').value=this.textContent">${esc(w)}</button>`).join('')}</div>
  <small class="l">তারিখ ও মাধ্যম</small><input id="hdt" type="date" value="${today()}"><select id="hmd">${MET}</select><input id="hn2" placeholder="নোট (ঐচ্ছিক)">${PIC}<input id="hf2" type="file" accept="image/*,video/*,audio/*" multiple>${REC}
  <div class="warn" id="hwn"></div><button style="width:100%" onclick="hpGive()">দিলাম, লিখে রাখুন</button>
- <h3>ইতিহাস</h3>${histHtml(sortDDesc(c.gives||[]),x=>x.d,x=>`<div class="tx"><div>${x.why?esc(x.why):'দিলাম'}<span>${fd(x.d)}${x.m?' · '+x.m:''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('h${x.id}',${x.s},'hpDraw()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="out">${tk(x.a)}</b> <a onclick="hpTxEdit(${x.id})" style="cursor:pointer">✏️</a> <a onclick="hpDel(${x.id})" style="cursor:pointer">🗑</a></div></div>`)||'<p class="l">এখনো কিছু দেওয়া হয়নি</p>'}
+ <h3>ইতিহাস</h3>${(()=>{const _rb=runMap(c.gives,x=>x.a);return histHtml(sortDDesc(c.gives||[]),x=>x.d,x=>`<div class="tx"><div>${x.why?esc(x.why):'দিলাম'}<span>${fd(x.d)}${x.m?' · '+x.m:''}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('h${x.id}',${x.s},'hpDraw()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="out">${tk(x.a)}</b> <a onclick="hpTxEdit(${x.id})" style="cursor:pointer">✏️</a> <a onclick="hpDel(${x.id})" style="cursor:pointer">🗑</a></div></div>`+runBox(_rb[x.id]))})()||'<p class="l">এখনো কিছু দেওয়া হয়নি</p>'}
  <div class="tabs"><button class="g" onclick="hpEdit()">মাসিক টাকা/তারিখ বদলান</button><button class="g" onclick="hpRm()">মুছুন</button></div>`)}
 async function hpGive(){const a=+$('ha').value,w=$('hwn');if(!(a>0)){w.textContent='⚠ টাকা লিখুন';return}
- const id=Date.now(),d=$('hdt').value||today(),m=$('hmd').value,why=$('hw').value.trim(),n=$('hn2').value.trim(),bl=await savePhotos('h'+id,$('hf2').files);
+ const why=$('hw').value.trim(),n=$('hn2').value.trim(),d=$('hdt').value||today();
+ if(!dupWarn(ch.gives,{a,d,desc:(why||'দিলাম')+(n?' — '+n:'')},x=>(x.why||'দিলাম')+(x.n?' — '+x.n:'')))return;
+ const id=Date.now(),m=$('hmd').value,bl=await savePhotos('h'+id,$('hf2').files);
  ch.gives.push({id,d,a,m,why,s:bl.length,n});
  noteN('🤲 দিলাম: '+ch.name+' · '+tk(a)+(why?'\n📝 '+why:'')+'\n📅 '+fd(d)+' · 💳 '+m+(n?'\n'+n:'')+'\n'+ml(d.slice(0,7))+' মাসে মোট: '+tk(gsum(ch,d.slice(0,7)))+' · সব মিলিয়ে: '+tk(hpTot(ch)),bl);save();hpR();hpDraw()}
-function hpDel(id){if(!confirm('এই লেনদেন মুছবেন?'))return;const x=ch.gives.find(t=>t.id===id);delImgs('h'+id,x.s||0);note('🗑 মুছেছেন: '+ch.name+' · '+tk(x.a));tomb(id);ch.gives=ch.gives.filter(t=>t.id!==id);save();hpR();hpDraw()}
+function hpDel(id){const x=ch.gives.find(t=>t.id===id);if(!delAsk((x.why||'দিলাম')+' '+tk(x.a)+' · '+fd(x.d)))return;delImgs('h'+id,x.s||0);note('🗑 মুছেছেন: '+ch.name+' · '+tk(x.a));tomb(id);ch.gives=ch.gives.filter(t=>t.id!==id);save();hpR();hpDraw()}
 function hpEdit(){const f=prompt('প্রতি মাসে কত টাকা (নিয়মিত না হলে 0)',ch.fee||0);if(f===null)return;const d=prompt('মাসের কত তারিখে (না থাকলে 0)',ch.day||0);if(d===null)return;ch.fee=Math.round(+f)||0;ch.day=Math.round(+d)||0;save();hpR();hpDraw()}
 function hpRm(){if(!confirm(ch.name+' কে পুরো মুছবেন?'))return;note('🗑 ব্যক্তি মুছেছেন: '+ch.name);tomb(ch.id);S.hp=S.hp.filter(c=>c!==ch);save();closeS();hpR()}
 /* ===== পরিবারকে জানানো ===== */
@@ -1063,6 +1122,43 @@ const tmStr=t=>t?new Date(t).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'
 function diagTxt(){const d=diag();return 'শেষ পাঠানো: '+tmStr(d.pushAt)+' · শেষ পাওয়া: '+tmStr(d.pullAt)+' · নতুন এসেছে: '+bn(d.added||0)+'টি · মিলিয়ে দেখা: নতুন '+bn(d.reconNew||0)+'টি / পাঠানো বাকি '+bn(d.reconPending||0)+'টি · শেষ backup: '+tmStr(d.backupAt||d.pushAt)+(d.backupWhy?' ('+d.backupWhy+')':'')+(d.hash?' #'+d.hash:'')+(d.transport?' · পথ: '+d.transport:'')+(d.pinId?' · pinned #'+d.pinId+' '+tmStr(d.pinAt):'')+(d.fileSize?' · ফাইল '+bn(Math.round(d.fileSize/1024))+'KB':'')+(d.cloudEntries!=null?' · টেলিগ্রামে '+bn(d.cloudEntries)+'টি':'')+(d.pinErr?' · ⚠ '+d.pinErr:'')+(d.err?' · ⚠ '+d.err:'')}
 function diagShow(){const e=document.getElementById('syncdiag');if(e)e.textContent=diagTxt()}
 function syncStatus(t){const e=$('syncst');if(e)e.textContent=t;try{cs(t)}catch(x){}diagShow()}
+
+/* ===== v41: auto-retry — internet ফিরলেই নিজে আবার চেষ্টা =====
+   Screenshot প্রমাণ 2026-12-31: সব API fetch Failed to fetch (Telegram
+   পৌঁছানো যাচ্ছিল না)। Fail হলে pending queue মনে থাকে, online/
+   foreground/backoff-এ নিজে retry হয়। Hash gate আগের মতোই। */
+const RETRY_DELAYS=[30000,60000,120000,300000];
+const retryDelay=t=>RETRY_DELAYS[Math.min(t||0,RETRY_DELAYS.length-1)];
+const retryQ=()=>{try{return JSON.parse(localStorage.getItem('amanot_retryq')||'null')}catch(e){return null}};
+function retrySave(q){try{if(q)localStorage.setItem('amanot_retryq',JSON.stringify(q));
+ else localStorage.removeItem('amanot_retryq')}catch(e){}}
+const isNetErr=e=>/failed to fetch|ইন্টারনেট ধীর|timeout|abort|network|load failed/i.test(String((e&&e.message)||e||''));
+function retryStatus(){const q=retryQ();if(!q)return;
+ syncStatus('⚠ internet পাচ্ছি না — ফিরলেই নিজে '+(q.kind==='find'?'খুঁজবো':'পাঠাবো'))}
+function armRetry(ms){clearTimeout(window._retryT);
+ window._retryT=setTimeout(()=>retryRun(),ms==null?retryDelay((retryQ()||{}).tries):ms);
+ if(window._retryT&&window._retryT.unref)window._retryT.unref()}
+function queueRetry(kind){if(window._inRetry)return;const old=retryQ();
+ const q={kind:kind||(old&&old.kind)||'sync',tries:old?old.tries:0,since:old?old.since:Date.now()};
+ retrySave(q);retryStatus();armRetry()}
+function retryClear(){retrySave(null);clearTimeout(window._retryT)}
+async function retryRun(){const q=retryQ();if(!q||window._retryBusy||!SY())return;
+ if(document.hidden){armRetry(30000);return}
+ window._retryBusy=true;window._inRetry=true;let ok=false;
+ try{
+  if(q.kind==='push'){ok=await csPush()}
+  else{const p=await reconcile({manual:true,prompt:true,find:q.kind==='find'});
+   ok=!!(p&&p.ok&&!window._cloudPartial);
+   if(ok&&!p.prompted)syncStatus('✅ হিসাব মিলে গেছে '+tmStr(Date.now()))}
+ }catch(e){ok=false}
+ window._inRetry=false;window._retryBusy=false;
+ if(ok){retryClear();return}
+ const cur=retryQ()||q;cur.tries=(cur.tries||0)+1;retrySave(cur);
+ retryStatus();armRetry()}
+function retryKick(){const q=retryQ();if(!q)return;retryStatus();
+ clearTimeout(window._retryT);window._retryT=setTimeout(()=>retryRun(),800);
+ if(window._retryT&&window._retryT.unref)window._retryT.unref()}
+function retryInit(){const q=retryQ();if(!q)return;retryStatus();armRetry(1500)}
 function bkSoon(){csSoon()}
 async function tgBackup(st,manifest){bt=null;const c=TG();if(!c.token||!c.chat)return false;
  if(!flatOf(st||S).size){syncStatus('⚠ হিসাব ফাঁকা, তাই পাঠানো হয়নি');return false}
@@ -1269,13 +1365,13 @@ async function acceptNew(){const p=window._pendNew;if(!p||window._pendBusy)retur
   diagSet({added,reconNew:0,reconPending:0});closeS();
   toast('✅ নতুন '+bn(added)+'টি হিসাব add হয়েছে');
   const ok=await pushAndMark(mergeClone(S,p.cloud),'মিলানো',p.cloudHash,true);
-  if(!ok)syncStatus('⚠ হিসাব add হয়েছে, কিন্তু পাঠানো যায়নি — সিঙ্ক চাপুন');
+  if(!ok){queueRetry('push');syncStatus('⚠ হিসাব add হয়েছে — internet ফিরলেই নিজে পাঠাবো')}
  }finally{window._pendBusy=false}}
 async function declineNew(){const p=window._pendNew;if(!p){closeS();return}if(window._pendBusy)return;window._pendBusy=true;window._pendNew=null;
  try{const dec=declinedIds();p.ids.forEach(id=>dec.add(id));saveDeclined(dec);
   closeS();toast('ঠিক আছে, এখন add করা হয়নি');
   if(p.pending>0||window._dirty){const ok=await pushAndMark(mergeClone(S,p.cloud),p.pending>0?'নতুন হিসাব':'মিলানো',p.cloudHash,true);
-   if(!ok)syncStatus('⚠ পাঠানো যায়নি — সিঙ্ক বাটনে আবার চেষ্টা করুন')}
+   if(!ok)queueRetry('push')}
   else syncLbl();
  }finally{window._pendBusy=false}}
 async function reconcile(opts){opts=opts||{};if(!SY())return null;
@@ -1332,7 +1428,8 @@ async function reconcile(opts){opts=opts||{};if(!SY())return null;
   diagSet({reconPending:0});syncLbl();
   return{ok:true,added,pending,sent:0,localCount:local.size,cloudCount:cloudF.size}}
  catch(e){window.syncErr=String((e&&e.message)||e);diagSet({err:window.syncErr});
-  syncStatus('⚠ সিঙ্ক হয়নি — আবার চেষ্টা করুন');
+  if(isNetErr(e))queueRetry(opts.find?'find':(window._dirty?'push':'sync'));
+  else syncStatus('⚠ সিঙ্ক হয়নি — আবার চেষ্টা করুন');
   return{ok:false,added:0,error:window.syncErr}}
  finally{window._reconBusy=false}}
 async function pullAll(manual,autoAccept){return reconcile({manual:!!manual,prompt:true,autoAccept:!!autoAccept})}
@@ -1429,13 +1526,15 @@ async function csPush(){ct=null;if(!SY())return false;if(csBusy){window._pushAga
    window._dirty=false;localStorage.setItem('amanot_syncAt',Date.now());
    syncStatus('✅ পাঠানো হয়েছে '+tmStr(Date.now()));return true}
   if(p.deferred)return true;
-  if(p.prompted)return true;
+  if(p.prompted){retryClear();return true}
+  retryClear();
   window._dirty=false;localStorage.setItem('amanot_syncAt',Date.now());
   if(!p.pushed)syncStatus('✅ হিসাব মিলে গেছে '+tmStr(Date.now()));
   return true
  }catch(e){window.syncErr=String((e&&e.message)||e);diagSet({err:window.syncErr});
-  syncStatus('⚠ পাঠানো যায়নি — সিঙ্ক বাটনে আবার চেষ্টা করুন');
-  clearTimeout(window._retryT);window._retryT=setTimeout(()=>{if(window._dirty)csPush()},20000);return false}
+  if(isNetErr(e))queueRetry('push');
+  else syncStatus('⚠ পাঠানো যায়নি — সিঙ্ক বাটনে আবার চেষ্টা করুন');
+  return false}
  finally{csBusy=false;if(window._pushAgain){window._pushAgain=false;csSoon()}}}
 async function autoSync(){if(!SY()||csBusy)return;
  const prompt=!!window._promptArmed;window._promptArmed=false;
@@ -1450,6 +1549,7 @@ function openHow(){show(`<div class="ph"><h1>☁ ক্লাউড সিঙ্
 let tt=null;
 function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),ms||3200)}
 function syncLbl(){const t=+localStorage.getItem('amanot_syncAt'),on=!!SY();$('howb').style.display=on?'none':'';
+ if(retryQ()){retryStatus();return}
  if(window._dirty){syncStatus('⚠ হিসাব এখনো পাঠানো হয়নি — সিঙ্ক চাপুন');return}
  $('syncst').textContent=on?(t?'☁ সর্বশেষ সিঙ্ক: '+tmStr(t):'☁ ক্লাউড চালু'):'ক্লাউড সিঙ্ক বন্ধ';diagShow()}
 /* ===== v37: হাতে চাপলেই নতুন হিসাব খোঁজা — কোনো gate আটকাবে না ===== */
@@ -1465,6 +1565,7 @@ function showFindErr(msg){show(`<div class="ph"><h1>⚠ খুঁজতে প�
  <p class="l">কারণ: ${esc(msg||'জানা যায়নি')}</p>
  ${tgIdLine()}
  <p class="l">ইন্টারনেট ঠিক আছে কিনা দেখে আবার চেষ্টা করুন। হিসাব কিছু মুছেনি।</p>
+ <p class="l"><b>🔁 auto-retry চালু আছে</b> — internet ফিরলেই app নিজে আবার খুঁজবে, বারবার চাপতে হবে না।</p>
  <button style="width:100%;margin-top:14px" onclick="findNew()">🔍 আবার চেষ্টা করুন</button>
  <button class="g" style="width:100%;margin-top:8px" onclick="closeS()">বন্ধ করুন</button>`)}
 async function findNew(){if(!SY()){toast('☁ আগে 🤖 টেলিগ্রামে টোকেন দিয়ে Connect করুন',6000);openHow();return}
@@ -1473,11 +1574,11 @@ async function findNew(){if(!SY()){toast('☁ আগে 🤖 টেলিগ্�
   const p=await reconcile({manual:true,prompt:true,find:true});
   if(!p||!p.ok){showFindErr((p&&p.error)||window.syncErr);return}
   if(p.busy){showFindErr('আগের সিঙ্ক এখনো চলছে বা আটকে আছে — একটু পরে আবার চাপুন');return}
-  if(window._cloudPartial){showFindErr('টেলিগ্রামের অংশ পড়া যায়নি, শুধু পুরনো ক্লাউড পড়া গেছে — তাই নতুন হিসাব আছে কিনা নিশ্চিত বলা যাচ্ছে না। যাচাই: '+((window._pullSteps||[]).join(' → ')||window.syncErr||''));return}
+  if(window._cloudPartial){queueRetry('find');showFindErr('টেলিগ্রামের অংশ পড়া যায়নি, শুধু পুরনো ক্লাউড পড়া গেছে — তাই নতুন হিসাব আছে কিনা নিশ্চিত বলা যাচ্ছে না। যাচাই: '+((window._pullSteps||[]).join(' → ')||window.syncErr||''));return}
   if(p.prompted)return; /* list sheet reconcile-ই দেখিয়েছে */
   const sent=p.sent||(p.pushed?p.pending:0)||0,localN=flat().size;
   const cloudN=sent?localN:(p.cloudCount!=null?p.cloudCount:localN);
-  showFindNone(localN,cloudN,sent);
+  retryClear();showFindNone(localN,cloudN,sent);
   syncStatus('✅ খোঁজা শেষ — নতুন হিসাব নেই '+tmStr(Date.now()));
  }catch(e){showFindErr(String((e&&e.message)||e))}
  finally{window._findBusy=false}}
@@ -1487,11 +1588,12 @@ async function syncNow(re){if(!SY()){toast('☁ সিঙ্ক চালু ক
   if(!p||!p.ok)throw new Error(window.syncErr||'ক্লাউড পড়া যায়নি');
   if(p.prompted){toast('🔔 নতুন '+bn(p.prompted)+'টি হিসাব পাওয়া গেছে\nadd করবেন কিনা বলুন');return}
   if((window.pendDup||[]).length&&!$('sh').classList.contains('on')){showDups();return}
+  retryClear();
   window._dirty=false;localStorage.setItem('amanot_syncAt',Date.now());
   syncStatus('✅ সিঙ্ক হয়েছে '+tmStr(Date.now()));
   toast(p.added>0?'✅ নতুন '+bn(p.added)+'টি হিসাব এসেছে':'✅ হিসাব আপ-টু-ডেট, নতুন কিছু নেই')
  }catch(e){window.syncErr=String((e&&e.message)||e);diagSet({err:window.syncErr});
-  syncStatus('⚠ সিঙ্ক হয়নি — আবার চেষ্টা করুন');
+  if(isNetErr(e))queueRetry('sync');else syncStatus('⚠ সিঙ্ক হয়নি — আবার চেষ্টা করুন');
   toast('⚠ সিঙ্ক হয়নি\nকারণ: '+window.syncErr,10000)}
  finally{csBusy=false}
  if(re&&!(window._pendNew)){const ex={drawP:()=>S.people.includes(cur),wd:()=>S.wifi.includes(cw),bkD:()=>S.bk.includes(cb),spDraw:()=>S.sp.includes(cc)}[re],fn={drawP,wd,bkD,spDraw}[re];if(ex&&ex()){fn()}else if(re)closeS()}}
@@ -1733,7 +1835,8 @@ function reg(){
     lastUpdCheck=Date.now();r.update().catch(()=>{})}).catch(()=>{})}
  }catch(e){}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){
-   if(ct||window._dirty){clearTimeout(ct);csPush()}}else{window._promptArmed=true;autoSync();updCheck()}});
+   if(ct||window._dirty){clearTimeout(ct);csPush()}}else{window._promptArmed=true;retryKick();autoSync();updCheck()}});
+ try{window.addEventListener('online',()=>retryKick())}catch(e){}
  try{window.addEventListener('pagehide',()=>{if(ct||window._dirty){clearTimeout(ct);csPush()}})}catch(e){}
  setInterval(()=>{if(!document.hidden){autoSync();updCheck()}},45000)}
 
@@ -1887,7 +1990,7 @@ function clockTick(){const el=document.getElementById('dtpill');if(!el)return;
 let _clockT=null;
 function clockStart(){clockTick();if(_clockT)clearInterval(_clockT);
  _clockT=setInterval(clockTick,1000)}
-function boot(){try{if(localStorage.getItem('amanot_declined_cleared_v37')!=='1'){localStorage.removeItem('amanot_declined');localStorage.setItem('amanot_declined_cleared_v37','1')}}catch(e){}try{if(localStorage.getItem('amanot_priv')!=='0')document.body.classList.add('priv')}catch(e){document.body.classList.add('priv')}load();normS();try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}buildTabs();renderAll();syncLbl();userCountInit();clockStart();if(!S.mods)openMods(true);window._promptArmed=true;autoSync()}
+function boot(){try{if(localStorage.getItem('amanot_declined_cleared_v37')!=='1'){localStorage.removeItem('amanot_declined');localStorage.setItem('amanot_declined_cleared_v37','1')}}catch(e){}try{if(localStorage.getItem('amanot_priv')!=='0')document.body.classList.add('priv')}catch(e){document.body.classList.add('priv')}load();normS();try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}buildTabs();renderAll();syncLbl();userCountInit();clockStart();if(!S.mods)openMods(true);window._promptArmed=true;retryInit();autoSync()}
 
 /* ===== ছবি (একাধিক) ===== */
 const MAXV=1.5e9;
@@ -2009,12 +2112,13 @@ function bkD(){window._detail='bkD';const b=cb,mon=b.tx.filter(x=>x.t==='o'&&mon
  ${b.tx.length?`<h3>টাকা কোথায় আছে</h3>`+bkAcc(b).map(o=>`<div class="tx"><div>${o.ln?'🤝 ঋণ — ':'🏦 '}${esc(o.n)}<span>${o.ld?(o.ln?'ঋণ নেওয়া: ':'সর্বশেষ জমা: ')+fd(o.ld):''}</span></div><div><b class="${o.b<0?'out':'in'}">${bkTk(b,o.b)}</b></div></div>`).join(''):''}
  ${bkOwe(b).length?`<h3>কারো কাছ থেকে নেওয়া ঋণ — আমি যাদের কাছে ঋণী</h3>`+bkOwe(b).map(o=>`<div class="tx"><div>🤝 ${esc(o.n)}<span>নিয়েছি ${tk(o.b)} · শোধ ${tk(o.p)}</span></div><div><b class="${o.b-o.p>0?'out':'in'}">${o.b-o.p>0?'বাকি '+tk(o.b-o.p):'শোধ ✓'}</b></div></div>`).join(''):''}
  ${cs_.length?`<h3>এই মাসের খরচ, কিসে কত</h3>`+cs_.map(([k,v])=>`<div class="bar"><div class="bt"><span>${esc(k)}</span><b>${tk(v)}</b></div><div class="bf"><i style="width:${Math.max(4,v/mx*100)}%"></i></div></div>`).join(''):''}
+ ${msumHtml(b)}
  <div class="tabs"><button class="${bmo==='i'?'':'g'}" onclick="bmo='i';bkD()">＋ জমা / আয়</button><button class="${bmo==='o'?'':'g'}" onclick="bmo='o';bkD()">− খরচ</button></div>
  <div class="tabs"><button class="${bmo==='b'?'':'g'}" onclick="bmo='b';bkD()">🤝 ঋণ নিলাম</button><button class="${bmo==='p'?'':'g'}" onclick="bmo='p';bkD()">↩ ঋণ শোধ</button></div>
  <input id="ba" type="number" inputmode="decimal" placeholder="টাকা">${bmo==='b'||bmo==='p'?`<input id="bw" list="bwl" placeholder="${bmo==='b'?'কার কাছ থেকে ঋণ নিলেন (নাম)':'কাকে ঋণ শোধ করলেন (নাম)'}"><datalist id="bwl">${LND().map(l=>`<option value="${esc(l)}">`).join('')}</datalist><div class="chips">${LND().map(l=>`<button class="g" onclick="$('bw').value=this.textContent">${esc(l)}</button>`).join('')}</div>`:`<input id="bw" list="bwl" placeholder="${bmo==='o'?'কিসের জন্য (যেমন: বাজার, ওষুধ)':'কোথা থেকে (যেমন: বিদেশের টাকা, বেতন)'}"><datalist id="bwl">${W.map(w=>`<option value="${esc(w)}">`).join('')}</datalist><div class="chips">${W.slice(0,8).map(w=>`<button class="g" onclick="$('bw').value=this.textContent">${esc(w)}</button>`).join('')}</div>`}
  ${bmo==='b'?'':`<input id="bac" list="bacl" value="${(bmo==='o'||bmo==='p')&&bkAcc(b)[0]&&bkAcc(b)[0].b>0?esc(bkAcc(b)[0].n):''}" placeholder="${bmo==='i'?'কোথায় জমা (যেমন: ডাচ-বাংলা ব্যাংক, বিকাশ, হাতে নগদ)':bmo==='p'?'কোন জায়গা থেকে শোধ দিলেন':'কোথা থেকে নিলেন (যেমন: ডাচ-বাংলা ব্যাংক, বা ঋণদাতার নাম)'}"><datalist id="bacl">${ACCS().map(a=>`<option value="${esc(a)}">`).join('')}</datalist><div class="chips">${ACCS().map(a=>`<button class="g" onclick="$('bac').value=this.textContent">${esc(a)}</button>`).join('')}</div>`}<small class="l">${bmo==='i'?'কোন তারিখে জমা দিয়েছেন':bmo==='b'?'কোন তারিখে ঋণ নিয়েছেন':bmo==='p'?'শোধের তারিখ':'খরচের তারিখ'}</small><input id="bd" type="date" value="${today()}"><select id="bmd">${MET}</select><input id="bn2" placeholder="নোট (ঐচ্ছিক)">${PIC}<input id="bs" type="file" accept="image/*,video/*,audio/*" multiple>${REC}
  <div class="warn" id="bwn"></div><button style="width:100%" onclick="bkTx()">${{o:'খরচ লিখুন',i:'জমা করুন',b:'ঋণ নিলাম লিখুন',p:'ঋণ শোধ লিখুন'}[bmo]}</button>
- <h3>ইতিহাস</h3>${(()=>{const _rm=bkRinMap(b);return histHtml(sortDDesc(b.tx),x=>x.d,x=>{const _r=_rm[x.id];return `<div class="tx${_r&&_r.part>0?' rinrow':_r&&_r.red>0?' rinred':''}"><div>${esc(bkLbl(x))}<span>${fd(x.d)}${x.acc&&x.t!=='b'?' · 🏦 '+esc(x.acc):''}${x.m?' · '+x.m:''}${x.n?' · '+esc(x.n):''}</span>${bkRinBadge(x,_r)}</div><div>${x.s?`<a onclick="showImgs('k${x.id}',${x.s},'bkD()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="${isUp(x)?'in':'out'}">${isUp(x)?'+':'−'}${tk(x.a)}</b> <a onclick="bkTxEdit(${x.id})" style="cursor:pointer">✏️</a> <a onclick="bkDel(${x.id})" style="cursor:pointer">🗑</a></div></div>`})})()||'<p class="l">এখনো কিছু লেখা হয়নি</p>'}
+ <h3>ইতিহাস</h3>${(()=>{const _rm=bkRinMap(b),_rb=runMap(b.tx,x=>isUp(x)?x.a:-x.a);return histHtml(sortDDesc(b.tx),x=>x.d,x=>{const _r=_rm[x.id];return `<div class="tx${_r&&_r.part>0?' rinrow':_r&&_r.red>0?' rinred':''}"><div>${esc(bkLbl(x))}<span>${fd(x.d)}${x.acc&&x.t!=='b'?' · 🏦 '+esc(x.acc):''}${x.m?' · '+x.m:''}${x.n?' · '+esc(x.n):''}</span>${bkRinBadge(x,_r)}</div><div>${x.s?`<a onclick="showImgs('k${x.id}',${x.s},'bkD()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="${isUp(x)?'in':'out'}">${isUp(x)?'+':'−'}${tk(x.a)}</b> <a onclick="bkTxEdit(${x.id})" style="cursor:pointer">✏️</a> <a onclick="bkDel(${x.id})" style="cursor:pointer">🗑</a></div></div>`+runBox(_rb[x.id],n=>bkTk(b,n))})})()||'<p class="l">এখনো কিছু লেখা হয়নি</p>'}
  <div class="tabs"><button class="g" onclick="bkStmt()">📋 হিসাব কপি</button><button class="g" onclick="bkRm()">খাতা মুছুন</button></div>`)}
 async function bkTx(){const a=+$('ba').value,w=$('bwn');if(!(a>0)){w.textContent='⚠ টাকা লিখুন';return}
  const why0=$('bw').value.trim();if((bmo==='b'||bmo==='p')&&!why0){w.textContent='⚠ নাম লিখুন';return}
@@ -2026,10 +2130,12 @@ async function bkTx(){const a=+$('ba').value,w=$('bwn');if(!(a>0)){w.textContent
    w.dataset.okRin=1;return}}
  if(bmo==='o'||bmo==='p'){const A=bkAcc(cb).find(o=>o.n===(acc||'নির্ধারিত নয়')),have=A?A.b:0;if(a>have&&!w.dataset.ok&&!w.dataset.okRin){w.textContent='⚠ '+(acc||'এখানে')+' এখন '+(bkRin(cb,have)?bkTk(cb,have):'জমা আছে '+tk(have))+', এর চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok=1;return}}
  if(bmo==='p'){const O=bkOwe(cb).find(o=>o.n===why0),ow=O?O.b-O.p:0;if(a>ow&&!w.dataset.ok2){w.textContent='⚠ '+why0+'-এর ঋণ বাকি '+tk(ow)+', এর চেয়ে বেশি! আবার চাপলে নিশ্চিত হবে।';w.dataset.ok2=1;return}}
- const id=Date.now(),why=$('bw').value.trim(),d=$('bd').value||today(),m=$('bmd').value,n=$('bn2').value.trim(),bl=await savePhotos('k'+id,$('bs').files);
+ const why=$('bw').value.trim(),d=$('bd').value||today(),m=$('bmd').value,n=$('bn2').value.trim();
+ if(!dupWarn(cb.tx,{a,d,t:bmo,desc:(why||bkLbl({t:bmo,why}))+(n?' — '+n:'')},x=>bkLbl(x)+(x.n?' — '+x.n:'')))return;
+ const id=Date.now(),bl=await savePhotos('k'+id,$('bs').files);
  cb.tx.push({id,t:bmo,a,d,why,acc,m,s:bl.length,n});
  noteN(({o:'🧾 খরচ: ',i:'💵 জমা: ',b:'🤝 ঋণ নিলাম: ',p:'↩ ঋণ শোধ: '}[bmo])+cb.name+' · '+tk(a)+(why?'\n'+(bmo==='b'||bmo==='p'?'👤 ':'📝 ')+why:'')+(acc&&bmo!=='b'?'\n🏦 '+acc:'')+'\n📅 '+fd(d)+' · 💳 '+m+(n?'\n'+n:'')+'\nবর্তমান জমা: '+bkTk(cb,bkB(cb))+(bkOwed(cb)?'\n🤝 কারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(cb)):''),bl);save();bkR();bkD()}
-function bkDel(id){if(!confirm('এই লেনদেন মুছবেন?'))return;const x=cb.tx.find(t=>t.id===id);delImgs('k'+id,x.s||0);note('🗑 মুছেছেন: '+cb.name+' · '+(x.why||'')+' '+tk(x.a));tomb(id);cb.tx=cb.tx.filter(t=>t.id!==id);(S.shopBaki||[]).forEach(s=>(s.tx||[]).forEach(z=>{if(z.expId===id){delete z.expId;delete z.expBk}}));save();bkR();bkD()}
+function bkDel(id){const x=cb.tx.find(t=>t.id===id);if(!delAsk(bkLbl(x)+' '+tk(x.a)+' · '+fd(x.d)))return;delImgs('k'+id,x.s||0);note('🗑 মুছেছেন: '+cb.name+' · '+(x.why||'')+' '+tk(x.a));tomb(id);cb.tx=cb.tx.filter(t=>t.id!==id);(S.shopBaki||[]).forEach(s=>(s.tx||[]).forEach(z=>{if(z.expId===id){delete z.expId;delete z.expBk}}));save();bkR();bkD()}
 function bkRm(){if(!confirm(cb.name+' খাতা পুরো মুছবেন?'))return;note('🗑 খাতা মুছেছেন: '+cb.name);tomb(cb.id);S.bk=S.bk.filter(b=>b!==cb);save();closeS();bkR()}
 function bkStmt(){const b=cb,t=b.name+' এর হিসাব\n'+monthHeads(sortD(b.tx),x=>x.d).map(e=>e.head?'\n📅 '+e.head:fd(e.x.d)+': '+({i:'জমা +',o:'খরচ −',b:'ঋণ নিলাম +',p:'ঋণ শোধ −'}[e.x.t])+tk(e.x.a)+(e.x.why?' ('+e.x.why+')':'')).join('\n')+'\n'+'মোট জমা: '+tk(b.tx.filter(x=>x.t==='i').reduce((s,x)=>s+x.a,0))+'\nমোট খরচ: '+tk(bkCoveredOut(b))+'\nবর্তমান জমা: '+bkTk(b,bkB(b))+(bkOwed(b)?'\nকারো কাছ থেকে নেওয়া ঋণ বাকি: '+tk(bkOwed(b)):'');
  try{navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে'))}catch(e){prompt('কপি করুন',t)}}
@@ -2063,16 +2169,19 @@ function spDraw(){window._detail='spDraw';const c=cc,ev=[...c.jobs.map(j=>({k:'j
  show(`<div class="ph"><h1>${esc(c.name)}</h1><span style="white-space:nowrap"><button class="g" onclick="syncNow('spDraw')">🔄</button> <button class="g" onclick="closeS()">✕</button></span></div>
  <div class="hero"><small>${spD(c)>0?'মোট বাকি':'পরিশোধ ✓'}</small><b>${tk(Math.max(spD(c),0))}</b><div class="row"><div>মোট বিল<b>${tk(spB(c))}</b></div><div>পেয়েছি<b>${tk(spP(c))}</b></div></div></div>
  <div class="tabs"><button class="${smo==='j'?'':'g'}" onclick="smo='j';spDraw()">＋ নতুন কাজ</button><button class="${smo==='p'?'':'g'}" onclick="smo='p';spDraw()">💵 টাকা পেলাম</button></div>${form}
- <h3>ইতিহাস</h3>${histHtml(ev,e=>e.x.d,({k,x})=>`<div class="tx"><div>${k==='j'?esc(x.item):'💵 টাকা পেলাম'}<span>${fd(x.d)}${k==='j'?' · '+jobTxt(x):(x.m?' · '+x.m:'')}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('s${x.id}',${x.s},'spDraw()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="${k==='j'?'out':'in'}">${k==='j'?'':'−'}${tk(x.a)}</b> <a onclick="spTxEdit('${k}',${x.id})" style="cursor:pointer">✏️</a> <a onclick="spDel('${k}',${x.id})" style="cursor:pointer">🗑</a></div></div>`)||'<p class="l">এখনো কিছু নেই</p>'}
+ <h3>ইতিহাস</h3>${(()=>{const _rb=runMap(ev.map(e=>e.x),x=>0);ev.forEach(e=>{});let _run=0;[...ev].sort((a,b)=>a.x.d.localeCompare(b.x.d)||a.x.id-b.x.id).forEach(e=>{const d=e.k==='j'?e.x.a:-e.x.a,bf=_run;_run+=d;_rb[e.x.id]={before:bf,delta:d,after:_run}});return histHtml(ev,e=>e.x.d,({k,x})=>`<div class="tx"><div>${k==='j'?esc(x.item):'💵 টাকা পেলাম'}<span>${fd(x.d)}${k==='j'?' · '+jobTxt(x):(x.m?' · '+x.m:'')}${x.n?' · '+esc(x.n):''}</span></div><div>${x.s?`<a onclick="showImgs('s${x.id}',${x.s},'spDraw()')" style="cursor:pointer">📎${x.s>1?x.s:''}</a> `:''}<b class="${k==='j'?'out':'in'}">${k==='j'?'':'−'}${tk(x.a)}</b> <a onclick="spTxEdit('${k}',${x.id})" style="cursor:pointer">✏️</a> <a onclick="spDel('${k}',${x.id})" style="cursor:pointer">🗑</a></div></div>`+runBox(_rb[x.id]))})()||'<p class="l">এখনো কিছু নেই</p>'}
  <div class="tabs"><button class="g" onclick="spBill()">📄 বিল কপি</button><button class="g" onclick="spRm()">কাস্টমার মুছুন</button></div>`);if(smo==='j')spCalc()}
 async function spJob(){const v=spVal(),it=$('ji').value.trim(),w=$('jwn');if(!it||!(v.a>0)){w.textContent='⚠ কী বানাচ্ছেন আর রেট লিখুন';return}
  if(spm==='a'&&!(v.area>0)){w.textContent='⚠ চওড়া ও লম্বা (ফুট) লিখুন';return}
+ if(!dupWarn(cc.jobs,{a:v.a,d:$('jdt').value||today(),desc:it+($('jn').value.trim()?' — '+$('jn').value.trim():'')},x=>x.item+(x.n?' — '+x.n:'')))return;
  const id=Date.now(),bl=await savePhotos('s'+id,$('jf').files);S.rates[it+spm]=v.r;
  const j={id,d:$('jdt').value||today(),item:it,pm:spm,w:v.w,h:v.h,q:v.q,r:v.r,ex:v.ex,dc:v.dc,a:v.a,s:bl.length,n:$('jn').value.trim()};cc.jobs.push(j);
  noteN('🖨 নতুন কাজ: '+cc.name+'\n'+jobTxt(j)+'\n💰 বিল '+tk(j.a)+'\n📅 '+fd(j.d)+'\nমোট বাকি: '+tk(spD(cc)),bl);save();spR();spDraw()}
-async function spPay(){const a=+$('spa').value;if(!(a>0))return;const id=Date.now(),bl=await savePhotos('s'+id,$('jf').files),d=$('jdt').value||today(),m=$('jm').value;
+async function spPay(){const a=+$('spa').value;if(!(a>0))return;const d=$('jdt').value||today(),m=$('jm').value;
+ if(!dupWarn(cc.pays,{a,d,desc:'টাকা পেলাম'+($('jn').value.trim()?' — '+$('jn').value.trim():'')},x=>'টাকা পেলাম'+(x.n?' — '+x.n:'')))return;
+ const id=Date.now(),bl=await savePhotos('s'+id,$('jf').files);
  cc.pays.push({id,d,a,m,s:bl.length,n:$('jn').value.trim()});noteN('💵 টাকা পেলাম: '+cc.name+' · '+tk(a)+'\n📅 '+fd(d)+' · 💳 '+m+'\nবাকি: '+tk(spD(cc)),bl);save();spR();spDraw()}
-function spDel(k,id){if(!confirm('এটা মুছবেন?'))return;const L=k==='j'?cc.jobs:cc.pays,x=L.find(t=>t.id===id);delImgs('s'+id,x.s||0);note('🗑 মুছেছেন: '+cc.name+' · '+tk(x.a));tomb(id);if(k==='j')cc.jobs=cc.jobs.filter(t=>t.id!==id);else cc.pays=cc.pays.filter(t=>t.id!==id);save();spR();spDraw()}
+function spDel(k,id){const L=k==='j'?cc.jobs:cc.pays,x=L.find(t=>t.id===id);if(!delAsk((k==='j'?x.item:'টাকা পেলাম')+' '+tk(x.a)+' · '+fd(x.d)))return;delImgs('s'+id,x.s||0);note('🗑 মুছেছেন: '+cc.name+' · '+tk(x.a));tomb(id);if(k==='j')cc.jobs=cc.jobs.filter(t=>t.id!==id);else cc.pays=cc.pays.filter(t=>t.id!==id);save();spR();spDraw()}
 function spRm(){if(!confirm(cc.name+' কে পুরো মুছবেন?'))return;note('🗑 কাস্টমার মুছেছেন: '+cc.name);tomb(cc.id);S.sp=S.sp.filter(c=>c!==cc);save();closeS();spR()}
 function spBill(){const c=cc,t='📄 বিল — '+c.name+'\n'+monthHeads(sortD(c.jobs),j=>j.d).map(e=>e.head?'\n📅 '+e.head:'• '+fd(e.x.d)+': '+jobTxt(e.x)+' = '+tk(e.x.a)).join('\n')+'\n\nমোট বিল: '+tk(spB(c))+'\nপেয়েছি: '+tk(spP(c))+'\nবাকি: '+tk(Math.max(spD(c),0));
  try{navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে। হোয়াটসঅ্যাপে পেস্ট করুন'))}catch(e){prompt('কপি করুন',t)}}
@@ -2258,7 +2367,8 @@ function sbOpen(id){const s=sbFind(id);if(!s)return;window._detail='sbOpen:'+id;
     +'<span>'+fd(x.d)+' · এরপর '+(p?'পাওনা':'দেনা')+' রইল <b class="amt" style="font-size:12.5px">'+tk(Math.max(run,0))+'</b></span></div>'
     +'<b class="'+(x.t==='p'?'in':'out')+'">'+(x.t==='p'?'−':'+')+tk(x.a)+'</b>'
     +'<span class="sbbtns"><button class="g" onclick="sbTxEdit('+s.id+','+x.id+')">✏️</button>'
-    +'<button class="g" onclick="sbTxDel('+s.id+','+x.id+')">🗑</button></span></div>')
+    +'<button class="g" onclick="sbTxDel('+s.id+','+x.id+')">🗑</button></span></div>'
+    +runBox({before:run-(x.t==='p'?-x.a:x.a),delta:x.t==='p'?-x.a:x.a,after:run}))
     :'<p class="l">এখনো কোনো লেনদেন নেই।</p>')
   +'<button class="g" style="width:100%;margin-top:16px;color:var(--out)" onclick="sbDelShop('+s.id+')">🗑 এই খাতা মুছে ফেলুন</button>')}
 function sbTxForm(id,t){const s=sbFind(id);if(!s)return;const r=sbRem(s),p=sbIsP(s);
@@ -2279,6 +2389,7 @@ function sbTxSave(id,t){const s=sbFind(id);if(!s)return;const a=Math.round(+$('s
  if(t==='p'&&a>sbRem(s)){toast('⚠ '+(p?'পাওনা':'দেনা')+' আছে '+tk(sbRem(s))
    +' — এর বেশি '+(p?'ফেরত পাওয়া':'পরিশোধ')+' লেখা যাবে না');return}
  const tx={id:sbUid(),t,a,d:$('sbd').value||today(),note:$('sbnote').value.trim()};
+ if(!dupWarn(s.tx,{a,d:tx.d,t,desc:sbTxLbl(s,t)+(tx.note?' — '+tx.note:'')},x=>sbTxLbl(s,x.t)+(x.note?' — '+x.note:'')))return;
  s.tx.push(tx);
  if(t==='p'&&sbExpOn())sbExpLink(s,tx);
  note(t==='p'
@@ -2311,8 +2422,8 @@ function sbTxEditSave(id,xid){const s=sbFind(id);if(!s)return;const x=s.tx.find(
  if(x.t==='p'){if(sbExpOn())sbExpLink(s,x);else sbExpUnlink(x)}
  save();sbR();bkR();render();sbOpen(id);toast('✅ ঠিক করা হলো')}
 function sbTxDel(id,xid){const s=sbFind(id);if(!s)return;const x=s.tx.find(z=>z.id===xid);if(!x)return;
- if(!confirm(sbTxLbl(s,x.t)+' '+tk(x.a)+' ('+fd(x.d)+') মুছে ফেলবেন?'
-   +(x.expId?' জমা-খরচের '+(sbIsP(s)?'জমাটাও':'খরচটাও')+' মুছে যাবে।':'')))return;
+ if(!delAsk(sbTxLbl(s,x.t)+' '+tk(x.a)+' · '+fd(x.d)
+   +(x.expId?'\nজমা-খরচের '+(sbIsP(s)?'জমাটাও':'খরচটাও')+' মুছে যাবে।':'')))return;
  sbExpUnlink(x);
  tomb(xid);s.tx=s.tx.filter(z=>z.id!==xid);
  save();sbR();bkR();render();sbOpen(id);toast('🗑 মুছে ফেলা হলো')}
